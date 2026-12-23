@@ -1,10 +1,8 @@
 # RNM Valve Manager
 
-Web application for managing AS-i masters, their 62 positions (31 on line A and 31 on line B), valves and valve-location history.
+Web application for managing AS-i Masters, lines and positions (1A–31A and 1B–31B per Master), valves and valve-location history.
 
-## Current published demo
-
-The React + TypeScript frontend is published with GitHub Pages:
+## Published demo
 
 https://ezequielplay13.github.io/RNM-Valve-Manager/
 
@@ -16,13 +14,19 @@ Current demo capabilities:
 - Review the five-column history (Data, Master, Linha, Operação, Observação), including a per-valve history filter.
 - Store demo data in the current browser using localStorage.
 
-**Important:** localStorage is browser- and device-specific. Data entered in one browser is not shared with other users or computers. Do not enter real RNM operational data in this public demo.
+**This is a demo, not shared production storage.** Do not enter real RNM operational data in the public demo. Local data stays in the current browser and is not synchronized between users.
 
-## Repository layout
+## Architecture decision: GitHub only
 
-- `frontend/`: React + TypeScript + Vite static application.
-- `backend/`: ASP.NET Core API foundation, not currently deployed or connected to the Pages demo.
-- `docs/`: architecture, data model and collaboration decisions.
+- This public repository contains application code and fictional demo data only.
+- GitHub Pages serves the static frontend; GitHub Actions builds/deploys it.
+- A separate private repository, `ezequielplay13/RNM-Valve-Manager-Data`, is planned for operational JSON. Its creation/access and authenticated integration are pending.
+- Only GitHub accounts authorized on the private repository may access operational data; the owner manages collaborators in GitHub.
+- No external hosting, ASP.NET runtime or PostgreSQL is planned. The existing `backend/` source is legacy scaffolding, not part of the deployed architecture.
+
+The public page itself is accessible without authentication; operational data MUST remain inaccessible until an individual user is authenticated and authorized. The browser must never contain a shared credential or embedded secret. A suitable GitHub authentication mechanism must be validated with a second authorized account before connecting real data; signing into GitHub in another tab alone does not authenticate the REST API.
+
+See [architecture](docs/architecture.md) and [concurrency and presence](docs/concurrency-and-presence.md) for the design and its limits.
 
 ## Development
 
@@ -32,24 +36,15 @@ Requirements: Node.js 20+ and npm.
 cd frontend
 npm install
 npm run dev
-```
-
-Build:
-
-```bash
 npm run build
 ```
 
-## Publishing
+GitHub Actions publishes the compiled static app to Pages when frontend code changes on main.
 
-A GitHub Actions workflow builds `frontend/` and deploys `frontend/dist` to GitHub Pages whenever frontend code changes on `main`.
+## Next steps
 
-## Multi-user roadmap
+1. Create the private data repository and confirm visibility and access.
+2. Develop the visual interface and valve-management functionality with fictional data.
+3. Validate individual GitHub authentication, permissions, shared JSON, conflicting writes, Master-scoped cooperative locks, and observation history with two users before operational use.
 
-The published static site is currently a demonstration. Shared persistence, individual authentication, online presence and server-enforced Master-scoped editing locks require a central backend and protected shared storage. GitHub Pages alone cannot provide these capabilities.
-
-The intended collaboration rule is one editor per Master at a time; different Masters may be edited concurrently. Transfers between Masters must acquire both Master locks atomically.
-
-## Data protection
-
-This repository is public. Never commit real RNM Master IP addresses, valve locations, operational observations, user credentials or operational history. Keep real operational data in protected server-side storage once the shared backend is deployed.
+The GitHub-only design can prevent accidental overwrites in cooperating clients using file-version checks. It does not provide server-enforced application locks or tamper-proof history against a collaborator with direct repository write access.
