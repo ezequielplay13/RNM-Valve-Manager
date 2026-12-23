@@ -1,43 +1,34 @@
-# Multi-user presence and Master-scoped editing locks
+# Multi-user collaboration — GitHub-only architecture
 
-## Decision
+## Functional rule
 
-The RNM Valve Manager uses **one exclusive editing lock per Master**.
+- One editor at a time for a Master within cooperating RNM application clients.
+- Different Masters may be edited concurrently.
+- Viewing remains possible when another user holds a lease.
+- A transfer requires both source and destination Master leases.
 
-- One user at a time may edit a given Master.
-- Different users may edit different Masters concurrently.
-- Read-only viewing remains available while a Master is locked.
-- A write must be rejected unless the authenticated user holds the lock for every affected Master.
+## Proposed edit leases
 
-## User experience
+Each Master has an optional lease with holder identity, unique session ID and expiry. The browser reads the private canonical JSON state and acquires all required leases in one version-checked update. It renews existing leases while actively editing, checks ownership and expiry before every save, and releases on save/cancel. Abandoned leases can be reclaimed after expiry. Conflicting acquisitions must reload the latest state and refuse an occupied Master rather than overwriting it.
 
-When a user opens a Master for editing, the frontend requests its lock. If another user owns it, the interface remains read-only and shows who is editing and when the lock expires. The user can retry after the lock is released or expires.
-
-The lock is renewed while the editor is active. Saving, cancelling or leaving edit mode releases it. If the browser closes or loses connectivity, the lease expires automatically.
-
-## Operations involving two Masters
-
-Moving a valve between Masters affects both source and destination. The backend must acquire both locks atomically in a deterministic order. If either lock is unavailable, the whole operation is rejected without changing any JSON data.
-
-## Server enforcement
-
-Locks are authoritative on the backend, not in browser state. Every mutation checks lock ownership server-side. The backend serializes JSON writes and uses atomic file replacement to avoid partial writes or lost updates.
-
-Initial deployment assumes a single active backend instance. If the backend is scaled to multiple instances, an in-memory lock manager is not sufficient; shared atomic lock coordination is required.
+Different Masters can have distinct active leases, although changes to the same canonical JSON file must still be committed sequentially using optimistic concurrency. If the file SHA has changed, fetch fresh state and revalidate the possibly unrelated change. A cross-Master transfer commits both location changes and its history together or fails without any changes.
 
 ## Presence
 
-Presence is separate from edit locks. Authenticated clients send periodic heartbeats. A user is displayed as online only while the last heartbeat is within the configured timeout. Presence never grants write access.
+Presence and online indicators are best-effort, based on recent cooperative activity; they cannot establish an exact real-time count. Use polling/short leases with conservative frequency to avoid excessive GitHub API calls and commits. Show the lease holder when a Master is occupied. No user is granted edit access merely by being shown online.
 
-## Proposed endpoints
+## Safety boundary
 
-- `POST /api/presence/heartbeat`
-- `GET /api/presence`
-- `POST /api/masters/{id}/lock`
-- `POST /api/masters/{id}/lock/renew`
-- `DELETE /api/masters/{id}/lock`
-- `GET /api/masters/{id}/lock`
+GitHub Pages is static. GitHub API file SHA checks prevent accidental lost updates among cooperating clients; they do not enforce application lease rules, user session expiry, or append-only history against direct repository edits. Any collaborator with repository write access may bypass the UI. Do not market the application as having server-enforced locks, tamper-proof history or exact live presence. Keep operational mode disabled until individual authentication and concurrency have been validated.
 
-## Security
+## Tests
 
-The GitHub repository is public and must never contain real user accounts, passwords, operational JSON data, IP inventories or valve history. These belong only in protected server-side storage and must be backed up.
+- Two users attempt to edit one Master: only one cooperating client acquires the lease.
+- Two users edit different Masters: both compatible edits survive version conflicts.
+- A transfer cannot leave partial state if either Master is unavailable.
+- A stale writer cannot overwrite a more recent state.
+- An offline/closed session expires; another user can reclaim it.
+- Observation and location history are appended atomically and old notes remain visible.
+- Unauthorized users cannot fetch the private JSON; revoked accounts lose access.
+
+Do not store actual RNM data, credentials, or operational history in the public code repository.
