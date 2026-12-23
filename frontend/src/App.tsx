@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Activity, Archive, Plus, Search, Settings2, History, MapPin, Network, X } from "lucide-react";
 
 type Valve = { id: string; name: string; note: string; updatedAt: string };
@@ -12,24 +12,49 @@ const initialMasters: Master[] = [{
   }
 }];
 export default function App() {
-  const [masters, setMasters] = useState<Master[]>(initialMasters);
+  const [masters, setMasters] = useState<Master[]>(() => { try { const saved = localStorage.getItem("rnm-valve-masters"); return saved ? JSON.parse(saved) as Master[] : initialMasters; } catch { return initialMasters; } });
   const [selected, setSelected] = useState("demo-1");
   const [query, setQuery] = useState("");
   const [modal, setModal] = useState<"master" | "valve" | null>(null);
   const [slot, setSlot] = useState("");
   const [masterForm, setMasterForm] = useState({ name: "", location: "", ip: "", company: "", note: "" });
   const [valveForm, setValveForm] = useState({ name: "", note: "" });
-  const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [history, setHistory] = useState<HistoryEntry[]>(() => { try { return JSON.parse(localStorage.getItem("rnm-valve-history") ?? "[]") as HistoryEntry[]; } catch { return []; } });
+  const [masterEditing, setMasterEditing] = useState(false);
+  const [moveTargetMaster, setMoveTargetMaster] = useState("");
+  const [moveTargetPosition, setMoveTargetPosition] = useState("1A");
+  useEffect(() => { localStorage.setItem("rnm-valve-masters", JSON.stringify(masters)); }, [masters]);
+  useEffect(() => { localStorage.setItem("rnm-valve-history", JSON.stringify(history)); }, [history]);
   const current = masters.find(m => m.id === selected) ?? masters[0];
   const filtered = useMemo(() => masters.filter(m => `${m.name} ${m.location} ${m.ip} ${m.company}`.toLowerCase().includes(query.toLowerCase())), [masters, query]);
   const count = (m: Master) => Object.keys(m.positions).length;
   function saveMaster(e: React.FormEvent) {
     e.preventDefault();
-    const m: Master = { ...masterForm, id: crypto.randomUUID(), positions: {} };
-    setMasters(old => [...old, m]); setSelected(m.id); setModal(null);
+    if (masterEditing && current) {
+      setMasters(old => old.map(m => m.id === current.id ? { ...m, ...masterForm } : m));
+    } else {
+      const m: Master = { ...masterForm, id: crypto.randomUUID(), positions: {} };
+      setMasters(old => [...old, m]); setSelected(m.id);
+    }
+    setMasterEditing(false); setModal(null);
     setMasterForm({ name: "", location: "", ip: "", company: "", note: "" });
   }
-  function openValve(position: string) { setSlot(position); setValveForm({ name: current.positions[position]?.name ?? "", note: current.positions[position]?.note ?? "" }); setModal("valve"); }
+  function openValve(position: string) { setSlot(position); setValveForm({ name: current.positions[position]?.name ?? "", note: current.positions[position]?.note ?? "" }); setMoveTargetMaster(current.id); setMoveTargetPosition(position); setModal("valve"); }
+  function editMaster() { if (!current) return; setMasterForm({ name: current.name, location: current.location, ip: current.ip, company: current.company, note: current.note }); setMasterEditing(true); setModal("master"); }
+  function moveValve() {
+    const valve = current.positions[slot]; if (!valve) return;
+    const destination = masters.find(m => m.id === moveTargetMaster); if (!destination) return;
+    const targetKey = moveTargetPosition;
+    if (destination.positions[targetKey]) { window.alert("A posição selecionada já está ocupada."); return; }
+    const now = new Date();
+    setMasters(old => old.map(m => {
+      if (m.id === current.id) { const next = { ...m.positions }; delete next[slot]; return { ...m, positions: next }; }
+      if (m.id === destination.id) return { ...m, positions: { ...m.positions, [targetKey]: valve } };
+      return m;
+    }));
+    setHistory(old => [{ id: crypto.randomUUID(), date: now.toLocaleString("pt-PT"), master: destination.name, line: targetKey, operation: "Transferência", observation: valve.note }, ...old]);
+    setSelected(destination.id); setModal(null);
+  }
   function saveValve(e: React.FormEvent) {
     e.preventDefault(); const previous = current.positions[slot];
     const now = new Date();
@@ -50,13 +75,13 @@ export default function App() {
       <div className="nav-label">GESTÃO</div><button className="nav active"><Network size={18}/> Masters AS-i</button><button className="nav" onClick={() => document.getElementById("history")?.scrollIntoView({ behavior: "smooth" })}><History size={18}/> Histórico</button>
       <div className="sidebar-bottom"><div className="connection"><span/> Ambiente de demonstração</div><small>RNM Valve Manager · v0.1.0</small></div>
     </aside>
-    <main className="main"><header className="topbar"><div><span className="eyebrow">OPERAÇÕES / AUTOMAÇÃO</span><h1>Gestão de válvulas AS-i</h1></div><button className="primary" onClick={() => setModal("master")}><Plus size={17}/> Novo Master</button></header>
+    <main className="main"><header className="topbar"><div><span className="eyebrow">OPERAÇÕES / AUTOMAÇÃO</span><h1>Gestão de válvulas AS-i</h1></div><button className="primary" onClick={() => { setMasterEditing(false); setMasterForm({ name: "", location: "", ip: "", company: "", note: "" }); setModal("master"); }}><Plus size={17}/> Novo Master</button></header>
       <section className="stats"><div className="stat"><span>Masters registados</span><strong>{masters.length.toString().padStart(2,"0")}</strong><small><Network size={14}/> Infraestrutura</small></div><div className="stat"><span>Válvulas posicionadas</span><strong>{masters.reduce((n,m)=>n+count(m),0).toString().padStart(2,"0")}</strong><small><Archive size={14}/> Posições ocupadas</small></div><div className="stat"><span>Posições disponíveis</span><strong>{masters.length * 62 - masters.reduce((n,m)=>n+count(m),0)}</strong><small><Activity size={14}/> Capacidade total</small></div></section>
       <section className="workspace"><div className="master-list panel"><div className="panel-heading"><div><h2>Masters</h2><p>Seleciona um master para consultar as linhas.</p></div></div><div className="search"><Search size={16}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Pesquisar master, localização ou IP"/></div>
         {filtered.map(m=><button key={m.id} className={`master-item ${m.id===selected?"selected":""}`} onClick={()=>setSelected(m.id)}><div className="master-icon"><Network size={18}/></div><div className="master-meta"><b>{m.name}</b><small><MapPin size={12}/>{m.location}</small></div><span className="master-count">{count(m)}/62</span></button>)}
         {filtered.length===0 && <p className="empty">Não foram encontrados Masters.</p>}
       </div>
-      {current && <div className="detail panel"><div className="detail-head"><div><span className="eyebrow">MASTER SELECIONADO</span><h2>{current.name}</h2><p>{current.company || "Empresa não indicada"} · {current.location}</p></div><button className="icon-button" title="Detalhes do master"><Settings2 size={18}/></button></div>
+      {current && <div className="detail panel"><div className="detail-head"><div><span className="eyebrow">MASTER SELECIONADO</span><h2>{current.name}</h2><p>{current.company || "Empresa não indicada"} · {current.location}</p></div><button className="icon-button" title="Editar Master" onClick={editMaster}><Settings2 size={18}/></button></div>
         <div className="master-facts"><div><small>ENDEREÇO IP</small><b>{current.ip || "Não configurado"}</b></div><div><small>POSIÇÕES OCUPADAS</small><b>{count(current)} / 62</b></div><div><small>LINHAS</small><b>A e B</b></div></div>
         {(["A","B"] as const).map(line=><div className="line-section" key={line}><div className="line-title"><h3>Linha {line}</h3><span>{positions(line).filter(p=>current.positions[p]).length} ocupadas</span></div><div className="position-grid">{positions(line).map(p=>{const valve=current.positions[p];return <button key={p} className={`position ${valve?"occupied":""}`} onClick={()=>openValve(p)} title={valve ? valve.name : `Posição ${p} livre`}><b>{p}</b><span>{valve ? valve.name : "Livre"}</span></button>})}</div></div>)}
         {current.note && <div className="master-note"><b>Observações</b><p>{current.note}</p></div>}
@@ -65,8 +90,8 @@ export default function App() {
         {history.length===0?<div className="empty-history">Ainda não existem movimentos nesta sessão de demonstração.</div>:<div className="history-table-wrap"><table className="history-table"><thead><tr><th>Data</th><th>Master</th><th>Linha</th><th>Operação</th><th>Observação</th></tr></thead><tbody>{history.map(h=><tr key={h.id}><td>{h.date}</td><td>{h.master}</td><td><span className="line-chip">{h.line}</span></td><td>{h.operation}</td><td className="observation-cell">{h.observation || "—"}</td></tr>)}</tbody></table></div>}
       </section>
     </main>
-    {modal && <div className="overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setModal(null)}}><div className="modal"><div className="modal-head"><div><span className="eyebrow">{modal==="master"?"INFRAESTRUTURA":"POSIÇÃO "+slot}</span><h2>{modal==="master"?"Adicionar Master":"Válvula "+(current.positions[slot]?"— editar":"— novo registo")}</h2></div><button className="icon-button" onClick={()=>setModal(null)}><X size={18}/></button></div>
-      {modal==="master"?<form onSubmit={saveMaster}><label>Nome do Master<input required value={masterForm.name} onChange={e=>setMasterForm({...masterForm,name:e.target.value})} placeholder="Ex.: Master AS-i 02"/></label><label>Empresa<input value={masterForm.company} onChange={e=>setMasterForm({...masterForm,company:e.target.value})} placeholder="Empresa"/></label><label>Localização<input required value={masterForm.location} onChange={e=>setMasterForm({...masterForm,location:e.target.value})} placeholder="Ex.: Linha de enchimento"/></label><label>Endereço IP<input value={masterForm.ip} onChange={e=>setMasterForm({...masterForm,ip:e.target.value})} placeholder="192.168.0.10"/></label><label>Observações <span>(opcional)</span><textarea value={masterForm.note} onChange={e=>setMasterForm({...masterForm,note:e.target.value})}/></label><div className="modal-actions"><button type="button" className="secondary" onClick={()=>setModal(null)}>Cancelar</button><button className="primary">Guardar Master</button></div></form>:<form onSubmit={saveValve}><label>Nome da válvula<input required value={valveForm.name} onChange={e=>setValveForm({...valveForm,name:e.target.value})} placeholder="Identificação da válvula"/></label><label>Observações <span>(opcional)</span><textarea value={valveForm.note} onChange={e=>setValveForm({...valveForm,note:e.target.value})} placeholder="Informação adicional"/></label><div className="modal-actions">{current.positions[slot]&&<button type="button" className="danger" onClick={removeValve}>Remover</button>}<button type="button" className="secondary" onClick={()=>setModal(null)}>Cancelar</button><button className="primary">Guardar válvula</button></div><p className="demo-warning">Atenção: esta versão é apenas uma demonstração local. Os dados ainda não são persistidos na base de dados nem sincronizados entre utilizadores.</p></form>}
+    {modal && <div className="overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setModal(null)}}><div className="modal"><div className="modal-head"><div><span className="eyebrow">{modal==="master"?"INFRAESTRUTURA":"POSIÇÃO "+slot}</span><h2>{modal==="master"?(masterEditing?"Editar Master":"Adicionar Master"):"Válvula "+(current.positions[slot]?"— editar":"— novo registo")}</h2></div><button className="icon-button" onClick={()=>setModal(null)}><X size={18}/></button></div>
+      {modal==="master"?<form onSubmit={saveMaster}><label>Nome do Master<input required value={masterForm.name} onChange={e=>setMasterForm({...masterForm,name:e.target.value})} placeholder="Ex.: Master AS-i 02"/></label><label>Empresa<input value={masterForm.company} onChange={e=>setMasterForm({...masterForm,company:e.target.value})} placeholder="Empresa"/></label><label>Localização<input required value={masterForm.location} onChange={e=>setMasterForm({...masterForm,location:e.target.value})} placeholder="Ex.: Linha de enchimento"/></label><label>Endereço IP<input value={masterForm.ip} onChange={e=>setMasterForm({...masterForm,ip:e.target.value})} placeholder="192.168.0.10"/></label><label>Observações <span>(opcional)</span><textarea value={masterForm.note} onChange={e=>setMasterForm({...masterForm,note:e.target.value})}/></label><div className="modal-actions"><button type="button" className="secondary" onClick={()=>setModal(null)}>Cancelar</button><button className="primary">Guardar Master</button></div></form>:<form onSubmit={saveValve}><label>Nome da válvula<input required value={valveForm.name} onChange={e=>setValveForm({...valveForm,name:e.target.value})} placeholder="Identificação da válvula"/></label><label>Observações <span>(opcional)</span><textarea value={valveForm.note} onChange={e=>setValveForm({...valveForm,note:e.target.value})} placeholder="Informação adicional"/></label><div className="modal-actions">{current.positions[slot]&&<button type="button" className="danger" onClick={removeValve}>Remover</button>}<button type="button" className="secondary" onClick={()=>setModal(null)}>Cancelar</button><button className="primary">Guardar válvula</button></div>{current.positions[slot] && <div className="move-box"><b>Transferir válvula</b><label>Master de destino<select value={moveTargetMaster} onChange={e=>setMoveTargetMaster(e.target.value)}>{masters.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label><label>Posição de destino<select value={moveTargetPosition} onChange={e=>setMoveTargetPosition(e.target.value)}>{(["A","B"] as const).flatMap(line=>positions(line)).filter(p=>!(moveTargetMaster===current.id && p===slot)).map(p=><option key={p} value={p}>{p}</option>)}</select></label><button type="button" className="secondary" onClick={moveValve}>Transferir válvula</button></div>}<p className="demo-warning">Os dados desta demonstração ficam guardados apenas neste browser. Ainda não são partilhados com outros utilizadores.</p></form>}
     </div></div>}
   </div>;
 }
