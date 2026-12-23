@@ -1,48 +1,55 @@
 # RNM Valve Manager
 
-Web application for managing RNM AS-i masters, valve positions and a permanent valve-location history.
+Web application for managing AS-i masters, their 62 positions (31 on line A and 31 on line B), valves and valve-location history.
 
-## Initial scope
-- Register AS-i masters with name, company, location, IP address and optional notes.
-- Each master has two AS-i lines (A and B), with positions 1 through 31 on each line (62 positions total).
-- Register a valve at a position with a name and optional note.
-- Move or remove valves without deleting historical records.
-- Record every location change as an append-only movement event, including timestamp, previous and new location, note and actor where available.
+## Current published demo
 
-## Architecture
-- `frontend/`: React + TypeScript + Vite.
-- `backend/`: ASP.NET Core Web API + Entity Framework Core.
-- PostgreSQL as the production database.
+The React + TypeScript frontend is published with GitHub Pages:
 
-## Prerequisites
-- .NET 8 SDK
-- Node.js LTS and npm
-- PostgreSQL 15+
+https://ezequielplay13.github.io/RNM-Valve-Manager/
 
-## Planned startup
-Backend:
-```bash
-cd backend
-dotnet restore
-dotnet run
-```
+Current demo capabilities:
+- Create and edit Masters.
+- View each Master's two AS-i lines and 62 positions.
+- Register, edit, transfer and remove valves.
+- Search Masters and registered valves.
+- Review the five-column history (Data, Master, Linha, Operação, Observação), including a per-valve history filter.
+- Store demo data in the current browser using localStorage.
 
-Frontend:
+**Important:** localStorage is browser- and device-specific. Data entered in one browser is not shared with other users or computers. Do not enter real RNM operational data in this public demo.
+
+## Repository layout
+
+- `frontend/`: React + TypeScript + Vite static application.
+- `backend/`: ASP.NET Core API foundation, not currently deployed or connected to the Pages demo.
+- `docs/`: architecture, data model and collaboration decisions.
+
+## Development
+
+Requirements: Node.js 20+ and npm.
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Set the database connection with `ConnectionStrings__DefaultConnection`. Never commit credentials.
+Build:
 
-## Data integrity
-1. A position is uniquely identified by master, line and position number.
-2. A position can contain at most one current valve.
-3. A valve can have at most one current location.
-4. Moving a valve creates a new history event; it never overwrites or deletes earlier events.
-5. Removing a valve closes its current assignment but retains the valve and all history.
-6. History is append-only through normal application operations.
+```bash
+npm run build
+```
 
-## Status
-Repository foundation initialized. First milestone: master/position/valve management and auditable movement history.
+## Publishing
+
+A GitHub Actions workflow builds `frontend/` and deploys `frontend/dist` to GitHub Pages whenever frontend code changes on `main`.
+
+## Multi-user roadmap
+
+The published static site is currently a demonstration. Shared persistence, individual authentication, online presence and server-enforced Master-scoped editing locks require a central backend and protected shared storage. GitHub Pages alone cannot provide these capabilities.
+
+The intended collaboration rule is one editor per Master at a time; different Masters may be edited concurrently. Transfers between Masters must acquire both Master locks atomically.
+
+## Data protection
+
+This repository is public. Never commit real RNM Master IP addresses, valve locations, operational observations, user credentials or operational history. Keep real operational data in protected server-side storage once the shared backend is deployed.
