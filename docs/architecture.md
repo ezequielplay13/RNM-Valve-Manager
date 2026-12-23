@@ -1,19 +1,19 @@
 # Architecture — GitHub-only decision
 
-## Deployment and repository separation
+## Deployment: one public repository
 
-- **Public code:** `ezequielplay13/RNM-Valve-Manager`, React + TypeScript + Vite, published by GitHub Actions to GitHub Pages.
-- **Private operational data (planned):** `ezequielplay13/RNM-Valve-Manager-Data`. Never publish this repository through Pages or include its operational files in the frontend build.
+- **Code and shared data:** `ezequielplay13/RNM-Valve-Manager`, React + TypeScript + Vite, published by GitHub Actions to GitHub Pages.
+- **Shared data:** `data/state.json` in the same public repository. No separate private repository.
 - **No external runtime or database.** Existing ASP.NET scaffolding is legacy and is not deployed; production design does not use ASP.NET or PostgreSQL.
 - The currently published application is a localStorage demonstration with fictional data, not a shared application.
 
-The static interface may be public, but operational data must only be fetched after a successful authenticated and authorized GitHub API request. GitHub Pages does not run an application backend.
+The shared JSON and its Git history are publicly readable without authentication. The owner has chosen public visibility; store only data approved for public disclosure, including any IP addresses, observations or locations. Never commit credentials, secrets or sensitive infrastructure details. GitHub Pages does not run an application backend.
 
 ## Authentication and permissions — production gate
 
-Each user must have their own GitHub account and be authorized as a collaborator of the private data repository. The owner controls invitations and revocation. A personal-account private repository grants collaborators read/write access; a separate read-only role would require a different repository ownership/permissions design.
+Visitors require no authentication to consult public data. Editors must have their own GitHub account and repository write access. The owner controls invitations and revocation via GitHub Settings > Collaborators.
 
-Validate an individual GitHub API authentication flow before implementing or enabling operational mode. A GitHub web session by itself does not authorize requests from Pages. Prefer appropriately scoped, short-lived, per-user credentials; validate support for personal-repository collaborators and avoid broad classic PAT scopes. No embedded client secrets, shared tokens, credentials committed to Git, credential storage in localStorage, or copy of operational data in the public repo. Keep any browser session credential only in memory and handle expiry/revocation. If suitable authentication cannot be established under the GitHub-only constraint, keep the deployment in demo mode and revisit the trade-off rather than weakening security.
+Validate an individual GitHub API authentication flow with a second authorized account before enabling shared edits. Signing in to GitHub in another tab does not automatically authenticate API requests from Pages. Prefer appropriately scoped, short-lived, per-user credentials; validate token support for personal-repository collaborators and avoid broad classic PAT scopes. No embedded client secrets, shared tokens, credentials committed to Git, or credential storage in localStorage. Keep any browser session credential only in memory and handle expiry/revocation. If suitable authentication cannot be established, leave shared editing disabled rather than weakening security.
 
 References:
 - https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
@@ -29,9 +29,9 @@ References:
 
 ## Shared JSON persistence (proposed)
 
-Use one canonical `data/state.json` in the private repository initially, containing schema version, masters, valves, assignments, history and active edit leases. A single atomic versioned commit keeps current data and audit events together, including transfers. The code repository contains only synthetic fixtures or empty schema examples.
+Use one canonical `data/state.json` in this public repository, containing schema version, masters, valves, assignments, history and active edit leases. A single atomic versioned commit keeps current data and audit events together, including transfers. The initial state is empty. The schema contains only information approved for public disclosure.
 
-Fetch the latest JSON and blob SHA through the authenticated GitHub Contents API. Before each mutation, validate business invariants and required leases; append the corresponding history event and submit the entire updated state with the expected SHA. Never perform a blind overwrite. On version conflict, reload and validate again; retry a compatible operation only against the fresh state. Do not silently overwrite another user's data. Add size/rate monitoring before growth demands another design.
+Read the latest JSON and blob SHA through the GitHub Contents API; public reads do not require authentication. Writes require an authorized individual's credential. Before each mutation, validate business invariants and required leases; append the corresponding history event and submit the entire updated state with the expected SHA. Never perform a blind overwrite. On version conflict, reload and validate again; retry a compatible operation only against the fresh state. Do not silently overwrite another user's data. Add size/rate monitoring before growth demands another design.
 
 ## Audit history
 
@@ -45,8 +45,8 @@ One editor per Master in cooperating application clients; different Masters may 
 
 ## Production acceptance criteria
 
-- Private repository created and verified; no real data in public code or Pages.
-- Authorized users can access shared data; an unauthorized account cannot read or write it; revocation works.
+- Public repository and empty initial JSON verified; no secrets or unapproved data in code, JSON, Git history or Pages.
+- Anonymous visitors can read shared data; only authorized authenticated editors can write; revocation removes write access.
 - Two authorized users test same-Master and different-Master edits, cross-Master transfers, stale versions, connection failure, and abandoned leases.
 - All successful valve mutations preserve prior notes and locations; history survives reopening elsewhere and is recoverable from Git history.
 - Users understand the cooperative-lock and audit limitations; recovery procedures are tested.
