@@ -17,6 +17,10 @@ The current location is represented by the active assignment between a valve and
 
 Valve observations are also historical data. Every install, transfer and removal event stores the observation text as it existed at that moment. When an observation is edited, the API creates an ObservationUpdated event containing both the previous and new observation. The event-specific Note field separately records the reason or context for the operation. Historical events must not be updated or deleted through normal application operations; corrections are represented by new events.
 
+## History table presentation
+
+The history screen displays exactly five columns: **Data**, **Master**, **Linha**, **Operação** and **Observação**. Each row represents one audit event. For installation and movement, Master and Linha identify the destination; for removal, they identify the location from which the valve was removed. The observation column displays the valve observation snapshot for that event.
+
 ## Initial API surface
 - `GET/POST /api/masters`
 - `GET /api/masters/{id}`
