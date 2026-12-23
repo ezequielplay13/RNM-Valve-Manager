@@ -12,6 +12,7 @@ public sealed class ValvesController(ValveManagerDbContext db) : ControllerBase
     public sealed record CreateValveRequest(string Name, string? Notes, Guid MasterId, string Line, int PositionNumber, string? MovementNote);
     public sealed record MoveValveRequest(Guid MasterId, string Line, int PositionNumber, string? Note);
     public sealed record RemoveValveRequest(string? Note);
+    public sealed record UpdateObservationsRequest(string? Observations, string? ChangeNote);
 
     [HttpPost("valves")]
     public async Task<ActionResult<Valve>> Create(CreateValveRequest request, CancellationToken ct)
@@ -28,7 +29,8 @@ public sealed class ValvesController(ValveManagerDbContext db) : ControllerBase
         target.CurrentValveId = valve.Id;
         db.ValveMovements.Add(new ValveMovement { Valve = valve, EventType = "Installed",
             NewMasterId = target.MasterId, NewMasterName = target.Master!.Name, NewLine = target.Line,
-            NewPositionNumber = target.PositionNumber, Note = request.MovementNote?.Trim() });
+            NewPositionNumber = target.PositionNumber, PreviousValveNotes = null,
+            ValveNotesSnapshot = valve.Notes, Note = request.MovementNote?.Trim() });
         await db.SaveChangesAsync(ct); await tx.CommitAsync(ct);
         return CreatedAtAction(nameof(GetHistory), new { valveId = valve.Id }, valve);
     }
@@ -40,7 +42,7 @@ public sealed class ValvesController(ValveManagerDbContext db) : ControllerBase
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         var source = await db.ValvePositions.Include(p => p.Master).Include(p => p.CurrentValve)
             .FirstOrDefaultAsync(p => p.CurrentValveId == valveId, ct);
-        if (source is null) return NotFound("Valve has no current position.");
+        if (source?.CurrentValve is null) return NotFound("Valve has no current position.");
         var target = await db.ValvePositions.Include(p => p.Master)
             .FirstOrDefaultAsync(p => p.MasterId == request.MasterId && p.Line == request.Line && p.PositionNumber == request.PositionNumber, ct);
         if (target is null) return NotFound("Target position does not exist.");
@@ -50,7 +52,9 @@ public sealed class ValvesController(ValveManagerDbContext db) : ControllerBase
             PreviousMasterId = source.MasterId, PreviousMasterName = source.Master!.Name,
             PreviousLine = source.Line, PreviousPositionNumber = source.PositionNumber,
             NewMasterId = target.MasterId, NewMasterName = target.Master!.Name,
-            NewLine = target.Line, NewPositionNumber = target.PositionNumber, Note = request.Note?.Trim() });
+            NewLine = target.Line, NewPositionNumber = target.PositionNumber,
+            PreviousValveNotes = source.CurrentValve.Notes, ValveNotesSnapshot = source.CurrentValve.Notes,
+            Note = request.Note?.Trim() });
         await db.SaveChangesAsync(ct); await tx.CommitAsync(ct);
         return NoContent();
     }
@@ -59,14 +63,53 @@ public sealed class ValvesController(ValveManagerDbContext db) : ControllerBase
     public async Task<IActionResult> Remove(Guid valveId, RemoveValveRequest request, CancellationToken ct)
     {
         await using var tx = await db.Database.BeginTransactionAsync(ct);
-        var source = await db.ValvePositions.Include(p => p.Master)
+        var source = await db.ValvePositions.Include(p => p.Master).Include(p => p.CurrentValve)
             .FirstOrDefaultAsync(p => p.CurrentValveId == valveId, ct);
-        if (source is null) return NotFound("Valve has no current position.");
+        if (source?.CurrentValve is null) return NotFound("Valve has no current position.");
         source.CurrentValveId = null;
         db.ValveMovements.Add(new ValveMovement { ValveId = valveId, EventType = "Removed",
             PreviousMasterId = source.MasterId, PreviousMasterName = source.Master!.Name,
-            PreviousLine = source.Line, PreviousPositionNumber = source.PositionNumber, Note = request.Note?.Trim() });
+            PreviousLine = source.Line, PreviousPositionNumber = source.PositionNumber,
+            PreviousValveNotes = source.CurrentValve.Notes, ValveNotesSnapshot = source.CurrentValve.Notes,
+            Note = request.Note?.Trim() });
         await db.SaveChangesAsync(ct); await tx.CommitAsync(ct);
+        return NoContent();
+    }
+
+    [HttpPut("valves/{valveId:guid}/observations")]
+    public async Task<IActionResult> UpdateObservations(Guid valveId, UpdateObservationsRequest request, CancellationToken ct)
+    {
+        await using var tx = await db.Database.BeginTransactionAsync(ct);
+        var valve = await db.Valves.FirstOrDefaultAsync(v => v.Id == valveId, ct);
+        if (valve is null) return NotFound("Valve not found.");
+
+        var previousNotes = valve.Notes;
+        var newNotes = request.Observations?.Trim();
+        if (string.Equals(previousNotes, newNotes, StringComparison.Ordinal))
+            return NoContent();
+
+        var currentPosition = await db.ValvePositions.Include(p => p.Master)
+            .FirstOrDefaultAsync(p => p.CurrentValveId == valveId, ct);
+
+        valve.Notes = newNotes;
+        db.ValveMovements.Add(new ValveMovement
+        {
+            ValveId = valveId,
+            EventType = "ObservationUpdated",
+            PreviousMasterId = currentPosition?.MasterId,
+            PreviousMasterName = currentPosition?.Master?.Name,
+            PreviousLine = currentPosition?.Line,
+            PreviousPositionNumber = currentPosition?.PositionNumber,
+            NewMasterId = currentPosition?.MasterId,
+            NewMasterName = currentPosition?.Master?.Name,
+            NewLine = currentPosition?.Line,
+            NewPositionNumber = currentPosition?.PositionNumber,
+            PreviousValveNotes = previousNotes,
+            ValveNotesSnapshot = newNotes,
+            Note = request.ChangeNote?.Trim()
+        });
+        await db.SaveChangesAsync(ct);
+        await tx.CommitAsync(ct);
         return NoContent();
     }
 
