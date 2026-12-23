@@ -15,6 +15,13 @@ public sealed class ValveMovement
     public string? NewMasterName { get; set; }
     public string? NewLine { get; set; }
     public int? NewPositionNumber { get; set; }
+
+    // Snapshot of the valve's observation before and after this event.
+    // These values are immutable historical facts, independent of Valve.Notes.
+    public string? PreviousValveNotes { get; set; }
+    public string? ValveNotesSnapshot { get; set; }
+
+    // Observation specific to this movement/event (e.g. reason for transfer).
     public string? Note { get; set; }
     public string? Actor { get; set; }
 }
