@@ -52,6 +52,9 @@ export default function App() {
     if (destination.positions[targetKey]) { window.alert("A posição selecionada já está ocupada."); return; }
     const now = new Date();
     setMasters(old => old.map(m => {
+      if (current.id === destination.id && m.id === current.id) {
+        const next = { ...m.positions }; delete next[slot]; next[targetKey] = valve; return { ...m, positions: next };
+      }
       if (m.id === current.id) { const next = { ...m.positions }; delete next[slot]; return { ...m, positions: next }; }
       if (m.id === destination.id) return { ...m, positions: { ...m.positions, [targetKey]: valve } };
       return m;
