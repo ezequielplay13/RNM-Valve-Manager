@@ -9,7 +9,7 @@
 
 ## Proposed edit leases
 
-Each Master has an optional lease with holder identity, unique session ID and expiry. The browser reads the private canonical JSON state and acquires all required leases in one version-checked update. It renews existing leases while actively editing, checks ownership and expiry before every save, and releases on save/cancel. Abandoned leases can be reclaimed after expiry. Conflicting acquisitions must reload the latest state and refuse an occupied Master rather than overwriting it.
+Each Master has an optional lease with holder identity, a non-secret edit identifier and expiry. Never put authentication or session credentials in leases. Lease metadata is public and remains in Git history. The browser reads the public canonical JSON state and acquires all required leases in one version-checked update. It renews existing leases while actively editing, checks ownership and expiry before every save, and releases on save/cancel. Abandoned leases can be reclaimed after expiry. Conflicting acquisitions must reload the latest state and refuse an occupied Master rather than overwriting it.
 
 Different Masters can have distinct active leases, although changes to the same canonical JSON file must still be committed sequentially using optimistic concurrency. If the file SHA has changed, fetch fresh state and revalidate the possibly unrelated change. A cross-Master transfer commits both location changes and its history together or fails without any changes.
 
@@ -29,6 +29,6 @@ GitHub Pages is static. GitHub API file SHA checks prevent accidental lost updat
 - A stale writer cannot overwrite a more recent state.
 - An offline/closed session expires; another user can reclaim it.
 - Observation and location history are appended atomically and old notes remain visible.
-- Unauthorized users cannot fetch the private JSON; revoked accounts lose access.
+- Anonymous visitors can fetch the public JSON but cannot write; revoked accounts retain public read access only.
 
-Do not store actual RNM data, credentials, or operational history in the public code repository.
+Only store data and history approved for public disclosure. Never put credentials or sensitive infrastructure information in the public repository.
