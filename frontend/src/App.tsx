@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
-import { Activity, Archive, ArrowLeftRight, Plus, Search, Settings2, History, MapPin, Network, X } from "lucide-react";
+import { Activity, Archive, Plus, Search, Settings2, History, MapPin, Network, X } from "lucide-react";
 
 type Valve = { id: string; name: string; note: string; updatedAt: string };
 type Master = { id: string; name: string; location: string; ip: string; company: string; note: string; positions: Record<string, Valve> };
+type HistoryEntry = { id: string; date: string; master: string; line: string; operation: string; observation: string };
 const positions = (line: "A" | "B") => Array.from({ length: 31 }, (_, i) => `${i + 1}${line}`);
 const initialMasters: Master[] = [{
   id: "demo-1", name: "Master AS-i 01", location: "Exemplo — por configurar", ip: "192.168.0.10", company: "RNM", note: "Dados demonstrativos; substituir pelos dados reais.", positions: {
@@ -18,7 +19,7 @@ export default function App() {
   const [slot, setSlot] = useState("");
   const [masterForm, setMasterForm] = useState({ name: "", location: "", ip: "", company: "", note: "" });
   const [valveForm, setValveForm] = useState({ name: "", note: "" });
-  const [history, setHistory] = useState<{ at: string; valve: string; action: string; location: string; note: string }[]>([]);
+  const [history, setHistory] = useState<HistoryEntry[]>([]);
   const current = masters.find(m => m.id === selected) ?? masters[0];
   const filtered = useMemo(() => masters.filter(m => `${m.name} ${m.location} ${m.ip} ${m.company}`.toLowerCase().includes(query.toLowerCase())), [masters, query]);
   const count = (m: Master) => Object.keys(m.positions).length;
@@ -34,14 +35,14 @@ export default function App() {
     const now = new Date();
     const next = { id: previous?.id ?? crypto.randomUUID(), name: valveForm.name.trim(), note: valveForm.note.trim(), updatedAt: now.toISOString() };
     setMasters(old => old.map(m => m.id === current.id ? { ...m, positions: { ...m.positions, [slot]: next } } : m));
-    setHistory(old => [{ at: now.toLocaleString("pt-PT"), valve: next.name, action: previous ? "Dados atualizados" : "Registo inicial", location: `${current.name} · ${slot}`, note: next.note }, ...old]);
+    setHistory(old => [{ id: crypto.randomUUID(), date: now.toLocaleString("pt-PT"), master: current.name, line: slot.slice(-1), operation: previous ? "Atualização" : "Instalação", observation: next.note }, ...old]);
     setModal(null);
   }
   function removeValve() {
     const valve = current.positions[slot]; if (!valve) return;
     const now = new Date();
     setMasters(old => old.map(m => m.id === current.id ? { ...m, positions: Object.fromEntries(Object.entries(m.positions).filter(([p]) => p !== slot)) } : m));
-    setHistory(old => [{ at: now.toLocaleString("pt-PT"), valve: valve.name, action: "Removida da posição", location: `${current.name} · ${slot}`, note: "Remoção registada na interface de demonstração" }, ...old]);
+    setHistory(old => [{ id: crypto.randomUUID(), date: now.toLocaleString("pt-PT"), master: current.name, line: slot.slice(-1), operation: "Remoção", observation: valve.note }, ...old]);
     setModal(null);
   }
   return <div className="app-shell">
@@ -60,7 +61,9 @@ export default function App() {
         {(["A","B"] as const).map(line=><div className="line-section" key={line}><div className="line-title"><h3>Linha {line}</h3><span>{positions(line).filter(p=>current.positions[p]).length} ocupadas</span></div><div className="position-grid">{positions(line).map(p=>{const valve=current.positions[p];return <button key={p} className={`position ${valve?"occupied":""}`} onClick={()=>openValve(p)} title={valve ? valve.name : `Posição ${p} livre`}><b>{p}</b><span>{valve ? valve.name : "Livre"}</span></button>})}</div></div>)}
         {current.note && <div className="master-note"><b>Observações</b><p>{current.note}</p></div>}
       </div>}</section>
-      <section className="panel history-panel" id="history"><div className="panel-heading"><div><h2>Atividade recente</h2><p>Registos criados nesta sessão de demonstração.</p></div><History size={19}/></div>{history.length===0?<div className="empty-history">Ainda não existem movimentos nesta sessão.</div>:history.map((h,i)=><div className="history-row" key={i}><div className="history-dot"><ArrowLeftRight size={15}/></div><div className="history-main"><b>{h.valve}</b><span>{h.action} · {h.location}</span>{h.note&&<small>{h.note}</small>}</div><time>{h.at}</time></div>)}</section>
+      <section className="panel history-panel" id="history"><div className="panel-heading"><div><h2>Histórico de válvulas</h2><p>Registo cronológico das operações e observações.</p></div><History size={19}/></div>
+        {history.length===0?<div className="empty-history">Ainda não existem movimentos nesta sessão de demonstração.</div>:<div className="history-table-wrap"><table className="history-table"><thead><tr><th>Data</th><th>Master</th><th>Linha</th><th>Operação</th><th>Observação</th></tr></thead><tbody>{history.map(h=><tr key={h.id}><td>{h.date}</td><td>{h.master}</td><td><span className="line-chip">{h.line}</span></td><td>{h.operation}</td><td className="observation-cell">{h.observation || "—"}</td></tr>)}</tbody></table></div>}
+      </section>
     </main>
     {modal && <div className="overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setModal(null)}}><div className="modal"><div className="modal-head"><div><span className="eyebrow">{modal==="master"?"INFRAESTRUTURA":"POSIÇÃO "+slot}</span><h2>{modal==="master"?"Adicionar Master":"Válvula "+(current.positions[slot]?"— editar":"— novo registo")}</h2></div><button className="icon-button" onClick={()=>setModal(null)}><X size={18}/></button></div>
       {modal==="master"?<form onSubmit={saveMaster}><label>Nome do Master<input required value={masterForm.name} onChange={e=>setMasterForm({...masterForm,name:e.target.value})} placeholder="Ex.: Master AS-i 02"/></label><label>Empresa<input value={masterForm.company} onChange={e=>setMasterForm({...masterForm,company:e.target.value})} placeholder="Empresa"/></label><label>Localização<input required value={masterForm.location} onChange={e=>setMasterForm({...masterForm,location:e.target.value})} placeholder="Ex.: Linha de enchimento"/></label><label>Endereço IP<input value={masterForm.ip} onChange={e=>setMasterForm({...masterForm,ip:e.target.value})} placeholder="192.168.0.10"/></label><label>Observações <span>(opcional)</span><textarea value={masterForm.note} onChange={e=>setMasterForm({...masterForm,note:e.target.value})}/></label><div className="modal-actions"><button type="button" className="secondary" onClick={()=>setModal(null)}>Cancelar</button><button className="primary">Guardar Master</button></div></form>:<form onSubmit={saveValve}><label>Nome da válvula<input required value={valveForm.name} onChange={e=>setValveForm({...valveForm,name:e.target.value})} placeholder="Identificação da válvula"/></label><label>Observações <span>(opcional)</span><textarea value={valveForm.note} onChange={e=>setValveForm({...valveForm,note:e.target.value})} placeholder="Informação adicional"/></label><div className="modal-actions">{current.positions[slot]&&<button type="button" className="danger" onClick={removeValve}>Remover</button>}<button type="button" className="secondary" onClick={()=>setModal(null)}>Cancelar</button><button className="primary">Guardar válvula</button></div><p className="demo-warning">Atenção: esta versão é apenas uma demonstração local. Os dados ainda não são persistidos na base de dados nem sincronizados entre utilizadores.</p></form>}
