@@ -1,89 +1,54 @@
-# Architecture
+# Architecture — GitHub-only decision
 
-## Components
+## Deployment and repository separation
 
-- **Frontend:** React + TypeScript + Vite.
-- **Backend:** ASP.NET Core Web API.
-- **Data storage:** JSON files managed exclusively by the backend.
-- **Source control and CI:** GitHub repository and GitHub Actions.
-- **Runtime hosting:** a continuously running, centrally reachable backend host is required for multi-user access. GitHub Pages can publish the static frontend, but it does not run the ASP.NET Core API or provide a live shared JSON file service.
+- **Public code:** `ezequielplay13/RNM-Valve-Manager`, React + TypeScript + Vite, published by GitHub Actions to GitHub Pages.
+- **Private operational data (planned):** `ezequielplay13/RNM-Valve-Manager-Data`. Never publish this repository through Pages or include its operational files in the frontend build.
+- **No external runtime or database.** Existing ASP.NET scaffolding is legacy and is not deployed; production design does not use ASP.NET or PostgreSQL.
+- The currently published application is a localStorage demonstration with fictional data, not a shared application.
 
-No PostgreSQL or Entity Framework Core database is part of the current design.
+The static interface may be public, but operational data must only be fetched after a successful authenticated and authorized GitHub API request. GitHub Pages does not run an application backend.
 
-## Main domain entities
+## Authentication and permissions — production gate
 
-- **Master:** name, company, location, IP address, optional notes, active state.
-- **Valve:** stable permanent identity and name; current optional observation.
-- **ValvePosition:** one of 31 numbered positions on line A or B for a master.
-- **ValveMovement:** append-only audit event recording installation, transfer, removal or observation changes.
+Each user must have their own GitHub account and be authorized as a collaborator of the private data repository. The owner controls invitations and revocation. A personal-account private repository grants collaborators read/write access; a separate read-only role would require a different repository ownership/permissions design.
 
-## JSON storage
+Validate an individual GitHub API authentication flow before implementing or enabling operational mode. A GitHub web session by itself does not authorize requests from Pages. Prefer appropriately scoped, short-lived, per-user credentials; validate support for personal-repository collaborators and avoid broad classic PAT scopes. No embedded client secrets, shared tokens, credentials committed to Git, credential storage in localStorage, or copy of operational data in the public repo. Keep any browser session credential only in memory and handle expiry/revocation. If suitable authentication cannot be established under the GitHub-only constraint, keep the deployment in demo mode and revisit the trade-off rather than weakening security.
 
-The backend is the only component allowed to read or write operational JSON files. The frontend must use the API and must never commit operational data to the public GitHub repository.
+References:
+- https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens
+- https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository
+- https://docs.github.com/en/rest/repos/contents
 
-Initial data files:
-- `masters.json`
-- `valves.json`
-- `history.json`
+## Domain model
 
-Writes must be serialized by the backend, validated, and persisted using a safe atomic-replacement strategy with backup/recovery handling. A single active backend instance is the initial deployment assumption. If multiple backend instances are introduced, the lock and file-write coordination must move to a shared atomic coordination mechanism.
+- **Master:** permanent ID, name, location, IP, two lines, active state.
+- **Valve:** permanent ID independent of name or position, current name and optional observation.
+- **Position:** unique address 1A–31A or 1B–31B within a Master.
+- **History event:** immutable-by-application event ID, date/time, valve ID, valve name snapshot, actor, operation, previous and new location snapshots, and observation snapshots.
 
-## Audit approach
+## Shared JSON persistence (proposed)
 
-The current location is represented by the active assignment between a valve and a position. Every assignment change creates a movement event as part of the same serialized write operation. A movement stores snapshots of both previous and new master/line/position so history remains understandable if a master is later renamed or deactivated.
+Use one canonical `data/state.json` in the private repository initially, containing schema version, masters, valves, assignments, history and active edit leases. A single atomic versioned commit keeps current data and audit events together, including transfers. The code repository contains only synthetic fixtures or empty schema examples.
 
-Valve observations are also historical data. Every install, transfer and removal event stores the observation text as it existed at that moment. When an observation is edited, the API creates an ObservationUpdated event containing both the previous and new observation. The event-specific Note field separately records the reason or context for the operation. Historical events must not be updated or deleted through normal application operations; corrections are represented by new events.
+Fetch the latest JSON and blob SHA through the authenticated GitHub Contents API. Before each mutation, validate business invariants and required leases; append the corresponding history event and submit the entire updated state with the expected SHA. Never perform a blind overwrite. On version conflict, reload and validate again; retry a compatible operation only against the fresh state. Do not silently overwrite another user's data. Add size/rate monitoring before growth demands another design.
 
-## Multi-user presence and write locking
+## Audit history
 
-### Presence
+Every installation, move, removal, rename or observation edit appends a historical event in the same commit as the state change. Preserve permanent valve identifiers, old/new locations (including address), and old/new observation values. History keeps prior observations even if the current note is changed or cleared. Display exactly five columns: **Data**, **Master**, **Linha**, **Operação**, **Observação**. Internal metadata may support filtering and auditing without adding visible columns. Location shown is the destination for installs/moves, origin for removals.
 
-- Users must authenticate with individual accounts before being identified in the online-users view.
-- The client sends a heartbeat periodically while its session is active.
-- The backend records user identity, last-seen time and current activity (viewing or editing a Master).
-- A user is considered online only while their heartbeat is within the configured timeout.
-- Presence is informational and must never be treated as an authorization or lock by itself.
+Normal application operations never edit or delete historical events; corrections append events. Git commits provide version history and recovery, but direct collaborators with write access may bypass application rules. This is not a tamper-proof audit system.
 
-### Master-scoped exclusive editing lock
+## Collaboration
 
-- Only one user may hold an editing lock for a given Master at a time.
-- Different Masters may be edited simultaneously by different users.
-- Users may continue viewing a Master while another user holds its editing lock.
-- Before entering edit mode, the client requests a lock for the selected Master.
-- The backend atomically grants the lock if it is free, or returns a conflict containing the current lock holder and expiry if already held.
-- Every write that changes a Master, its positions, valves currently assigned to it, or their observations must validate that the caller owns the relevant Master lock.
-- A transfer between two different Masters requires locks for both source and destination Masters. The backend must acquire them atomically in a deterministic order; if both cannot be acquired, no data is changed.
-- A lock has a renewable lease. The client renews it while the user is actively editing. The backend automatically expires abandoned locks after the lease timeout.
-- Saving, cancelling or leaving edit mode releases the lock. A lost connection stops renewals and the lock expires automatically.
-- The backend, not the browser, is authoritative for lock ownership and expiry. All checks and writes must be performed server-side.
-- The JSON write operation must be serialized and atomic so concurrent requests cannot overwrite one another.
-- Lock events and failed conflict attempts should be logged for diagnostics. Audit history of valve operations remains append-only.
+One editor per Master in cooperating application clients; different Masters may be edited concurrently. Movement between Masters requires acquisition of both leases in one version-checked state update. Presence is advisory, not authentication. See [concurrency and presence](concurrency-and-presence.md).
 
-### Initial API surface for collaboration
+## Production acceptance criteria
 
-- `POST /api/presence/heartbeat`
-- `GET /api/presence`
-- `POST /api/masters/{id}/lock`
-- `POST /api/masters/{id}/lock/renew`
-- `DELETE /api/masters/{id}/lock`
-- `GET /api/masters/{id}/lock`
+- Private repository created and verified; no real data in public code or Pages.
+- Authorized users can access shared data; an unauthorized account cannot read or write it; revocation works.
+- Two authorized users test same-Master and different-Master edits, cross-Master transfers, stale versions, connection failure, and abandoned leases.
+- All successful valve mutations preserve prior notes and locations; history survives reopening elsewhere and is recoverable from Git history.
+- Users understand the cooperative-lock and audit limitations; recovery procedures are tested.
 
-## History table presentation
-
-The history screen displays exactly five columns: **Data**, **Master**, **Linha**, **Operação** and **Observação**. Each row represents one audit event. For installation and movement, Master and Linha identify the destination; for removal, they identify the location from which the valve was removed. The observation column displays the valve observation snapshot for that event.
-
-## Initial API surface
-
-- `GET/POST /api/masters`
-- `GET /api/masters/{id}`
-- `GET /api/masters/{id}/positions`
-- `POST /api/valves`
-- `POST /api/valves/{id}/move`
-- `POST /api/valves/{id}/remove`
-- `PUT /api/valves/{id}/observations`
-- `GET /api/valves/{id}/history`
-- `GET /api/history`
-
-## Security and operations
-
-Before production use, add authentication, role-based authorization, actor identity in audit events, HTTPS, scheduled backups of JSON files, backup restoration tests, and restricted access to the data directory. The public source repository must contain only code and synthetic example data, never real RNM operational data, credentials, IP inventories or valve history.
+UI development can proceed independently using fictional data. Operational mode remains disabled until these checks pass.
