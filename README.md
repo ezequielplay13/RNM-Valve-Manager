@@ -16,15 +16,15 @@ Current demo capabilities:
 
 **This is a demo, not shared production storage.** Do not enter real RNM operational data in the public demo. Local data stays in the current browser and is not synchronized between users.
 
-## Architecture decision: GitHub only
+## Architecture decision: one public GitHub repository
 
-- This public repository contains application code and fictional demo data only.
+- This public repository contains the application code and the shared JSON file at `data/state.json`.
 - GitHub Pages serves the static frontend; GitHub Actions builds/deploys it.
-- A separate private repository, `ezequielplay13/RNM-Valve-Manager-Data`, is planned for operational JSON. Its creation/access and authenticated integration are pending.
-- Only GitHub accounts authorized on the private repository may access operational data; the owner manages collaborators in GitHub.
-- No external hosting, ASP.NET runtime or PostgreSQL is planned. The existing `backend/` source is legacy scaffolding, not part of the deployed architecture.
+- Public visitors may read the shared JSON without a GitHub account. Writing requires an individually authenticated GitHub user with repository write access.
+- The owner manages collaborators through GitHub repository settings.
+- No separate data repository, external hosting, ASP.NET runtime or PostgreSQL is planned. The existing `backend/` source is legacy scaffolding, not part of the deployed architecture.
 
-The public page itself is accessible without authentication; operational data MUST remain inaccessible until an individual user is authenticated and authorized. The browser must never contain a shared credential or embedded secret. A suitable GitHub authentication mechanism must be validated with a second authorized account before connecting real data; signing into GitHub in another tab alone does not authenticate the REST API.
+**All committed data and its Git history are public.** Store only information approved for public disclosure; never commit secrets, credentials or sensitive infrastructure details. The initial shared state is empty. The frontend storage integration must be validated before replacing demo mode.
 
 See [architecture](docs/architecture.md) and [concurrency and presence](docs/concurrency-and-presence.md) for the design and its limits.
 
@@ -43,8 +43,8 @@ GitHub Actions publishes the compiled static app to Pages when frontend code cha
 
 ## Next steps
 
-1. Create the private data repository and confirm visibility and access.
-2. Develop the visual interface and valve-management functionality with fictional data.
-3. Validate individual GitHub authentication, permissions, shared JSON, conflicting writes, Master-scoped cooperative locks, and observation history with two users before operational use.
+1. Initialize the public shared JSON and prepare the GitHub storage adapter.
+2. Develop the visual interface and integrate public reading and individually authenticated editing.
+3. Validate permissions, conflicting writes, Master-scoped cooperative locks, and observation history with two users before operational use.
 
 The GitHub-only design can prevent accidental overwrites in cooperating clients using file-version checks. It does not provide server-enforced application locks or tamper-proof history against a collaborator with direct repository write access.
