@@ -21,6 +21,7 @@ body{font-size:15px}.nav{font-size:15px}.brand b{font-size:17px}.brand small,.si
   align-items: center;
   gap: 8px;
   box-shadow: 0 2px 6px #102a431a;
+  border-bottom: 3px solid #e8b44b;
 }
 .app-shell > .sidebar .brand {
   flex: 0 0 auto;
