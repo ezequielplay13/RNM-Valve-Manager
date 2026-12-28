@@ -22,3 +22,11 @@
 .company-masters .master-table tbody td:first-child b{font-size:14px;font-weight:700;color:#142e40}
 .company-masters .master-table tbody tr{background:#fff;cursor:pointer}.company-masters .master-table tbody tr:hover{background:#f7f9fa}
 .company-masters .history-table-wrap:has(>.master-table){border:1px solid #e1e5e8;border-radius:10px;overflow:auto}
+
+/* Consistent secondary columns, excluding the history table. */
+.company-masters .master-table tbody td:not(:first-child),
+.admin-company-table tbody td:not(:first-child){font-family:inherit;font-size:14px;font-weight:400;color:#142e40;text-align:left;line-height:1.45;vertical-align:middle}
+.company-masters .master-table thead th,
+.admin-company-table thead th,
+.admin-company-table .admin-master-heading th{font-family:inherit;font-size:13px;font-weight:700;color:#506675;background:#f2f4f6;text-align:left;vertical-align:middle;letter-spacing:0;text-transform:uppercase}
+.admin-company-table .admin-master-row td{background:#fff}
