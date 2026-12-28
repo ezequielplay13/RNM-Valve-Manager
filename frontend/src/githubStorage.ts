@@ -156,11 +156,21 @@ export async function saveSharedState(state: SharedState, expectedSha: string, t
 
 /** Public viewers use the raw public file to avoid REST's shared anonymous-IP quota. */
 export async function loadPublicState(): Promise<SharedState> {
-  const response = await fetch(`https://raw.githubusercontent.com/${repository}/${branch}/data/state.json?t=${Date.now()}`, { cache: "no-store" });
-  await requireOk(response);
-  const state: unknown = await response.json();
-  assertState(state);
-  return state;
+  // Public REST reads require no token. Prefer the same authoritative endpoint
+  // used by authenticated sessions; raw CDN responses can lag behind commits.
+  try {
+    return (await loadSharedState()).state;
+  } catch (restError) {
+    try {
+      const response = await fetch(`https://raw.githubusercontent.com/${repository}/${branch}/data/state.json?t=${Date.now()}`, { cache: "no-store" });
+      await requireOk(response);
+      const state: unknown = await response.json();
+      assertState(state);
+      return state;
+    } catch {
+      throw restError;
+    }
+  }
 }
 export type Identity = {login:string; admin:boolean};
 export type Edit = (state: SharedState, actor: Identity) => SharedState;
