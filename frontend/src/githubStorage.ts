@@ -105,10 +105,22 @@ export async function loadSharedState(token?: string): Promise<VersionedState> {
   const response = await fetch(`${stateUrl}?ref=${branch}`, { headers: headers(token), cache: "no-store" });
   await requireOk(response);
   const file = await response.json() as { type?: string; sha?: string; encoding?: string; content?: string };
-  if (file.type !== "file" || file.encoding !== "base64" || !file.sha || typeof file.content !== "string") {
+  if (file.type !== "file" || !file.sha || !/^[a-f0-9]{40}$/i.test(file.sha)) {
     throw new Error("Resposta inesperada ao carregar o JSON partilhado.");
   }
-  const state: unknown = JSON.parse(decode(file.content));
+  let json: string;
+  if (file.encoding === "base64" && file.content) {
+    json = decode(file.content);
+  } else {
+    // Contents API omits inline content for files above 1 MB.
+    // Read the immutable blob by SHA, not the mutable branch, to keep optimistic writes safe.
+    const rawHeaders = headers(token);
+    rawHeaders.set("Accept", "application/vnd.github.raw+json");
+    const raw = await fetch(`${repoUrl}/git/blobs/${file.sha}`, { headers: rawHeaders, cache: "no-store" });
+    await requireOk(raw);
+    json = await raw.text();
+  }
+  const state: unknown = JSON.parse(json);
   assertState(state);
   return { state, sha: file.sha };
 }
