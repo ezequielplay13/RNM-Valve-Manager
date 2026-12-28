@@ -95,3 +95,16 @@ body{font-size:15px}.nav{font-size:15px}.brand b{font-size:17px}.brand small,.si
     border: 0;
   }
 }
+
+
+/* Shared GitHub status and edit leases */
+.session-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0 18px;font-size:13px;color:#536979}
+.sync-status{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.sync-status .secondary{font-size:12px;padding:6px 10px}
+.sync-error{color:#a7352c;background:#fff0ee;border-radius:6px;padding:8px 10px;font-size:13px;overflow-wrap:anywhere}
+.lock-info{display:block;color:#926016;font-size:12px;font-weight:500;margin:5px 0}
+button:disabled{cursor:not-allowed;opacity:.5}
+.modal input[readonly],.modal textarea[readonly]{background:#f5f7f8;color:#536979}
+.edit-overlay{z-index:50}
+.login-overlay{z-index:70}
+.master-popup>.lock-info,.master-popup>.sync-error{margin:12px 20px 0}

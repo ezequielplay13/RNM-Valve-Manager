@@ -1,50 +1,35 @@
 # RNM Valve Manager
 
-Web application for managing AS-i Masters, lines and positions (1A–31A and 1B–31B per Master), valves and valve-location history.
+Gestão de Masters ASi, válvulas e histórico de localização, com duas linhas por Master e 62 endereços por linha (1A–31A e 1B–31B).
 
-## Published demo
+## Aplicação
 
 https://ezequielplay13.github.io/RNM-Valve-Manager/
 
-Current demo capabilities:
-- Create and edit Masters.
-- View each Master's two AS-i lines and 62 positions.
-- Register, edit, transfer and remove valves.
-- Search Masters and registered valves.
-- Review the five-column history (Data, Master, Linha, Operação, Observação), including a per-valve history filter.
-- Store demo data in the current browser using localStorage.
+- Consulta pública, sem conta nem token.
+- Edição com uma conta GitHub autorizada e o seu token pessoal. A área Administrador exige a permissão GitHub de administrador.
+- Dados sincronizados com `data/state.json` no mesmo repositório, em vez de localStorage. Não há migração automática de dados de demonstração de navegadores.
+- Bloqueio cooperativo por Master durante a edição, com renovação e expiração automática. Transferir uma válvula valida a origem e o destino numa única transação.
+- Histórico de válvulas e Masters, incluindo observações anteriores, guardado com a alteração dos dados.
 
-**This is a demo, not shared production storage.** Do not enter real RNM operational data in the public demo. Local data stays in the current browser and is not synchronized between users.
+## Acesso e produção
 
-## Architecture decision: one public GitHub repository
+O proprietário gere os colaboradores em Settings → Collaborators. Em repositórios pessoais GitHub o proprietário tem administração; os colaboradores têm escrita. Para o proprietário, criar um token fine-grained limitado a este repositório, com Contents: Read and write. Confirmar a disponibilidade de tokens com colaboradores antes de produção; o GitHub tem limitações para fine-grained PATs de colaboradores externos. Não usar um token partilhado nem inserir tokens no código, dados, chat ou commits. O token da sessão fica apenas em memória.
 
-- This public repository contains the application code and the shared JSON file at `data/state.json`.
-- GitHub Pages serves the static frontend; GitHub Actions builds/deploys it.
-- Public visitors may read the shared JSON without a GitHub account. Writing requires an individually authenticated GitHub user with repository write access.
-- The owner manages collaborators through GitHub repository settings.
-- No separate data repository, external hosting, ASP.NET runtime or PostgreSQL is planned. The existing `backend/` source is legacy scaffolding, not part of the deployed architecture.
+Todos os dados, incluindo IPs, localizações, observações, histórico, nomes de utilizador e metadados dos bloqueios, são públicos e permanecem no histórico Git. Publicar apenas informação aprovada para divulgação.
 
-**All committed data and its Git history are public.** Store only information approved for public disclosure; never commit secrets, credentials or sensitive infrastructure details. The initial shared state is empty. The frontend storage integration must be validated before replacing demo mode.
+A aplicação usa GitHub Pages, GitHub Actions e a API GitHub, sem base de dados externa. O diretório backend é scaffolding antigo e não é utilizado.
 
-See [architecture](docs/architecture.md) and [concurrency and presence](docs/concurrency-and-presence.md) for the design and its limits.
+**Limites:** as permissões de escrita são verificadas pelo GitHub; os papéis da interface, os bloqueios e o histórico append-only são aplicados por clientes cooperativos, não por um backend. Um colaborador com acesso direto de escrita pode contornar essas regras. A leitura é por polling, não em tempo real. O JSON tem limites de tamanho e a API de frequência. Não fazer force-push nem editar o JSON diretamente em utilização concorrente.
 
-## Development
-
-Requirements: Node.js 20+ and npm.
+## Desenvolvimento
 
 ```bash
 cd frontend
 npm install
-npm run dev
+npm test
 npm run build
+npm run dev
 ```
 
-GitHub Actions publishes the compiled static app to Pages when frontend code changes on main.
-
-## Next steps
-
-1. Initialize the public shared JSON and prepare the GitHub storage adapter.
-2. Develop the visual interface and integrate public reading and individually authenticated editing.
-3. Validate permissions, conflicting writes, Master-scoped cooperative locks, and observation history with two users before operational use.
-
-The GitHub-only design can prevent accidental overwrites in cooperating clients using file-version checks. It does not provide server-enforced application locks or tamper-proof history against a collaborator with direct repository write access.
+Os testes automatizados simulam a API e as concorrências sem tocar nos dados públicos. Antes de carregar dados reais, validar com dois utilizadores reais: tokens, edição de Masters distintos, exclusão mútua no mesmo Master, expiração, transferência, revogação de acesso e atualização da consulta pública. Ver [arquitetura](docs/architecture.md), [modelo](docs/data-model.md) e [concorrência](docs/concurrency-and-presence.md).

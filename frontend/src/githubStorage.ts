@@ -9,12 +9,13 @@ const branch = "main";
 export type Line = "A" | "B";
 export type MasterRecord = { id: string; name: string; location: string; ip: string; active: boolean; company?: string; note?: string };
 export type ValveRecord = { id: string; name: string; observation: string; active: boolean };
-export type Assignment = { valveId: string; masterId: string; line: Line; position: string };
-export type LocationSnapshot = { masterId: string; masterName: string; line: Line; position: string };
-export type HistoryRecord = { id: string; date: string; valveId: string; valveName: string; actor: string; operation: string; from: LocationSnapshot | null; to: LocationSnapshot | null; observation: string; previousObservation?: string };
+export type Assignment = { valveId: string; masterId: string; bus?: 1 | 2; line: Line; position: string };
+export type LocationSnapshot = { masterId: string; masterName: string; company?: string; bus?: 1 | 2; line: Line; position: string };
+export type HistoryRecord = { id: string; date: string; valveId: string; valveName: string; actor: string; operation: string; from: LocationSnapshot | null; to: LocationSnapshot | null; observation: string; previousObservation?: string; company?: string; masterId?: string; masterName?: string };
 export type MasterLease = { masterId: string; holder: string; editId: string; expiresAt: string };
 export type SharedState = {
   schemaVersion: 1;
+  companies?: string[];
   masters: MasterRecord[];
   valves: ValveRecord[];
   assignments: Assignment[];
@@ -58,12 +59,29 @@ function encode(content: string): string {
   return btoa(binary);
 }
 
-function assertState(value: unknown): asserts value is SharedState {
+export function assertState(value: unknown): asserts value is SharedState {
   if (!value || typeof value !== "object") throw new Error("JSON partilhado inválido.");
   const data = value as Record<string, unknown>;
   if (data.schemaVersion !== 1 || !["masters", "valves", "assignments", "history", "leases"].every(key => Array.isArray(data[key]))) {
     throw new Error("Estrutura ou versão do JSON partilhado incompatível.");
   }
+  if (data.companies !== undefined && (!Array.isArray(data.companies) || !data.companies.every(c => typeof c === "string"))) throw new Error("Empresas inválidas no JSON partilhado.");
+  const state=value as SharedState;
+  const valid=(ok:unknown)=>{if(!ok)throw new Error("Registos partilhados inconsistentes. A edição foi bloqueada.");};
+  const text=(x:unknown)=>typeof x==="string";
+  const unique=(items:string[])=>new Set(items).size===items.length;
+  valid(state.masters.every(m=>m&&text(m.id)&&text(m.name)&&text(m.location)&&text(m.ip)&&typeof m.active==="boolean"&&(m.company===undefined||text(m.company))&&(m.note===undefined||text(m.note))));
+  valid(state.valves.every(v=>v&&text(v.id)&&text(v.name)&&text(v.observation)&&typeof v.active==="boolean"));
+  valid(unique(state.masters.map(m=>m.id))&&unique(state.valves.map(v=>v.id)));
+  const masterIds=new Set(state.masters.filter(m=>m.active).map(m=>m.id)),valveIds=new Set(state.valves.filter(v=>v.active).map(v=>v.id));
+  const address=/^(?:[1-9]|[12][0-9]|3[01])[AB]$/;
+  valid(state.assignments.every(a=>a&&masterIds.has(a.masterId)&&valveIds.has(a.valveId)&&address.test(a.position)&&a.position.endsWith(a.line)&&["A","B"].includes(a.line)&&(a.bus===undefined||a.bus===1||a.bus===2)));
+  valid(unique(state.assignments.map(a=>a.valveId))&&unique(state.assignments.map(a=>JSON.stringify([a.masterId,a.bus??1,a.position]))));
+  valid(state.history.every(h=>h&&[h.id,h.date,h.valveId,h.valveName,h.actor,h.operation,h.observation].every(text)));
+  valid(unique(state.history.map(h=>h.id)));
+  valid(state.leases.every(l=>l&&[l.masterId,l.holder,l.editId,l.expiresAt].every(text)&&Number.isFinite(Date.parse(l.expiresAt))));
+  valid(unique(state.leases.map(l=>l.masterId)));
+
 }
 
 /** Public read; accepts an optional individual credential for authenticated rate limits. */
@@ -80,7 +98,7 @@ export async function loadSharedState(token?: string): Promise<VersionedState> {
 }
 
 /** Verify individual identity and repository-level push permission. Actual write is still checked by GitHub. */
-export async function verifyEditor(token: string): Promise<string> {
+export async function verifyEditor(token: string): Promise<{login:string; admin:boolean}> {
   if (!token.trim()) throw new GitHubStorageError("Autenticação GitHub necessária para editar.", 401);
   const [user, repo] = await Promise.all([
     fetch(`${apiBase}/user`, { headers: headers(token), cache: "no-store" }),
@@ -93,14 +111,13 @@ export async function verifyEditor(token: string): Promise<string> {
   if (!profile.login || !(metadata.permissions?.push || metadata.permissions?.admin)) {
     throw new GitHubStorageError("Esta conta não tem permissão para editar este repositório.", 403);
   }
-  return profile.login;
+  return {login:profile.login, admin:metadata.permissions?.admin === true};
 }
 
 /** One version-checked write. No automatic retry: re-read and revalidate the domain operation on conflict. */
 export async function saveSharedState(state: SharedState, expectedSha: string, token: string): Promise<string> {
   assertState(state);
   if (!/^[a-f0-9]{40}$/i.test(expectedSha)) throw new Error("É necessário indicar a versão atual do ficheiro.");
-  await verifyEditor(token);
   const requestHeaders = headers(token);
   requestHeaders.set("Content-Type", "application/json");
   const response = await fetch(stateUrl, {
@@ -112,4 +129,37 @@ export async function saveSharedState(state: SharedState, expectedSha: string, t
   const result = await response.json() as { content?: { sha?: string } };
   if (!result.content?.sha) throw new Error("O GitHub não devolveu a nova versão. Volta a carregar os dados antes de editar.");
   return result.content.sha;
+}
+
+
+/** Public viewers use the raw public file to avoid REST's shared anonymous-IP quota. */
+export async function loadPublicState(): Promise<SharedState> {
+  const response = await fetch(`https://raw.githubusercontent.com/${repository}/${branch}/data/state.json?t=${Date.now()}`, { cache: "no-store" });
+  await requireOk(response);
+  const state: unknown = await response.json();
+  assertState(state);
+  return state;
+}
+export type Identity = {login:string; admin:boolean};
+export type Edit = (state: SharedState, actor: Identity) => SharedState;
+/** Retry only when a fresh file SHA proves another commit won. Reapply the operation, never the stale document. */
+export async function transact(token: string, edit: Edit, adminOnly = false): Promise<SharedState> {
+  const actor = await verifyEditor(token);
+  if (adminOnly && !actor.admin) throw new GitHubStorageError("Operação reservada ao administrador do repositório.",403);
+  let latest = await loadSharedState(token);
+  for (let attempt=0; attempt<4; attempt++) {
+    const next = edit(latest.state,actor);
+    if (JSON.stringify(next) === JSON.stringify(latest.state)) return latest.state;
+    try {
+      await saveSharedState(next,latest.sha,token);
+      return next;
+    } catch (error) {
+      if (!(error instanceof GitHubStorageError) || ![409,422].includes(error.status) || attempt===3) throw error;
+      await new Promise(resolve=>setTimeout(resolve,1000 + Math.random()*500));
+      const fresh = await loadSharedState(token);
+      if (fresh.sha===latest.sha) throw error;
+      latest=fresh;
+    }
+  }
+  throw new Error("Conflito de gravação. Tenta novamente.");
 }
