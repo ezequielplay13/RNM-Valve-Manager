@@ -128,29 +128,135 @@ button:disabled{cursor:not-allowed;opacity:.5}
 .app-shell > .sidebar button { font-family: inherit; }
 #root > div > .panel > h1 { font-family: "Montserrat", "Segoe UI", sans-serif; }
 
-/* Keep history scrolling inside the table, with a fixed column header. */
-.app-shell:has(> .main > #history) {
+
+/* Shared main-page table layout: Masters, History and Administration. */
+.app-shell {
   height: 100dvh;
   min-height: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
-.app-shell:has(> .main > #history) > .sidebar { flex-shrink: 0; }
-.app-shell:has(> .main > #history) > .main {
+.app-shell > .sidebar { flex-shrink: 0; }
+.app-shell > .main {
   flex: 1 1 0;
   min-height: 0;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
-.app-shell:has(> .main > #history) > .main > :not(#history) { flex-shrink: 0; }
-#history { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
-#history > .company-controls, #history > .history-tools { flex-shrink: 0; }
-#history > .history-table-wrap { flex: 1 1 0; min-height: 0; overflow: auto; }
-#history > .history-table-wrap > .history-table thead th { position: sticky; top: 0; z-index: 1; background: #f7f9fa; }
-@media (max-height: 480px) {
-  .app-shell:has(> .main > #history) { height: auto; min-height: 100dvh; overflow: visible; }
-  .app-shell:has(> .main > #history) > .main { overflow: visible; }
-  #history > .history-table-wrap { flex: auto; max-height: 55dvh; }
+.app-shell > .main > :not(.company-masters):not(#history) { flex-shrink: 0; }
+.app-shell > .main > .topbar { min-height: 54px; }
+.app-shell > .main > .company-masters,
+.app-shell > .main > #history {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 20px !important;
+  border: 1px solid #e3e9ed;
+  border-radius: 11px;
+  overflow: hidden;
 }
+.app-shell > .main > .company-masters > .company-controls,
+.app-shell > .main > #history > .company-controls {
+  flex: 0 0 auto;
+  min-height: 44px;
+  margin: 0 0 16px;
+  align-items: center;
+}
+.app-shell > .main > .company-masters .master-search-control .search,
+.app-shell > .main > #history .master-search-control .search {
+  height: 40px;
+  min-width: 0;
+}
+/* Reserve the same toolbar space in the administrator view, which has no search. */
+.app-shell > .main > .admin-company-panel { padding-top: 80px !important; }
+.app-shell > .main > #history > .history-tools { flex-shrink: 0; margin-bottom: 12px; }
+.app-shell > .main > .company-masters > .history-table-wrap,
+.app-shell > .main > #history > .history-table-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  border: 1px solid #e1e5e8;
+  border-radius: 10px;
+}
+.app-shell > .main > .company-masters > .history-table-wrap > .history-table,
+.app-shell > .main > #history > .history-table-wrap > .history-table {
+  width: 100%;
+  table-layout: fixed;
+  min-width: 920px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+}
+.app-shell > .main > #history > .history-table-wrap > .history-table { min-width: 940px; }
+.app-shell > .main > .company-masters > .history-table-wrap > .history-table thead th,
+.app-shell > .main > #history > .history-table-wrap > .history-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f2f4f6;
+  color: #506675;
+  padding: 10px 20px;
+  height: 58px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.app-shell > .main > .company-masters > .history-table-wrap > .history-table tbody td,
+.app-shell > .main > #history > .history-table-wrap > .history-table tbody td {
+  padding: 8px 20px;
+  height: 42px;
+  font-size: 14px;
+  color: #142e40;
+  line-height: 1.45;
+  vertical-align: middle;
+  text-align: left;
+  border-top: 0;
+  border-bottom: 1px solid #e4e7e9;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.app-shell > .main > .admin-company-panel .admin-master-row td:first-child {
+  padding-left: 50px;
+}
+.app-shell > .main > .company-masters > .history-table-wrap .master-table thead th:nth-child(1) { width: 32%; }
+.app-shell > .main > .company-masters > .history-table-wrap .master-table thead th:nth-child(2) { width: 24%; }
+.app-shell > .main > .company-masters > .history-table-wrap .master-table thead th:nth-child(3) { width: 16%; }
+.app-shell > .main > .company-masters > .history-table-wrap .master-table thead th:nth-child(4),
+.app-shell > .main > .company-masters > .history-table-wrap .master-table thead th:nth-child(5) { width: 14%; }
+#history .history-table thead th:nth-child(1) { width: 17%; }
+#history .history-table thead th:nth-child(2) { width: 22%; }
+#history .history-table thead th:nth-child(3) { width: 8%; }
+#history .history-table thead th:nth-child(4) { width: 10%; }
+#history .history-table thead th:nth-child(5) { width: 18%; }
+#history .history-table thead th:nth-child(6) { width: 25%; }
+#history .history-table tbody td.observation-cell { min-width: 0; white-space: pre-wrap; }
+.app-shell > .main > .company-masters > .global-search-results {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 35%;
+  overflow: auto;
+}
+@media (max-height: 600px), (max-width: 760px) {
+  .app-shell { height: auto; min-height: 100dvh; overflow: visible; }
+  .app-shell > .main { flex: 1 1 auto; overflow: visible; }
+  .app-shell > .main > .company-masters,
+  .app-shell > .main > #history { flex: 0 0 auto; }
+  .app-shell > .main > .company-masters > .history-table-wrap,
+  .app-shell > .main > #history > .history-table-wrap { flex: 0 0 auto; min-height: 100px; max-height: 55dvh; }
+}
+.app-shell > .main > #history .history-table :is(th, td):is(:nth-child(3), :nth-child(4)) { padding-left: 10px; padding-right: 10px; }
+.app-shell > .main > #history .history-table tbody td.empty-history { text-align: center; padding: 24px 12px; color: #718391; font-weight: 400; }
