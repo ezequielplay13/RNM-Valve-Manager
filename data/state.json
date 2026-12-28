@@ -162,6 +162,15 @@
       "active": true,
       "company": "RNM - Landim",
       "note": ""
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim",
+      "name": "ZR_MasterASI_PAC_2",
+      "ip": "192.168.50.175",
+      "location": "Por indicar",
+      "active": true,
+      "company": "RNM - Landim",
+      "note": ""
     }
   ],
   "valves": [
@@ -8412,6 +8421,690 @@
     {
       "id": "master-ptb4-asi6-landim-1-26B",
       "name": "V5[12,70]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-1A",
+      "name": "VR[31,1]",
+      "observation": "XV-701",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-2A",
+      "name": "VR[30,1]",
+      "observation": "XV-601",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-3A",
+      "name": "VR[20,20]",
+      "observation": "XV-220 A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-4A",
+      "name": "VR[20,21]",
+      "observation": "XV-221A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-5A",
+      "name": "VR[20,19]",
+      "observation": "XV-219A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-6A",
+      "name": "VR[20,15]",
+      "observation": "XV-215A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-7A",
+      "name": "VR[20,16]",
+      "observation": "XV-216A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-8A",
+      "name": "VR[20,22]",
+      "observation": "XV-222A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-9A",
+      "name": "VR[30,11]",
+      "observation": "XV-301",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-10A",
+      "name": "VR[30,12]",
+      "observation": "XV-302",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-11A",
+      "name": "VR[30,13]",
+      "observation": "XV-303",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-12A",
+      "name": "VR[30,14]",
+      "observation": "XV-304",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-13A",
+      "name": "VR[31,2]",
+      "observation": "XV-702",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-14A",
+      "name": "VR[31,3]",
+      "observation": "XV-703",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-15A",
+      "name": "VR[30,3]",
+      "observation": "XV-603",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-16A",
+      "name": "VR[30,5]",
+      "observation": "XV-604",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-17A",
+      "name": "VR[30,2]",
+      "observation": "XV-602",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-18A",
+      "name": "VR[25,11]",
+      "observation": "XV-319",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-19A",
+      "name": "VR[24,11]",
+      "observation": "XV-311",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-20A",
+      "name": "VR[20,17]",
+      "observation": "XV-217A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-21A",
+      "name": "VR[25,6]",
+      "observation": "XV-316",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-22A",
+      "name": "VR[24,6]",
+      "observation": "XV-306",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-23A",
+      "name": "VR[24,25]",
+      "observation": "XV-325",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-24A",
+      "name": "VR[25,25]",
+      "observation": "XV-324",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-25A",
+      "name": "VR[26,10]",
+      "observation": "XV-410",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-26A",
+      "name": "VR[28,10]",
+      "observation": "XV-424",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-27A",
+      "name": "VR[21,20]",
+      "observation": "XV-220 B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-28A",
+      "name": "VR[21,17]",
+      "observation": "XV-217B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-29A",
+      "name": "VR[21,19]",
+      "observation": "XV-219B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-30A",
+      "name": "VR[21,22]",
+      "observation": "XV-222B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-31A",
+      "name": "VR[21,15]",
+      "observation": "XV-215B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-1B",
+      "name": "VR[21,16]",
+      "observation": "XV-216B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-2B",
+      "name": "VR[21,21]",
+      "observation": "XV-221B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-3B",
+      "name": "VR[30,6]",
+      "observation": "XV-605",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-4B",
+      "name": "VR[22,1]",
+      "observation": "XV-201C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-5B",
+      "name": "VR[22,2]",
+      "observation": "XV-202C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-6B",
+      "name": "VR[22,18]",
+      "observation": "XV-218C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-7B",
+      "name": "VR[22,3]",
+      "observation": "XV-203C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-8B",
+      "name": "VR[22,15]",
+      "observation": "XV-215C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-9B",
+      "name": "VR[22,16]",
+      "observation": "XV-216C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-10B",
+      "name": "VR[22,22]",
+      "observation": "XV-222C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-11B",
+      "name": "VR[22,17]",
+      "observation": "XV-217C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-12B",
+      "name": "VR[22,19]",
+      "observation": "XV-219C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-13B",
+      "name": "VR[22,20]",
+      "observation": "XV-220C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-14B",
+      "name": "VR[22,21]",
+      "observation": "XV-221C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-15B",
+      "name": "VR[20,31]",
+      "observation": "AR; Limpeza da válvula da alumina",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-16B",
+      "name": "VR[20,30]",
+      "observation": "ÁGUA; Limpeza da válvula da alumina",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-17B",
+      "name": "VR[21,31]",
+      "observation": "AR; Limpeza da válvula da alumina",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-18B",
+      "name": "VR[21,30]",
+      "observation": "ÁGUA; Limpeza da válvula da alumina",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-19B",
+      "name": "VR[22,31]",
+      "observation": "AR; Limpeza da válvula da alumina",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-20B",
+      "name": "VR[22,30]",
+      "observation": "ÁGUA; Limpeza da válvula da alumina",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-21B",
+      "name": "VR[30,15]",
+      "observation": "Válvula antes do permutador de grafite",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-30B",
+      "name": "VR[20,40]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-1-31B",
+      "name": "VR[22,40]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-1A",
+      "name": "VR[20,6]",
+      "observation": "XV-206A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-2A",
+      "name": "VR[20,8]",
+      "observation": "XV-208A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-3A",
+      "name": "VR[20,9]",
+      "observation": "XV-209A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-4A",
+      "name": "VR[20,18]",
+      "observation": "XV-218A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-5A",
+      "name": "VR[20,1]",
+      "observation": "XV-201A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-6A",
+      "name": "VR[20,2]",
+      "observation": "VX-202A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-7A",
+      "name": "VR[20,11]",
+      "observation": "XV-211A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-8A",
+      "name": "VR[20,10]",
+      "observation": "XV-210A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-9A",
+      "name": "VR[20,7]",
+      "observation": "XV-207A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-10A",
+      "name": "VR[20,4]",
+      "observation": "XV-204A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-11A",
+      "name": "VR[20,5]",
+      "observation": "XV-205A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-12A",
+      "name": "VR[20,12]",
+      "observation": "XV-212A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-13A",
+      "name": "VR[20,13]",
+      "observation": "XV-213A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-14A",
+      "name": "VR[30,23]",
+      "observation": "XV-322",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-15A",
+      "name": "VR[24,7]",
+      "observation": "XV-307",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-16A",
+      "name": "VR[25,7]",
+      "observation": "XV-315",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-17A",
+      "name": "VR[25,10]",
+      "observation": "XV-318",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-18A",
+      "name": "VR[25,8]",
+      "observation": "XV-317",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-19A",
+      "name": "VR[30,22]",
+      "observation": "xv-323",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-20A",
+      "name": "VR[24,9]",
+      "observation": "XV-309",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-21A",
+      "name": "VR[24,8]",
+      "observation": "XV-308",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-22A",
+      "name": "VR[24,10]",
+      "observation": "XV-310",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-23A",
+      "name": "VR[20,23]",
+      "observation": "XV - 223A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-24A",
+      "name": "VR[20,3]",
+      "observation": "XV -203A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-25A",
+      "name": "VR[21,4]",
+      "observation": "XV-204B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-26A",
+      "name": "VR[21,7]",
+      "observation": "XV-207B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-27A",
+      "name": "VR[21,5]",
+      "observation": "XV-205B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-28A",
+      "name": "VR[21,6]",
+      "observation": "XV-206B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-29A",
+      "name": "VR[21,8]",
+      "observation": "XV-208B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-30A",
+      "name": "VR[21,9]",
+      "observation": "XV-209B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-31A",
+      "name": "VR[21,11]",
+      "observation": "XV-211B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-1B",
+      "name": "VR[21,10]",
+      "observation": "XV-210B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-2B",
+      "name": "VR[21,12]",
+      "observation": "XV-212B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-3B",
+      "name": "VR[21,13]",
+      "observation": "XV-213B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-4B",
+      "name": "VR[21,23]",
+      "observation": "XV-223B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-5B",
+      "name": "VR[21,2]",
+      "observation": "XV-202B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-6B",
+      "name": "VR[21,1]",
+      "observation": "XV-201B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-7B",
+      "name": "VR[21,18]",
+      "observation": "XV-218B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-8B",
+      "name": "VR[21,3]",
+      "observation": "XV-203B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-9B",
+      "name": "VR[21,25]",
+      "observation": "XV-225B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-10B",
+      "name": "VR[24,5]",
+      "observation": "XV-305",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-11B",
+      "name": "VR[25,5]",
+      "observation": "XV-314",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-12B",
+      "name": "VR[30,26]",
+      "observation": "XV-327",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-13B",
+      "name": "VR[30,25]",
+      "observation": "XV-326",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-14B",
+      "name": "VR[20,24]",
+      "observation": "XV-224A",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-15B",
+      "name": "VR[21,24]",
+      "observation": "XV-224B",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-16B",
+      "name": "VR[22,24]",
+      "observation": "XV-224C; Reservado, ainda não endereçada",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-17B",
+      "name": "VR[22,6]",
+      "observation": "XV-206C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-18B",
+      "name": "VR[22,4]",
+      "observation": "XV-204C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-19B",
+      "name": "VR[22,7]",
+      "observation": "XV-207C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-20B",
+      "name": "VR[22,5]",
+      "observation": "XV-205C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-21B",
+      "name": "VR[22,8]",
+      "observation": "XV-208C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-22B",
+      "name": "VR[22,9]",
+      "observation": "XV-209C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-23B",
+      "name": "VR[22,25]",
+      "observation": "XV-225C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-24B",
+      "name": "VR[22,11]",
+      "observation": "XV-211C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-25B",
+      "name": "VR[22,10]",
+      "observation": "XV-210C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-26B",
+      "name": "VR[22,23]",
+      "observation": "XV-223C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-27B",
+      "name": "VR[22,12]",
+      "observation": "XV-212C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-28B",
+      "name": "VR[22,13]",
+      "observation": "XV-213C",
+      "active": true
+    },
+    {
+      "id": "master-zr-asi-pac-2-landim-2-30B",
+      "name": "VR[21,40]",
       "observation": "",
       "active": true
     }
@@ -17607,9 +18300,3215 @@
       "bus": 1,
       "line": "B",
       "position": "26B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-1A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "1A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-2A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "2A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-3A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "3A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-4A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "4A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-5A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "5A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-6A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "6A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-7A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "7A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-8A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "8A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-9A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "9A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-10A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "10A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-11A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "11A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-12A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "12A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-13A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "13A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-14A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "14A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-15A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "15A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-16A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "16A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-17A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "17A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-18A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "18A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-19A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "19A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-20A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "20A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-21A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "21A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-22A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "22A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-23A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "23A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-24A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "24A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-25A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "25A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-26A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "26A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-27A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "27A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-28A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "28A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-29A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "29A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-30A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "30A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-31A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "31A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-1B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "1B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-2B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "2B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-3B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "3B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-4B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "4B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-5B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "5B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-6B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "6B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-7B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "7B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-8B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "8B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-9B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "9B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-10B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "10B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-11B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "11B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-12B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "12B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-13B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "13B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-14B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "14B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-15B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "15B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-16B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "16B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-17B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "17B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-18B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "18B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-19B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "19B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-20B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "20B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-21B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "21B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-30B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "30B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-1-31B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "31B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-1A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "1A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-2A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "2A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-3A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "3A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-4A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "4A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-5A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "5A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-6A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "6A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-7A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "7A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-8A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "8A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-9A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "9A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-10A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "10A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-11A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "11A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-12A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "12A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-13A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "13A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-14A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "14A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-15A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "15A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-16A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "16A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-17A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "17A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-18A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "18A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-19A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "19A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-20A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "20A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-21A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "21A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-22A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "22A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-23A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "23A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-24A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "24A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-25A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "25A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-26A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "26A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-27A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "27A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-28A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "28A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-29A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "29A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-30A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "30A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-31A",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "A",
+      "position": "31A"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-1B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "1B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-2B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "2B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-3B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "3B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-4B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "4B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-5B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "5B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-6B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "6B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-7B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "7B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-8B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "8B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-9B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "9B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-10B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "10B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-11B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "11B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-12B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "12B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-13B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "13B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-14B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "14B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-15B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "15B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-16B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "16B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-17B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "17B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-18B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "18B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-19B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "19B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-20B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "20B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-21B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "21B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-22B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "22B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-23B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "23B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-24B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "24B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-25B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "25B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-26B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "26B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-27B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "27B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-28B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "28B"
+    },
+    {
+      "valveId": "master-zr-asi-pac-2-landim-2-30B",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "bus": 2,
+      "line": "B",
+      "position": "30B"
     }
   ],
   "history": [
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-created",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "",
+      "valveName": "",
+      "operation": "Criação de Master",
+      "from": null,
+      "to": null,
+      "observation": "IP: 192.168.50.175; Localização: Por indicar"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-1A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-1A",
+      "valveName": "VR[31,1]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "1A"
+      },
+      "observation": "XV-701"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-2A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-2A",
+      "valveName": "VR[30,1]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "2A"
+      },
+      "observation": "XV-601"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-3A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-3A",
+      "valveName": "VR[20,20]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "3A"
+      },
+      "observation": "XV-220 A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-4A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-4A",
+      "valveName": "VR[20,21]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "4A"
+      },
+      "observation": "XV-221A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-5A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-5A",
+      "valveName": "VR[20,19]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "5A"
+      },
+      "observation": "XV-219A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-6A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-6A",
+      "valveName": "VR[20,15]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "6A"
+      },
+      "observation": "XV-215A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-7A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-7A",
+      "valveName": "VR[20,16]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "7A"
+      },
+      "observation": "XV-216A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-8A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-8A",
+      "valveName": "VR[20,22]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "8A"
+      },
+      "observation": "XV-222A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-9A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-9A",
+      "valveName": "VR[30,11]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "9A"
+      },
+      "observation": "XV-301"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-10A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-10A",
+      "valveName": "VR[30,12]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "10A"
+      },
+      "observation": "XV-302"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-11A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-11A",
+      "valveName": "VR[30,13]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "11A"
+      },
+      "observation": "XV-303"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-12A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-12A",
+      "valveName": "VR[30,14]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "12A"
+      },
+      "observation": "XV-304"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-13A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-13A",
+      "valveName": "VR[31,2]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "13A"
+      },
+      "observation": "XV-702"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-14A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-14A",
+      "valveName": "VR[31,3]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "14A"
+      },
+      "observation": "XV-703"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-15A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-15A",
+      "valveName": "VR[30,3]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "15A"
+      },
+      "observation": "XV-603"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-16A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-16A",
+      "valveName": "VR[30,5]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "16A"
+      },
+      "observation": "XV-604"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-17A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-17A",
+      "valveName": "VR[30,2]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "17A"
+      },
+      "observation": "XV-602"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-18A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-18A",
+      "valveName": "VR[25,11]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "18A"
+      },
+      "observation": "XV-319"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-19A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-19A",
+      "valveName": "VR[24,11]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "19A"
+      },
+      "observation": "XV-311"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-20A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-20A",
+      "valveName": "VR[20,17]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "20A"
+      },
+      "observation": "XV-217A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-21A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-21A",
+      "valveName": "VR[25,6]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "21A"
+      },
+      "observation": "XV-316"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-22A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-22A",
+      "valveName": "VR[24,6]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "22A"
+      },
+      "observation": "XV-306"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-23A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-23A",
+      "valveName": "VR[24,25]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "23A"
+      },
+      "observation": "XV-325"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-24A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-24A",
+      "valveName": "VR[25,25]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "24A"
+      },
+      "observation": "XV-324"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-25A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-25A",
+      "valveName": "VR[26,10]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "25A"
+      },
+      "observation": "XV-410"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-26A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-26A",
+      "valveName": "VR[28,10]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "26A"
+      },
+      "observation": "XV-424"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-27A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-27A",
+      "valveName": "VR[21,20]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "27A"
+      },
+      "observation": "XV-220 B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-28A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-28A",
+      "valveName": "VR[21,17]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "28A"
+      },
+      "observation": "XV-217B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-29A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-29A",
+      "valveName": "VR[21,19]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "29A"
+      },
+      "observation": "XV-219B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-30A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-30A",
+      "valveName": "VR[21,22]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "30A"
+      },
+      "observation": "XV-222B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-31A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-31A",
+      "valveName": "VR[21,15]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "31A"
+      },
+      "observation": "XV-215B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-1B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-1B",
+      "valveName": "VR[21,16]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "1B"
+      },
+      "observation": "XV-216B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-2B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-2B",
+      "valveName": "VR[21,21]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "2B"
+      },
+      "observation": "XV-221B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-3B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-3B",
+      "valveName": "VR[30,6]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "3B"
+      },
+      "observation": "XV-605"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-4B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-4B",
+      "valveName": "VR[22,1]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "4B"
+      },
+      "observation": "XV-201C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-5B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-5B",
+      "valveName": "VR[22,2]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "5B"
+      },
+      "observation": "XV-202C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-6B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-6B",
+      "valveName": "VR[22,18]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "6B"
+      },
+      "observation": "XV-218C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-7B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-7B",
+      "valveName": "VR[22,3]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "7B"
+      },
+      "observation": "XV-203C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-8B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-8B",
+      "valveName": "VR[22,15]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "8B"
+      },
+      "observation": "XV-215C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-9B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-9B",
+      "valveName": "VR[22,16]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "9B"
+      },
+      "observation": "XV-216C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-10B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-10B",
+      "valveName": "VR[22,22]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "10B"
+      },
+      "observation": "XV-222C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-11B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-11B",
+      "valveName": "VR[22,17]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "11B"
+      },
+      "observation": "XV-217C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-12B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-12B",
+      "valveName": "VR[22,19]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "12B"
+      },
+      "observation": "XV-219C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-13B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-13B",
+      "valveName": "VR[22,20]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "13B"
+      },
+      "observation": "XV-220C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-14B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-14B",
+      "valveName": "VR[22,21]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "14B"
+      },
+      "observation": "XV-221C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-15B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-15B",
+      "valveName": "VR[20,31]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "15B"
+      },
+      "observation": "AR; Limpeza da válvula da alumina"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-16B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-16B",
+      "valveName": "VR[20,30]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "16B"
+      },
+      "observation": "ÁGUA; Limpeza da válvula da alumina"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-17B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-17B",
+      "valveName": "VR[21,31]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "17B"
+      },
+      "observation": "AR; Limpeza da válvula da alumina"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-18B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-18B",
+      "valveName": "VR[21,30]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "18B"
+      },
+      "observation": "ÁGUA; Limpeza da válvula da alumina"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-19B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-19B",
+      "valveName": "VR[22,31]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "19B"
+      },
+      "observation": "AR; Limpeza da válvula da alumina"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-20B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-20B",
+      "valveName": "VR[22,30]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "20B"
+      },
+      "observation": "ÁGUA; Limpeza da válvula da alumina"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-21B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-21B",
+      "valveName": "VR[30,15]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "21B"
+      },
+      "observation": "Válvula antes do permutador de grafite"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-30B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-30B",
+      "valveName": "VR[20,40]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "30B"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-1-31B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-1-31B",
+      "valveName": "VR[22,40]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "31B"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-1A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-1A",
+      "valveName": "VR[20,6]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "1A"
+      },
+      "observation": "XV-206A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-2A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-2A",
+      "valveName": "VR[20,8]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "2A"
+      },
+      "observation": "XV-208A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-3A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-3A",
+      "valveName": "VR[20,9]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "3A"
+      },
+      "observation": "XV-209A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-4A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-4A",
+      "valveName": "VR[20,18]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "4A"
+      },
+      "observation": "XV-218A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-5A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-5A",
+      "valveName": "VR[20,1]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "5A"
+      },
+      "observation": "XV-201A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-6A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-6A",
+      "valveName": "VR[20,2]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "6A"
+      },
+      "observation": "VX-202A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-7A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-7A",
+      "valveName": "VR[20,11]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "7A"
+      },
+      "observation": "XV-211A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-8A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-8A",
+      "valveName": "VR[20,10]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "8A"
+      },
+      "observation": "XV-210A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-9A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-9A",
+      "valveName": "VR[20,7]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "9A"
+      },
+      "observation": "XV-207A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-10A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-10A",
+      "valveName": "VR[20,4]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "10A"
+      },
+      "observation": "XV-204A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-11A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-11A",
+      "valveName": "VR[20,5]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "11A"
+      },
+      "observation": "XV-205A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-12A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-12A",
+      "valveName": "VR[20,12]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "12A"
+      },
+      "observation": "XV-212A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-13A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-13A",
+      "valveName": "VR[20,13]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "13A"
+      },
+      "observation": "XV-213A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-14A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-14A",
+      "valveName": "VR[30,23]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "14A"
+      },
+      "observation": "XV-322"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-15A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-15A",
+      "valveName": "VR[24,7]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "15A"
+      },
+      "observation": "XV-307"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-16A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-16A",
+      "valveName": "VR[25,7]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "16A"
+      },
+      "observation": "XV-315"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-17A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-17A",
+      "valveName": "VR[25,10]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "17A"
+      },
+      "observation": "XV-318"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-18A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-18A",
+      "valveName": "VR[25,8]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "18A"
+      },
+      "observation": "XV-317"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-19A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-19A",
+      "valveName": "VR[30,22]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "19A"
+      },
+      "observation": "xv-323"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-20A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-20A",
+      "valveName": "VR[24,9]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "20A"
+      },
+      "observation": "XV-309"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-21A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-21A",
+      "valveName": "VR[24,8]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "21A"
+      },
+      "observation": "XV-308"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-22A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-22A",
+      "valveName": "VR[24,10]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "22A"
+      },
+      "observation": "XV-310"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-23A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-23A",
+      "valveName": "VR[20,23]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "23A"
+      },
+      "observation": "XV - 223A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-24A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-24A",
+      "valveName": "VR[20,3]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "24A"
+      },
+      "observation": "XV -203A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-25A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-25A",
+      "valveName": "VR[21,4]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "25A"
+      },
+      "observation": "XV-204B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-26A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-26A",
+      "valveName": "VR[21,7]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "26A"
+      },
+      "observation": "XV-207B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-27A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-27A",
+      "valveName": "VR[21,5]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "27A"
+      },
+      "observation": "XV-205B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-28A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-28A",
+      "valveName": "VR[21,6]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "28A"
+      },
+      "observation": "XV-206B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-29A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-29A",
+      "valveName": "VR[21,8]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "29A"
+      },
+      "observation": "XV-208B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-30A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-30A",
+      "valveName": "VR[21,9]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "30A"
+      },
+      "observation": "XV-209B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-31A-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-31A",
+      "valveName": "VR[21,11]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "A",
+        "position": "31A"
+      },
+      "observation": "XV-211B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-1B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-1B",
+      "valveName": "VR[21,10]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "1B"
+      },
+      "observation": "XV-210B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-2B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-2B",
+      "valveName": "VR[21,12]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "2B"
+      },
+      "observation": "XV-212B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-3B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-3B",
+      "valveName": "VR[21,13]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "3B"
+      },
+      "observation": "XV-213B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-4B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-4B",
+      "valveName": "VR[21,23]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "4B"
+      },
+      "observation": "XV-223B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-5B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-5B",
+      "valveName": "VR[21,2]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "5B"
+      },
+      "observation": "XV-202B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-6B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-6B",
+      "valveName": "VR[21,1]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "6B"
+      },
+      "observation": "XV-201B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-7B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-7B",
+      "valveName": "VR[21,18]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "7B"
+      },
+      "observation": "XV-218B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-8B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-8B",
+      "valveName": "VR[21,3]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "8B"
+      },
+      "observation": "XV-203B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-9B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-9B",
+      "valveName": "VR[21,25]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "9B"
+      },
+      "observation": "XV-225B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-10B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-10B",
+      "valveName": "VR[24,5]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "10B"
+      },
+      "observation": "XV-305"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-11B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-11B",
+      "valveName": "VR[25,5]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "11B"
+      },
+      "observation": "XV-314"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-12B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-12B",
+      "valveName": "VR[30,26]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "12B"
+      },
+      "observation": "XV-327"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-13B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-13B",
+      "valveName": "VR[30,25]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "13B"
+      },
+      "observation": "XV-326"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-14B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-14B",
+      "valveName": "VR[20,24]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "14B"
+      },
+      "observation": "XV-224A"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-15B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-15B",
+      "valveName": "VR[21,24]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "15B"
+      },
+      "observation": "XV-224B"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-16B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-16B",
+      "valveName": "VR[22,24]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "16B"
+      },
+      "observation": "XV-224C; Reservado, ainda não endereçada"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-17B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-17B",
+      "valveName": "VR[22,6]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "17B"
+      },
+      "observation": "XV-206C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-18B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-18B",
+      "valveName": "VR[22,4]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "18B"
+      },
+      "observation": "XV-204C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-19B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-19B",
+      "valveName": "VR[22,7]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "19B"
+      },
+      "observation": "XV-207C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-20B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-20B",
+      "valveName": "VR[22,5]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "20B"
+      },
+      "observation": "XV-205C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-21B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-21B",
+      "valveName": "VR[22,8]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "21B"
+      },
+      "observation": "XV-208C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-22B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-22B",
+      "valveName": "VR[22,9]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "22B"
+      },
+      "observation": "XV-209C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-23B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-23B",
+      "valveName": "VR[22,25]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "23B"
+      },
+      "observation": "XV-225C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-24B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-24B",
+      "valveName": "VR[22,11]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "24B"
+      },
+      "observation": "XV-211C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-25B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-25B",
+      "valveName": "VR[22,10]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "25B"
+      },
+      "observation": "XV-210C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-26B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-26B",
+      "valveName": "VR[22,23]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "26B"
+      },
+      "observation": "XV-223C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-27B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-27B",
+      "valveName": "VR[22,12]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "27B"
+      },
+      "observation": "XV-212C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-28B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-28B",
+      "valveName": "VR[22,13]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "28B"
+      },
+      "observation": "XV-213C"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-zr-asi-pac-2-landim",
+      "masterName": "ZR_MasterASI_PAC_2",
+      "id": "master-zr-asi-pac-2-landim-2-30B-history",
+      "date": "2026-12-28T14:10:14.788Z",
+      "valveId": "master-zr-asi-pac-2-landim-2-30B",
+      "valveName": "VR[21,40]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-zr-asi-pac-2-landim",
+        "masterName": "ZR_MasterASI_PAC_2",
+        "company": "RNM - Landim",
+        "bus": 2,
+        "line": "B",
+        "position": "30B"
+      },
+      "observation": ""
+    },
     {
       "actor": "Importação autorizada",
       "company": "RNM - Landim",
