@@ -7,12 +7,7 @@ type Valve = { id: string; name: string; note: string; updatedAt: string };
 type Master = { id: string; name: string; location: string; ip: string; company: string; note: string; positions: Record<string, Valve> };
 type HistoryEntry = { company?: string; id: string; valveId: string; valveName: string; date: string; master: string; masterId: string; line: string; position: string; operation: string; observation: string };
 const positions = (line: "A" | "B") => Array.from({ length: 31 }, (_, i) => `${i + 1}${line}`);
-const initialMasters: Master[] = [{
-  id: "demo-1", name: "Master ASi 01", location: "Exemplo — por configurar", ip: "192.168.0.10", company: "RNM", note: "Dados demonstrativos; substituir pelos dados reais.", positions: {
-    "1A": { id: "v-1", name: "Válvula exemplo 01", note: "Exemplo de observação", updatedAt: new Date().toISOString() },
-    "12B": { id: "v-2", name: "Válvula exemplo 02", note: "", updatedAt: new Date().toISOString() }
-  }
-}];
+const initialMasters: Master[] = [];
 function MasterHistory({ masterId, history }: { masterId: string; history: HistoryEntry[] }) {
   const [expanded, setExpanded] = useState(false);
   const entries = history.filter(h => h.masterId === masterId && !h.valveId);
@@ -30,13 +25,13 @@ function MasterHistory({ masterId, history }: { masterId: string; history: Histo
   </section>;
 }
 export default function App() {
-  const [masters, setMasters] = useState<Master[]>(() => { try { const saved = localStorage.getItem("rnm-valve-masters"); return saved ? JSON.parse(saved) as Master[] : initialMasters; } catch { return initialMasters; } });
+  const [masters, setMasters] = useState<Master[]>(() => { try { const saved = localStorage.getItem("rnm-valve-masters-v2"); return saved ? JSON.parse(saved) as Master[] : initialMasters; } catch { return initialMasters; } });
   const [page, setPage] = useState<"main" | "masters" | "history" | "companies">("main");
   const [expandedCompanies,setExpandedCompanies]=useState<string[]>([]);
-  const [companyNames,setCompanyNames] = useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem("rnm-companies")??"[]")}catch{return []}});
+  const [companyNames,setCompanyNames] = useState<string[]>(()=>{try{return JSON.parse(localStorage.getItem("rnm-companies-v2")??"[]")}catch{return []}});
   const [companyDraft,setCompanyDraft] = useState("");
   const [companyModal,setCompanyModal] = useState(false);
-  useEffect(()=>{localStorage.setItem("rnm-companies",JSON.stringify(companyNames))},[companyNames]);
+  useEffect(()=>{localStorage.setItem("rnm-companies-v2",JSON.stringify(companyNames))},[companyNames]);
   const [adminOpen,setAdminOpen]=useState(false);
   const [adminToken,setAdminToken]=useState("");
   const [adminVerified,setAdminVerified]=useState(false);
@@ -57,14 +52,14 @@ export default function App() {
   const [slot, setSlot] = useState("");
   const [masterForm, setMasterForm] = useState({ name: "", location: "", ip: "", company: "", note: "" });
   const [valveForm, setValveForm] = useState({ name: "", note: "" });
-  const [history, setHistory] = useState<HistoryEntry[]>(() => { try { return JSON.parse(localStorage.getItem("rnm-valve-history") ?? "[]") as HistoryEntry[]; } catch { return []; } });
+  const [history, setHistory] = useState<HistoryEntry[]>(() => { try { return JSON.parse(localStorage.getItem("rnm-valve-history-v2") ?? "[]") as HistoryEntry[]; } catch { return []; } });
   const [masterEditing, setMasterEditing] = useState(false);
   const [moveTargetMaster, setMoveTargetMaster] = useState("");
   const [moveTargetPosition, setMoveTargetPosition] = useState("1A");
   const [moveTargetLine,setMoveTargetLine]=useState("1");
   const [historyValveId, setHistoryValveId] = useState<string | null>(null);
-  useEffect(() => { localStorage.setItem("rnm-valve-masters", JSON.stringify(masters)); }, [masters]);
-  useEffect(() => { localStorage.setItem("rnm-valve-history", JSON.stringify(history)); }, [history]);
+  useEffect(() => { localStorage.setItem("rnm-valve-masters-v2", JSON.stringify(masters)); }, [masters]);
+  useEffect(() => { localStorage.setItem("rnm-valve-history-v2", JSON.stringify(history)); }, [history]);
   const current = masters.find(m => m.id === selected) ?? masters[0];
   const normalizedQuery = query.trim().toLowerCase();
   const filtered = useMemo(() => masters.filter(m => !normalizedQuery || `${m.name} ${m.location} ${m.ip} ${m.company}`.toLowerCase().includes(normalizedQuery)), [masters, normalizedQuery]);
