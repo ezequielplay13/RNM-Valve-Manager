@@ -12,3 +12,5 @@
 .admin-company-table .admin-master-heading th{background:#eaf0f3;color:#506675;font-size:11px;font-weight:700;text-transform:uppercase}
 .admin-company-table .admin-master-row td{background:#f8fafb;font-size:13px;font-weight:400}.admin-company-table .admin-master-row td:first-child,.admin-company-table .admin-master-heading th:first-child{padding-left:50px}
 .admin-company-table .danger{font-size:12px;padding:5px 9px;min-height:26px}.admin-company-table th:last-child,.admin-company-table td:last-child{text-align:left}
+
+.admin-company-table .admin-master-row td:first-child{font-family:inherit;font-size:14px;font-weight:700;color:#142e40}
