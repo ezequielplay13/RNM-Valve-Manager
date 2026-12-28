@@ -4,7 +4,7 @@ import { Plus, Search, Building2, History, Network, X } from "lucide-react";
 
 type Valve = { id: string; name: string; note: string; updatedAt: string };
 type Master = { id: string; name: string; location: string; ip: string; company: string; note: string; positions: Record<string, Valve> };
-type HistoryEntry = { id: string; valveId: string; valveName: string; date: string; master: string; masterId: string; line: string; position: string; operation: string; observation: string };
+type HistoryEntry = { company?: string; id: string; valveId: string; valveName: string; date: string; master: string; masterId: string; line: string; position: string; operation: string; observation: string };
 const positions = (line: "A" | "B") => Array.from({ length: 31 }, (_, i) => `${i + 1}${line}`);
 const initialMasters: Master[] = [{
   id: "demo-1", name: "Master ASi 01", location: "Exemplo — por configurar", ip: "192.168.0.10", company: "RNM", note: "Dados demonstrativos; substituir pelos dados reais.", positions: {
@@ -50,7 +50,7 @@ export default function App() {
   const normalizedQuery = query.trim().toLowerCase();
   const filtered = useMemo(() => masters.filter(m => !normalizedQuery || `${m.name} ${m.location} ${m.ip} ${m.company}`.toLowerCase().includes(normalizedQuery)), [masters, normalizedQuery]);
   const valveSearchResults = useMemo(() => masters.filter(m=>m.company===company).flatMap(m => Object.entries(m.positions).map(([position, valve]) => ({ master: m, position, valve }))).filter(x => !normalizedQuery || `${x.valve.name} ${x.valve.note} ${x.master.name} ${x.master.location} ${x.position}`.toLowerCase().includes(normalizedQuery)), [masters, normalizedQuery, company]);
-  const visibleHistory = history.filter(h => masters.some(m=>m.id===h.masterId&&m.company===company) && (!historyValveId || h.valveId === historyValveId));
+  const visibleHistory = history.filter(h => (h.company ? h.company===company : masters.some(m=>m.id===h.masterId&&m.company===company)) && (!historyValveId || h.valveId === historyValveId));
   const count = (m: Master) => Object.keys(m.positions).length;
   const companies = [...new Set([...companyNames,...masters.map(m => m.company || "Sem empresa")])].sort((a,b)=>a.localeCompare(b,"pt"));
   function addCompany(e: React.FormEvent){e.preventDefault();if(!adminVerified)return;const name=companyDraft.trim();if(!name)return;if(companies.some(c=>c.toLocaleLowerCase()===name.toLocaleLowerCase())){window.alert("Esta empresa já existe.");return;}setCompanyNames(old=>[...old,name]);setCompany(name);setCompanyDraft("");setCompanyModal(false);}
@@ -69,7 +69,7 @@ export default function App() {
       setMasters(old => old.map(m => m.id === current.id ? { ...m, ...masterForm } : m));
     } else {
       const m: Master = { ...masterForm, id: crypto.randomUUID(), positions: {} };
-      setMasters(old => [...old, m]); setSelected(m.id); setCompany(m.company || "Sem empresa");
+      setMasters(old => [...old, m]); setHistory(old => [{id:crypto.randomUUID(),valveId:"",valveName:"",date:new Date().toLocaleString("pt-PT"),master:m.name,masterId:m.id,line:"—",position:"",operation:"Criação de Master",observation:m.note,company:m.company},...old]); setSelected(m.id); setCompany(m.company || "Sem empresa");
     }
     setCompany(masterForm.company || "Sem empresa"); setMasterEditing(false); setModal(null);
     setMasterForm({ name: "", location: "", ip: "", company: "", note: "" });
