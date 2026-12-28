@@ -39,14 +39,30 @@ function headers(token?: string): Headers {
   return result;
 }
 
-async function requireOk(response: Response): Promise<void> {
+async function requireOk(response: Response, writing = false): Promise<void> {
   if (response.ok) return;
-  const message = response.status === 401 ? "Credencial GitHub inválida ou expirada."
-    : response.status === 403 ? "Acesso negado ou limite de pedidos GitHub atingido."
-    : response.status === 409 ? "Os dados foram alterados por outro utilizador. Atualiza antes de tentar novamente."
-    : response.status === 404 ? "Recurso GitHub não encontrado ou inacessível."
-    : `Não foi possível concluir o pedido GitHub (HTTP ${response.status}).`;
-  throw new GitHubStorageError(message, response.status);
+  let detail = "";
+  try {
+    const body = await response.json() as {message?: string; errors?: unknown};
+    detail = (String(body.message ?? "") + " " + JSON.stringify(body.errors ?? [])).toLowerCase();
+  } catch { /* non-JSON response */ }
+  const status = response.status;
+  const limited = status === 429 || ((status === 403) && (response.headers.get("x-ratelimit-remaining") === "0" || response.headers.has("retry-after") || /rate limit|abuse detection/.test(detail)));
+  let message: string;
+  if (limited) {
+    const retry = response.headers.get("retry-after");
+    const reset = response.headers.get("x-ratelimit-reset");
+    const seconds = retry && /^\d+$/.test(retry) ? Number(retry) : reset && /^\d+$/.test(reset) ? Math.max(0, Math.ceil(Number(reset) - Date.now()/1000)) : null;
+    message = "Limite de pedidos ao GitHub atingido. " + (seconds !== null ? "Aguarda aproximadamente " + Math.max(1, Math.ceil(seconds/60)) + " minuto(s)." : "Aguarda alguns minutos antes de tentar novamente.");
+  } else if (status === 401) message = "Token GitHub inválido, expirado ou revogado. Termina a sessão e entra com um token válido.";
+  else if (/protected branch|branch protection|repository rule|ruleset|gh006|gh013|archived|read.only repository/.test(detail)) message = "O repositório tem restrições de escrita. O administrador deve verificar as regras do ramo main e o estado do repositório.";
+  else if (status === 409 || (status === 422 && /sha|conflict|does not match/.test(detail))) message = "Conflito de sincronização: os dados foram alterados por outro utilizador. Atualiza e tenta novamente.";
+  else if (status === 403 && /resource not accessible by personal access token|resource not accessible by integration|insufficient scope|permission/.test(detail)) message = "Token sem permissões suficientes. Verifica o acesso ao RNM-Valve-Manager e Contents: Read and write.";
+  else if (status === 403) message = writing ? "O GitHub recusou a gravação. Verifica Contents: Read and write, acesso ao repositório e regras do ramo main. A causa exata não foi confirmada." : "Acesso GitHub recusado. Verifica as permissões e a validade do token.";
+  else if (status === 404) message = "Recurso GitHub não encontrado ou inacessível. Verifica se o token inclui RNM-Valve-Manager.";
+  else if (status === 422) message = "O GitHub rejeitou os dados ou a operação de gravação. Atualiza antes de tentar novamente.";
+  else message = "Não foi possível concluir o pedido GitHub (HTTP " + status + ").";
+  throw new GitHubStorageError(message, status);
 }
 
 function decode(content: string): string {
@@ -106,6 +122,12 @@ export async function verifyEditor(token: string): Promise<{login:string; admin:
   ]);
   await requireOk(user);
   await requireOk(repo);
+  // When GitHub exposes classic-token scopes, reject known read-only credentials.
+  // Fine-grained token write grants are not reliably discoverable from repo metadata.
+  const scopes = user.headers.get("x-oauth-scopes");
+  if (scopes !== null && token.startsWith("ghp_") && !scopes.split(",").some(s => ["repo", "public_repo"].includes(s.trim()))) {
+    throw new GitHubStorageError("Token sem permissões de escrita no repositório. Utiliza um token limitado ao RNM-Valve-Manager com Contents: Read and write.", 403);
+  }
   const profile = await user.json() as { login?: string };
   const metadata = await repo.json() as { permissions?: { push?: boolean; admin?: boolean } };
   if (!profile.login || !(metadata.permissions?.push || metadata.permissions?.admin)) {
@@ -125,7 +147,7 @@ export async function saveSharedState(state: SharedState, expectedSha: string, t
     headers: requestHeaders,
     body: JSON.stringify({ message: "Atualizar dados RNM Valve Manager", branch, sha: expectedSha, content: encode(JSON.stringify(state, null, 2) + "\n") }),
   });
-  await requireOk(response);
+  await requireOk(response, true);
   const result = await response.json() as { content?: { sha?: string } };
   if (!result.content?.sha) throw new Error("O GitHub não devolveu a nova versão. Volta a carregar os dados antes de editar.");
   return result.content.sha;
