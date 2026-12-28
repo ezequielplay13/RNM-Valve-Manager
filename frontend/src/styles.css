@@ -127,3 +127,30 @@ button:disabled{cursor:not-allowed;opacity:.5}
 .app-shell > .sidebar { font-family: "Montserrat", "Segoe UI", sans-serif; }
 .app-shell > .sidebar button { font-family: inherit; }
 #root > div > .panel > h1 { font-family: "Montserrat", "Segoe UI", sans-serif; }
+
+/* Keep history scrolling inside the table, with a fixed column header. */
+.app-shell:has(> .main > #history) {
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.app-shell:has(> .main > #history) > .sidebar { flex-shrink: 0; }
+.app-shell:has(> .main > #history) > .main {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.app-shell:has(> .main > #history) > .main > :not(#history) { flex-shrink: 0; }
+#history { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+#history > .company-controls, #history > .history-tools { flex-shrink: 0; }
+#history > .history-table-wrap { flex: 1 1 0; min-height: 0; overflow: auto; }
+#history > .history-table-wrap > .history-table thead th { position: sticky; top: 0; z-index: 1; background: #f7f9fa; }
+@media (max-height: 480px) {
+  .app-shell:has(> .main > #history) { height: auto; min-height: 100dvh; overflow: visible; }
+  .app-shell:has(> .main > #history) > .main { overflow: visible; }
+  #history > .history-table-wrap { flex: auto; max-height: 55dvh; }
+}
