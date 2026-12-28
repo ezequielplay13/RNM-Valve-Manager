@@ -30,3 +30,5 @@
 .admin-company-table thead th,
 .admin-company-table .admin-master-heading th{font-family:inherit;font-size:13px;font-weight:700;color:#506675;background:#f2f4f6;text-align:left;vertical-align:middle;letter-spacing:0;text-transform:uppercase}
 .admin-company-table .admin-master-row td{background:#fff}
+
+.admin-company-table button.danger:disabled,.admin-company-table button.danger:disabled:hover{background:#f1f3f5!important;color:#92999f!important;border-color:#dce0e3!important;opacity:1;cursor:not-allowed;box-shadow:none}
