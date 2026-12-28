@@ -99,6 +99,15 @@
       "active": true,
       "company": "RNM - Landim",
       "note": ""
+    },
+    {
+      "id": "master-ptb2-asi4-landim",
+      "name": "PTB2_Master ASI 4",
+      "location": "Por indicar",
+      "ip": "192.168.50.226",
+      "active": true,
+      "company": "RNM - Landim",
+      "note": ""
     }
   ],
   "valves": [
@@ -5219,6 +5228,270 @@
       "name": "VR[4,61]",
       "observation": "",
       "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-1A",
+      "name": "V5[24,24]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-2A",
+      "name": "V5[24,12]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-3A",
+      "name": "V5[26,19]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-4A",
+      "name": "V5[26,11]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-5A",
+      "name": "V4[8,16]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-6A",
+      "name": "V4[8,11]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-7A",
+      "name": "V4[8,13]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-8A",
+      "name": "V5[24,1]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-9A",
+      "name": "V5[26,13]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-10A",
+      "name": "V4[7,11]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-11A",
+      "name": "V4[7,15]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-12A",
+      "name": "V4[17,1]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-13A",
+      "name": "V4[16,21]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-14A",
+      "name": "V4[16,11]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-15A",
+      "name": "V4[16,16]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-16A",
+      "name": "V5[29,11]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-17A",
+      "name": "V5[29,17]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-18A",
+      "name": "V4[56,11]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-19A",
+      "name": "V4[56,15]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-20A",
+      "name": "V4[56,13]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-21A",
+      "name": "V4[57,11]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-22A",
+      "name": "V4[57,15]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-23A",
+      "name": "V4[57,13]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-24A",
+      "name": "V4[7,13]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-25A",
+      "name": "V5[24,31]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-26A",
+      "name": "V5[24,37]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-27A",
+      "name": "V5[24,17]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-28A",
+      "name": "V5[24,13]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-29A",
+      "name": "V5[24,14]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-30A",
+      "name": "V5[24,126]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-31A",
+      "name": "V5[24,125]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-1B",
+      "name": "V5[26,33]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-2B",
+      "name": "V4[7,19]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-3B",
+      "name": "V5[26,34]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-4B",
+      "name": "V4[8,19]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-5B",
+      "name": "V5[24,128]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-7B",
+      "name": "V6[51,220]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-8B",
+      "name": "V6[51,221]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-9B",
+      "name": "V4[7,21]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-10B",
+      "name": "V4 [7,20]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-11B",
+      "name": "V6[51,80]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-12B",
+      "name": "V4[7,25]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-31B",
+      "name": "V6[58,97]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-ptb2-asi4-landim-1-6B-removed",
+      "name": "V5[24,40]",
+      "observation": "por não existir no terreno",
+      "active": false
     }
   ],
   "assignments": [
@@ -10849,9 +11122,1227 @@
       "bus": 1,
       "line": "B",
       "position": "31B"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-1A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "1A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-2A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "2A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-3A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "3A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-4A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "4A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-5A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "5A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-6A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "6A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-7A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "7A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-8A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "8A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-9A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "9A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-10A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "10A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-11A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "11A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-12A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "12A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-13A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "13A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-14A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "14A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-15A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "15A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-16A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "16A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-17A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "17A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-18A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "18A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-19A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "19A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-20A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "20A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-21A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "21A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-22A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "22A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-23A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "23A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-24A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "24A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-25A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "25A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-26A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "26A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-27A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "27A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-28A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "28A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-29A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "29A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-30A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "30A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-31A",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "A",
+      "position": "31A"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-1B",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "1B"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-2B",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "2B"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-3B",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "3B"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-4B",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "4B"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-5B",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "5B"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-7B",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "7B"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-8B",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "8B"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-9B",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "9B"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-10B",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "10B"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-11B",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "11B"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-12B",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "12B"
+    },
+    {
+      "valveId": "master-ptb2-asi4-landim-1-31B",
+      "masterId": "master-ptb2-asi4-landim",
+      "bus": 1,
+      "line": "B",
+      "position": "31B"
     }
   ],
   "history": [
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-created",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "",
+      "valveName": "",
+      "operation": "Criação de Master",
+      "from": null,
+      "to": null,
+      "observation": "IP: 192.168.50.226; Localização: Por indicar"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-1A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-1A",
+      "valveName": "V5[24,24]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "1A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-2A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-2A",
+      "valveName": "V5[24,12]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "2A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-3A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-3A",
+      "valveName": "V5[26,19]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "3A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-4A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-4A",
+      "valveName": "V5[26,11]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "4A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-5A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-5A",
+      "valveName": "V4[8,16]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "5A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-6A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-6A",
+      "valveName": "V4[8,11]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "6A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-7A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-7A",
+      "valveName": "V4[8,13]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "7A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-8A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-8A",
+      "valveName": "V5[24,1]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "8A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-9A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-9A",
+      "valveName": "V5[26,13]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "9A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-10A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-10A",
+      "valveName": "V4[7,11]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "10A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-11A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-11A",
+      "valveName": "V4[7,15]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "11A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-12A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-12A",
+      "valveName": "V4[17,1]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "12A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-13A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-13A",
+      "valveName": "V4[16,21]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "13A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-14A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-14A",
+      "valveName": "V4[16,11]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "14A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-15A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-15A",
+      "valveName": "V4[16,16]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "15A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-16A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-16A",
+      "valveName": "V5[29,11]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "16A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-17A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-17A",
+      "valveName": "V5[29,17]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "17A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-18A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-18A",
+      "valveName": "V4[56,11]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "18A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-19A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-19A",
+      "valveName": "V4[56,15]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "19A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-20A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-20A",
+      "valveName": "V4[56,13]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "20A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-21A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-21A",
+      "valveName": "V4[57,11]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "21A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-22A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-22A",
+      "valveName": "V4[57,15]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "22A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-23A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-23A",
+      "valveName": "V4[57,13]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "23A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-24A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-24A",
+      "valveName": "V4[7,13]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "24A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-25A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-25A",
+      "valveName": "V5[24,31]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "25A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-26A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-26A",
+      "valveName": "V5[24,37]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "26A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-27A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-27A",
+      "valveName": "V5[24,17]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "27A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-28A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-28A",
+      "valveName": "V5[24,13]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "28A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-29A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-29A",
+      "valveName": "V5[24,14]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "29A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-30A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-30A",
+      "valveName": "V5[24,126]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "30A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-31A-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-31A",
+      "valveName": "V5[24,125]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "A",
+        "position": "31A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-1B-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-1B",
+      "valveName": "V5[26,33]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "1B"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-2B-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-2B",
+      "valveName": "V4[7,19]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "2B"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-3B-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-3B",
+      "valveName": "V5[26,34]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "3B"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-4B-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-4B",
+      "valveName": "V4[8,19]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "4B"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-5B-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-5B",
+      "valveName": "V5[24,128]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "5B"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-7B-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-7B",
+      "valveName": "V6[51,220]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "7B"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-8B-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-8B",
+      "valveName": "V6[51,221]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "8B"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-9B-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-9B",
+      "valveName": "V4[7,21]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "9B"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-10B-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-10B",
+      "valveName": "V4 [7,20]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "10B"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-11B-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-11B",
+      "valveName": "V6[51,80]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "11B"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-12B-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-12B",
+      "valveName": "V4[7,25]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "12B"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-31B-history",
+      "date": "2026-12-28T14:06:28.117Z",
+      "valveId": "master-ptb2-asi4-landim-1-31B",
+      "valveName": "V6[58,97]",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "31B"
+      },
+      "observation": ""
+    },
     {
       "actor": "Importação autorizada",
       "company": "RNM - Landim",
@@ -28624,6 +30115,27 @@
       },
       "to": null,
       "observation": "Por não existir no terreno · Hora original não indicada"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "RNM - Landim",
+      "masterId": "master-ptb2-asi4-landim",
+      "masterName": "PTB2_Master ASI 4",
+      "id": "master-ptb2-asi4-landim-1-6B-removed-history",
+      "date": "2026-04-02T00:00:00Z",
+      "valveId": "master-ptb2-asi4-landim-1-6B-removed",
+      "valveName": "V5[24,40]",
+      "operation": "Remoção de válvula",
+      "from": {
+        "masterId": "master-ptb2-asi4-landim",
+        "masterName": "PTB2_Master ASI 4",
+        "company": "RNM - Landim",
+        "bus": 1,
+        "line": "B",
+        "position": "6B"
+      },
+      "to": null,
+      "observation": "por não existir no terreno; Hora original não indicada"
     },
     {
       "actor": "Importação autorizada",
