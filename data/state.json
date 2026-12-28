@@ -198,6 +198,15 @@
       "active": true,
       "company": "Indulatex",
       "note": ""
+    },
+    {
+      "id": "master-asi-skidadblue-urteaga",
+      "name": "MasterASI_SkidAdblue",
+      "ip": "10.165.50.20",
+      "location": "Skid AdBlue",
+      "active": true,
+      "company": "Urteaga",
+      "note": ""
     }
   ],
   "valves": [
@@ -9762,6 +9771,66 @@
     {
       "id": "master-asi01-indulatex-2-14A",
       "name": "VR4_2",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi-skidadblue-urteaga-1-1A",
+      "name": "V2_5",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi-skidadblue-urteaga-1-2A",
+      "name": "VR1_2",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi-skidadblue-urteaga-1-4A",
+      "name": "VR1_7",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi-skidadblue-urteaga-1-5A",
+      "name": "VR1_8",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi-skidadblue-urteaga-1-6A",
+      "name": "VR1_9",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi-skidadblue-urteaga-1-7A",
+      "name": "VR1_11",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi-skidadblue-urteaga-1-9A",
+      "name": "VR1_16",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi-skidadblue-urteaga-1-10A",
+      "name": "VR1_23",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi-skidadblue-urteaga-1-11A",
+      "name": "VR1_22",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi-skidadblue-urteaga-1-12A",
+      "name": "VR1_17",
       "observation": "",
       "active": true
     }
@@ -20371,9 +20440,303 @@
       "bus": 2,
       "line": "A",
       "position": "14A"
+    },
+    {
+      "valveId": "master-asi-skidadblue-urteaga-1-1A",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "bus": 1,
+      "line": "A",
+      "position": "1A"
+    },
+    {
+      "valveId": "master-asi-skidadblue-urteaga-1-2A",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "bus": 1,
+      "line": "A",
+      "position": "2A"
+    },
+    {
+      "valveId": "master-asi-skidadblue-urteaga-1-4A",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "bus": 1,
+      "line": "A",
+      "position": "4A"
+    },
+    {
+      "valveId": "master-asi-skidadblue-urteaga-1-5A",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "bus": 1,
+      "line": "A",
+      "position": "5A"
+    },
+    {
+      "valveId": "master-asi-skidadblue-urteaga-1-6A",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "bus": 1,
+      "line": "A",
+      "position": "6A"
+    },
+    {
+      "valveId": "master-asi-skidadblue-urteaga-1-7A",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "bus": 1,
+      "line": "A",
+      "position": "7A"
+    },
+    {
+      "valveId": "master-asi-skidadblue-urteaga-1-9A",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "bus": 1,
+      "line": "A",
+      "position": "9A"
+    },
+    {
+      "valveId": "master-asi-skidadblue-urteaga-1-10A",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "bus": 1,
+      "line": "A",
+      "position": "10A"
+    },
+    {
+      "valveId": "master-asi-skidadblue-urteaga-1-11A",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "bus": 1,
+      "line": "A",
+      "position": "11A"
+    },
+    {
+      "valveId": "master-asi-skidadblue-urteaga-1-12A",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "bus": 1,
+      "line": "A",
+      "position": "12A"
     }
   ],
   "history": [
+    {
+      "actor": "Importação autorizada",
+      "company": "Urteaga",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "masterName": "MasterASI_SkidAdblue",
+      "id": "master-asi-skidadblue-urteaga-created",
+      "date": "2026-12-28T15:04:25.648Z",
+      "valveId": "",
+      "valveName": "",
+      "operation": "Criação de Master",
+      "from": null,
+      "to": null,
+      "observation": "IP: 10.165.50.20; Localização: Skid AdBlue"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Urteaga",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "masterName": "MasterASI_SkidAdblue",
+      "id": "master-asi-skidadblue-urteaga-1-1A-history",
+      "date": "2026-12-28T15:04:25.648Z",
+      "valveId": "master-asi-skidadblue-urteaga-1-1A",
+      "valveName": "V2_5",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi-skidadblue-urteaga",
+        "masterName": "MasterASI_SkidAdblue",
+        "company": "Urteaga",
+        "bus": 1,
+        "line": "A",
+        "position": "1A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Urteaga",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "masterName": "MasterASI_SkidAdblue",
+      "id": "master-asi-skidadblue-urteaga-1-2A-history",
+      "date": "2026-12-28T15:04:25.648Z",
+      "valveId": "master-asi-skidadblue-urteaga-1-2A",
+      "valveName": "VR1_2",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi-skidadblue-urteaga",
+        "masterName": "MasterASI_SkidAdblue",
+        "company": "Urteaga",
+        "bus": 1,
+        "line": "A",
+        "position": "2A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Urteaga",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "masterName": "MasterASI_SkidAdblue",
+      "id": "master-asi-skidadblue-urteaga-1-4A-history",
+      "date": "2026-12-28T15:04:25.648Z",
+      "valveId": "master-asi-skidadblue-urteaga-1-4A",
+      "valveName": "VR1_7",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi-skidadblue-urteaga",
+        "masterName": "MasterASI_SkidAdblue",
+        "company": "Urteaga",
+        "bus": 1,
+        "line": "A",
+        "position": "4A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Urteaga",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "masterName": "MasterASI_SkidAdblue",
+      "id": "master-asi-skidadblue-urteaga-1-5A-history",
+      "date": "2026-12-28T15:04:25.648Z",
+      "valveId": "master-asi-skidadblue-urteaga-1-5A",
+      "valveName": "VR1_8",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi-skidadblue-urteaga",
+        "masterName": "MasterASI_SkidAdblue",
+        "company": "Urteaga",
+        "bus": 1,
+        "line": "A",
+        "position": "5A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Urteaga",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "masterName": "MasterASI_SkidAdblue",
+      "id": "master-asi-skidadblue-urteaga-1-6A-history",
+      "date": "2026-12-28T15:04:25.648Z",
+      "valveId": "master-asi-skidadblue-urteaga-1-6A",
+      "valveName": "VR1_9",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi-skidadblue-urteaga",
+        "masterName": "MasterASI_SkidAdblue",
+        "company": "Urteaga",
+        "bus": 1,
+        "line": "A",
+        "position": "6A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Urteaga",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "masterName": "MasterASI_SkidAdblue",
+      "id": "master-asi-skidadblue-urteaga-1-7A-history",
+      "date": "2026-12-28T15:04:25.648Z",
+      "valveId": "master-asi-skidadblue-urteaga-1-7A",
+      "valveName": "VR1_11",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi-skidadblue-urteaga",
+        "masterName": "MasterASI_SkidAdblue",
+        "company": "Urteaga",
+        "bus": 1,
+        "line": "A",
+        "position": "7A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Urteaga",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "masterName": "MasterASI_SkidAdblue",
+      "id": "master-asi-skidadblue-urteaga-1-9A-history",
+      "date": "2026-12-28T15:04:25.648Z",
+      "valveId": "master-asi-skidadblue-urteaga-1-9A",
+      "valveName": "VR1_16",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi-skidadblue-urteaga",
+        "masterName": "MasterASI_SkidAdblue",
+        "company": "Urteaga",
+        "bus": 1,
+        "line": "A",
+        "position": "9A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Urteaga",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "masterName": "MasterASI_SkidAdblue",
+      "id": "master-asi-skidadblue-urteaga-1-10A-history",
+      "date": "2026-12-28T15:04:25.648Z",
+      "valveId": "master-asi-skidadblue-urteaga-1-10A",
+      "valveName": "VR1_23",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi-skidadblue-urteaga",
+        "masterName": "MasterASI_SkidAdblue",
+        "company": "Urteaga",
+        "bus": 1,
+        "line": "A",
+        "position": "10A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Urteaga",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "masterName": "MasterASI_SkidAdblue",
+      "id": "master-asi-skidadblue-urteaga-1-11A-history",
+      "date": "2026-12-28T15:04:25.648Z",
+      "valveId": "master-asi-skidadblue-urteaga-1-11A",
+      "valveName": "VR1_22",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi-skidadblue-urteaga",
+        "masterName": "MasterASI_SkidAdblue",
+        "company": "Urteaga",
+        "bus": 1,
+        "line": "A",
+        "position": "11A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Urteaga",
+      "masterId": "master-asi-skidadblue-urteaga",
+      "masterName": "MasterASI_SkidAdblue",
+      "id": "master-asi-skidadblue-urteaga-1-12A-history",
+      "date": "2026-12-28T15:04:25.648Z",
+      "valveId": "master-asi-skidadblue-urteaga-1-12A",
+      "valveName": "VR1_17",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi-skidadblue-urteaga",
+        "masterName": "MasterASI_SkidAdblue",
+        "company": "Urteaga",
+        "bus": 1,
+        "line": "A",
+        "position": "12A"
+      },
+      "observation": ""
+    },
     {
       "actor": "Importação autorizada",
       "company": "Indulatex",
