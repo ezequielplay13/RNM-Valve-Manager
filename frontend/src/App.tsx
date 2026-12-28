@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import * as React from "react";
 import "./masters.css";
 import { useEffect, useMemo, useRef, useState } from "react";
