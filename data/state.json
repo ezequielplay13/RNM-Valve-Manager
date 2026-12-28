@@ -3057,7 +3057,14 @@
       "masterName": "ZE_Master_AS1"
     }
   ],
-  "leases": [],
+  "leases": [
+    {
+      "masterId": "master-ze-as1-landim",
+      "holder": "ezequielplay13",
+      "editId": "feae205a-7140-48bc-8e7b-c792967a0bd0",
+      "expiresAt": "2026-12-28T12:17:53.252Z"
+    }
+  ],
   "companies": [
     "RNM - Landim"
   ]
