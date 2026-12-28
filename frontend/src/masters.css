@@ -32,3 +32,11 @@
 .admin-company-table .admin-master-row td{background:#fff}
 
 .admin-company-table button.danger:disabled,.admin-company-table button.danger:disabled:hover{background:#f1f3f5!important;color:#92999f!important;border-color:#dce0e3!important;opacity:1;cursor:not-allowed;box-shadow:none}
+
+/* Form fields: regular text, bold labels, stock management reference. */
+.modal form input,.modal form textarea,.modal form select,.modal form select option{font-family:inherit;font-size:14px;font-weight:400;color:#142e40;line-height:1.45}
+.modal form input,.modal form textarea,.modal form select{border:1px solid #d5dadd;border-radius:6px;background:#fff;padding:10px 11px;box-sizing:border-box}
+.modal form input::placeholder,.modal form textarea::placeholder{font-weight:400;color:#879198}
+.modal form label{font-size:13px;font-weight:700;color:#142e40}
+.modal form label span{font-weight:400}
+.modal form input:focus,.modal form textarea:focus,.modal form select:focus{outline:2px solid #142e40;outline-offset:0;border-color:#142e40}
