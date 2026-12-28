@@ -55329,7 +55329,14 @@
       "observation": "Hora original não indicada"
     }
   ],
-  "leases": [],
+  "leases": [
+    {
+      "masterId": "master-ze-as1-landim",
+      "holder": "ezequielplay13",
+      "editId": "a34099df-bd1a-488c-8add-de25fd734d37",
+      "expiresAt": "2026-12-28T14:50:32.278Z"
+    }
+  ],
   "companies": [
     "RNM - Landim"
   ]
