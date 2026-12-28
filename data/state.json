@@ -189,6 +189,15 @@
       "location": "Por indicar",
       "active": true,
       "company": "RNM - Landim"
+    },
+    {
+      "id": "master-asi01-indulatex",
+      "name": "MasterASI01",
+      "ip": "10.110.51.050",
+      "location": "Por indicar",
+      "active": true,
+      "company": "Indulatex",
+      "note": ""
     }
   ],
   "valves": [
@@ -9669,6 +9678,90 @@
     {
       "id": "master-ptb2-asi1-landim-1-10B-plc-1798467739541",
       "name": "V4[13,9]",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-1A",
+      "name": "VR11_2",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-2A",
+      "name": "VR11_3",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-3A",
+      "name": "VR11_4",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-4A",
+      "name": "VR11_5",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-5A",
+      "name": "VR11_6",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-6A",
+      "name": "VR11_70",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-7A",
+      "name": "VR11_71",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-8A",
+      "name": "VR11_73",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-9A",
+      "name": "VR11_72",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-10A",
+      "name": "VR11_10",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-11A",
+      "name": "VR9_2",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-12A",
+      "name": "VR8_2",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-13A",
+      "name": "VR5_2",
+      "observation": "",
+      "active": true
+    },
+    {
+      "id": "master-asi01-indulatex-2-14A",
+      "name": "VR4_2",
       "observation": "",
       "active": true
     }
@@ -20180,9 +20273,415 @@
       "bus": 2,
       "line": "A",
       "position": "19A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-1A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "1A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-2A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "2A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-3A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "3A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-4A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "4A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-5A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "5A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-6A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "6A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-7A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "7A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-8A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "8A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-9A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "9A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-10A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "10A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-11A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "11A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-12A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "12A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-13A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "13A"
+    },
+    {
+      "valveId": "master-asi01-indulatex-2-14A",
+      "masterId": "master-asi01-indulatex",
+      "bus": 2,
+      "line": "A",
+      "position": "14A"
     }
   ],
   "history": [
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-created",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "",
+      "valveName": "",
+      "operation": "Criação de Master",
+      "from": null,
+      "to": null,
+      "observation": "IP: 10.110.51.050; Localização: Por indicar"
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-1A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-1A",
+      "valveName": "VR11_2",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "1A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-2A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-2A",
+      "valveName": "VR11_3",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "2A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-3A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-3A",
+      "valveName": "VR11_4",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "3A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-4A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-4A",
+      "valveName": "VR11_5",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "4A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-5A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-5A",
+      "valveName": "VR11_6",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "5A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-6A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-6A",
+      "valveName": "VR11_70",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "6A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-7A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-7A",
+      "valveName": "VR11_71",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "7A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-8A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-8A",
+      "valveName": "VR11_73",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "8A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-9A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-9A",
+      "valveName": "VR11_72",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "9A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-10A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-10A",
+      "valveName": "VR11_10",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "10A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-11A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-11A",
+      "valveName": "VR9_2",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "11A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-12A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-12A",
+      "valveName": "VR8_2",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "12A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-13A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-13A",
+      "valveName": "VR5_2",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "13A"
+      },
+      "observation": ""
+    },
+    {
+      "actor": "Importação autorizada",
+      "company": "Indulatex",
+      "masterId": "master-asi01-indulatex",
+      "masterName": "MasterASI01",
+      "id": "master-asi01-indulatex-2-14A-history",
+      "date": "2026-12-28T14:58:52.572Z",
+      "valveId": "master-asi01-indulatex-2-14A",
+      "valveName": "VR4_2",
+      "operation": "Associação de válvula",
+      "from": null,
+      "to": {
+        "masterId": "master-asi01-indulatex",
+        "masterName": "MasterASI01",
+        "company": "Indulatex",
+        "bus": 2,
+        "line": "A",
+        "position": "14A"
+      },
+      "observation": ""
+    },
     {
       "id": "plc-sync-2026-12-28T14:22:19.541Z-0",
       "date": "2026-12-28T14:22:19.541Z",
