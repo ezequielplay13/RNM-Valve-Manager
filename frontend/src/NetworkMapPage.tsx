@@ -118,7 +118,7 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus,fullScreen,tog
   }
   function chooseValve(valveId:string){
     if(!popup||busy||used.has(valveId)||!valves.some(v=>v.id===valveId))return;
-    try{const next=attachValve(popup.map,popup.nodeId,valveId);apply(next);setSelected(popup.nodeId);setValveQuery("");}catch(e){setProblem(msg(e));}
+    try{const next=attachValve(describePoint(popup.map,popup.nodeId,description),popup.nodeId,valveId);apply(next);setSelected(popup.nodeId);setValveQuery("");}catch(e){setProblem(msg(e));}
   }
   function createBranch(){
     if(!popup||!popupNode||busy)return;
@@ -132,7 +132,7 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus,fullScreen,tog
       let p={x:popupNode.x+offset.x,y:popupNode.y+offset.y};
       if(grid)p=snap(p);
       if(popup.map.nodes.some(n=>n.parentId===popupNode.id&&Math.hypot(n.x-p.x,n.y-p.y)<10))p={x:popupNode.x-offset.x,y:popupNode.y-offset.y};
-      const nextId=id();apply(addBranch(popup.map,popup.nodeId,p,nextId));setSelected(nextId);
+      const nextId=id();apply(addBranch(popupNode.id==="root"?popup.map:describePoint(popup.map,popup.nodeId,description),popup.nodeId,p,nextId));setSelected(nextId);
     }catch(e){setProblem(msg(e));}
   }
   function removePopupPoint(){
@@ -257,10 +257,10 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus,fullScreen,tog
     {popup&&popupNode&&<dialog ref={dialog} className="asi-point-dialog" onCancel={e=>{e.preventDefault();closePopup();}} onClick={e=>{if(e.target===e.currentTarget)closePopup();}} aria-labelledby="asi-point-title">
       <div className="asi-point-content">
         <header className="asi-point-header"><div><h2 id="asi-point-title">{popupNode.valveId?"Válvula no cabo":popupNode.id==="root"?"Saída do Master ASi":"Ponto do cabo"}</h2><p>{masterName} · L{bus}</p></div><button type="button" className="icon-button" aria-label="Fechar" onClick={closePopup}><X size={19}/></button></header>
-        {popupNode.id!=="root"&&<div style={{display:"grid",gap:6}}><label htmlFor="asi-point-description">Descrição do ponto (opcional)</label><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><input id="asi-point-description" value={description} maxLength={80} disabled={busy} onChange={e=>setDescription(e.target.value)} placeholder="Ex.: Caixa de derivação" style={{flex:"1 1 180px",minWidth:0,fontSize:16,padding:8,border:"1px solid #d5dce0",borderRadius:6}}/><button type="button" className="secondary" disabled={busy||description.trim()===(popupNode.description??"")} onClick={saveDescription}>Aplicar descrição</button></div></div>}
+        {popupNode.id!=="root"&&<div style={{display:"grid",gap:6}}><label htmlFor="asi-point-description">Descrição do ponto (opcional)</label><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><input id="asi-point-description" value={description} maxLength={80} disabled={busy} onChange={e=>setDescription(e.target.value)} autoComplete="off" style={{flex:"1 1 180px",minWidth:0,fontSize:16,padding:8,border:"1px solid #d5dce0",borderRadius:6}}/><button type="button" className="secondary" disabled={busy||description.trim()===(popupNode.description??"")} onClick={saveDescription}>Aplicar descrição</button></div></div>}
         {popupNode.valveId?<div className="asi-point-current"><b>{popupValve?popupValve.address+" · "+popupValve.name:"Válvula deslocada"}</b>{popupValve?.note&&<p>{popupValve.note}</p>}<button type="button" className="secondary" disabled={busy} onClick={removePopupPoint}><Trash2 size={16}/> Retirar do mapa</button><small>Não elimina a válvula do sistema.</small><details><summary style={{cursor:"pointer",fontWeight:600}}>Show more · Histórico</summary><div className="asi-point-valves" style={{marginTop:10}}>{data.history.filter(h=>h.valveId===popupNode.valveId).sort((a,b)=>b.date.localeCompare(a.date)).map(h=><div key={h.id} style={{padding:12,borderBottom:"1px solid #e3e9ed",overflowWrap:"anywhere"}}><b>{h.operation}</b><p>{new Date(h.date).toLocaleString("pt-PT")}</p>{h.from&&<p>Origem: {h.from.masterName} · L{h.from.bus??1} · {h.from.position}</p>}{h.to&&<p>Destino: {h.to.masterName} · L{h.to.bus??1} · {h.to.position}</p>}{h.observation&&<p>{h.observation}</p>}</div>)}{!data.history.some(h=>h.valveId===popupNode.valveId)&&<p style={{padding:12}}>Sem histórico registado.</p>}</div></details></div>:popupNode.id!=="root"&&<>
           <h3>Adicionar válvula</h3>
-          <div className="asi-point-search"><Search size={17}/><input ref={search} value={valveQuery} onChange={e=>setValveQuery(e.target.value)} placeholder="Pesquisar nome ou endereço" aria-label="Pesquisar válvulas"/></div>
+          <div className="asi-point-search"><Search size={17}/><input ref={search} autoComplete="off" value={valveQuery} onChange={e=>setValveQuery(e.target.value)}  aria-label="Pesquisar válvulas"/></div>
           <div className="asi-point-valves">{filteredValves.map(v=><button type="button" className="asi-point-valve" key={v.id} disabled={busy||used.has(v.id)} onClick={()=>chooseValve(v.id)}><span className="asi-point-address">{v.address}</span><span>{v.name}</span>{used.has(v.id)&&<small>No mapa</small>}</button>)}{!filteredValves.length&&<p className="asi-map-muted">{valves.length?"Nenhuma válvula encontrada.":"Não existem válvulas associadas a esta linha."}</p>}</div>
         </>}
         {problem&&<div className="sync-error" role="alert">{problem}</div>}
