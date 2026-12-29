@@ -5,8 +5,20 @@ import ts from "typescript";
 import {createHash} from "node:crypto";
 
 // Transpile the same browser modules, without a network or any real credentials.
-const load=async file=>import("data:text/javascript;base64,"+Buffer.from(ts.transpileModule(readFileSync(new URL("../src/"+file,import.meta.url),"utf8"),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText).toString("base64"));
-const d=await load("sharedDomain.ts"), g=await load("githubStorage.ts");
+// Data URLs cannot resolve relative imports. Resolve the real shared map
+// module explicitly so githubStorage exercises the production validator.
+const moduleUrl=(file,dependencies={})=>{
+  const {outputText}=ts.transpileModule(readFileSync(new URL("../src/"+file,import.meta.url),"utf8"),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}});
+  const linked=outputText.replace(/(from\s+["'])(\.\/[^"']+)(["'])/g,(_match,open,specifier,close)=>{
+    assert.ok(dependencies[specifier], "Missing test module dependency: "+specifier);
+    return open+dependencies[specifier]+close;
+  });
+  return "data:text/javascript;base64,"+Buffer.from(linked).toString("base64");
+};
+const networkUrl=moduleUrl("networkModel.ts");
+const d=await import(moduleUrl("sharedDomain.ts"));
+const g=await import(moduleUrl("githubStorage.ts",{"./networkModel":networkUrl}));
+const m=await import(networkUrl);
 const admin={login:"owner",admin:true}, editor={login:"editor",admin:false};
 const session=(masterId,holder="editor",editId=crypto.randomUUID())=>({masterId,holder,editId});
 const stamp=()=>({id:crypto.randomUUID(),date:new Date().toISOString()});
@@ -109,4 +121,12 @@ test("malformed duplicate addresses rejected rather than overwritten",()=>{
   const s=install(initial(),session("a"));
   s.assignments.push({...s.assignments[0]});
   assert.throws(()=>g.assertState(s),/inconsistentes/);
+});
+
+test("shared state validates real network-map topology",()=>{
+  const map=m.initialMap("a",1);
+  g.assertState({...initial(),networkMaps:[map]});
+  assert.throws(()=>g.assertState({...initial(),networkMaps:[map,map]}),/inconsistentes/);
+  const broken={...map,nodes:[map.nodes[0],{...map.nodes[1],parentId:"missing"}]};
+  assert.throws(()=>g.assertState({...initial(),networkMaps:[broken]}),/inconsistentes/);
 });

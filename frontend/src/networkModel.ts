@@ -39,8 +39,24 @@ export function removePoint(map:NetworkMap,nodeId:string):NetworkMap {
   if(!n||!n.parentId||n.valveId)throw Error("Retira primeiro a válvula do desenho.");
   const children=map.nodes.filter(x=>x.parentId===nodeId);
   if(children.length){
+    // At a junction, keep the continuation of the incoming cable. Only remove
+    // the unambiguous offshoot; never guess when the geometry is ambiguous.
+    let pending=[...children];
+    if(children.length>1){
+      const parent=map.nodes.find(x=>x.id===n.parentId)!;
+      const dx=n.x-parent.x,dy=n.y-parent.y;
+      const incoming=Math.hypot(dx,dy);
+      const ranked=children.map(child=>{
+        const x=child.x-n.x,y=child.y-n.y;
+        const length=Math.hypot(x,y);
+        return {child,alignment:incoming&&length?(dx*x+dy*y)/(incoming*length):-1};
+      }).sort((a,b)=>b.alignment-a.alignment);
+      if(ranked.length!==2||ranked[0].alignment<.8||ranked[0].alignment-ranked[1].alignment<.2){
+        throw Error("Não é possível distinguir a continuação do cabo. Seleciona o ponto da ramificação que pretendes eliminar.");
+      }
+      pending=[ranked[1].child];
+    }
     const removed=new Set<string>();
-    const pending=[...children];
     while(pending.length){
       const child=pending.pop()!;
       if(removed.has(child.id))continue;

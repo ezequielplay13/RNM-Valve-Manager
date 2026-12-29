@@ -12,10 +12,33 @@ test("split and extend cable without breaking its topology",()=>{
  assert.equal(split.nodeId,"junction");assert.deepEqual(split.map.nodes.find(n=>n.id==="junction"),{id:"junction",parentId:"root",x:160,y:0});
  const branch=m.addBranch(split.map,"junction",{x:160,y:100},"branch");
  assert.ok(m.validMap(branch));assert.equal(branch.nodes.filter(n=>n.parentId==="junction").length,2);
- assert.throws(()=>m.removePoint(branch,"junction"));
+ const pruned=m.removePoint(branch,"junction");
+ assert.deepEqual(pruned,split.map);
+ assert.ok(m.validMap(pruned));
  const moved=m.movePoint(branch,"branch",{x:200,y:120});assert.equal(moved.nodes.find(n=>n.id==="branch").x,200);
  assert.equal(branch.nodes.find(n=>n.id==="branch").x,160);
  assert.ok(m.validMap(m.removePoint(m.removePoint(moved,"branch"),"junction")));
+});
+test("deleting an empty offshoot preserves the main cable and its valves",()=>{
+ const split=m.splitEdge(m.initialMap("M",1),"end",{x:160,y:0},"junction");
+ const trunk=m.attachValve(split.map,"end","V");
+ const branch=m.addBranch(trunk,"junction",{x:160,y:-120},"branch");
+ const extended=m.addBranch(branch,"branch",{x:200,y:-120},"tip");
+ assert.deepEqual(m.removePoint(extended,"junction"),trunk);
+ assert.throws(()=>m.removePoint(m.attachValve(extended,"tip","W"),"junction"),/contém válvulas/);
+ assert.throws(()=>m.removePoint(m.attachValve(branch,"junction","W"),"junction"),/Retira primeiro/);
+ assert.throws(()=>m.removePoint(trunk,"root"),/Retira primeiro/);
+ assert.throws(()=>m.removePoint(m.initialMap("M",1),"end"),/pelo menos um segmento/);
+});
+test("ambiguous junctions cannot silently delete unrelated paths",()=>{
+ const split=m.splitEdge(m.initialMap("M",1),"end",{x:160,y:0},"junction");
+ const branch=m.addBranch(split.map,"junction",{x:160,y:120},"branch");
+ const multiple=m.addBranch(branch,"junction",{x:160,y:-120},"other");
+ assert.throws(()=>m.removePoint(multiple,"junction"),/distinguir/);
+ const ambiguous=m.movePoint(branch,"end",{x:160,y:-120});
+ assert.throws(()=>m.removePoint(ambiguous,"junction"),/distinguir/);
+ assert.ok(m.validMap(multiple));
+ assert.ok(m.validMap(m.removePoint(multiple,"other")));
 });
 test("attach, remove and save existing valves, with independent lines",()=>{
  const s=state(), first=m.attachValve(m.initialMap("M",1),"end","V");
