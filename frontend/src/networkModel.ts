@@ -38,7 +38,20 @@ export function removePoint(map:NetworkMap,nodeId:string):NetworkMap {
   const n=map.nodes.find(n=>n.id===nodeId);
   if(!n||!n.parentId||n.valveId)throw Error("Retira primeiro a válvula do desenho.");
   const children=map.nodes.filter(x=>x.parentId===nodeId);
-  if(children.length>1)throw Error("Elimina primeiro as extremidades da ramificação.");
+  if(children.length>1){
+    const removed=new Set<string>([nodeId]);
+    const pending=[...children];
+    while(pending.length){
+      const child=pending.pop()!;
+      if(removed.has(child.id))continue;
+      if(child.valveId)throw Error("Esta ramificação contém válvulas. Retira-as primeiro do desenho.");
+      removed.add(child.id);
+      pending.push(...map.nodes.filter(x=>x.parentId===child.id));
+    }
+    const nodes=map.nodes.filter(x=>!removed.has(x.id));
+    if(nodes.length<2)throw Error("Mantém pelo menos um segmento de cabo.");
+    return {...map,nodes};
+  }
   if(map.nodes.length<=2)throw Error("Mantém pelo menos um segmento de cabo.");
   return {...map,nodes:map.nodes.filter(x=>x.id!==nodeId).map(x=>x.parentId===nodeId?{...x,parentId:n.parentId}:x)};
 }
