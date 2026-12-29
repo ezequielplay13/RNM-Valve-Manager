@@ -56209,36 +56209,10 @@
           "y": 0
         },
         {
-          "id": "end",
-          "parentId": "1e670238-ade1-49d3-b692-43f7f2556973",
-          "x": 920,
-          "y": 0
-        },
-        {
           "id": "65269832-8207-4678-a851-da43d8b3af8b",
           "parentId": "root",
           "x": 312.63986347978937,
-          "y": 0,
-          "valveId": "master-bacia0-1-landim-1-2A"
-        },
-        {
-          "id": "1e670238-ade1-49d3-b692-43f7f2556973",
-          "parentId": "0c8fa667-8f53-4b17-aa2d-fadaa85e71aa",
-          "x": 562.445865440085,
-          "y": 0,
-          "valveId": "master-bacia0-1-landim-1-4A"
-        },
-        {
-          "id": "0c8fa667-8f53-4b17-aa2d-fadaa85e71aa",
-          "parentId": "65269832-8207-4678-a851-da43d8b3af8b",
-          "x": 465.0638646759019,
           "y": 0
-        },
-        {
-          "id": "094338cb-76ec-4b4d-9350-51e069c0fdaf",
-          "parentId": "0c8fa667-8f53-4b17-aa2d-fadaa85e71aa",
-          "x": 460,
-          "y": -160
         }
       ]
     }
