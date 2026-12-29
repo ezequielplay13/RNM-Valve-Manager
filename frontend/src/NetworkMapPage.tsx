@@ -13,10 +13,7 @@ const msg=(e:unknown)=>e instanceof Error?e.message:"Não foi possível concluir
 const confirmDiscard=()=>window.confirm("Descartar as alterações não guardadas do mapa?");
 const id=()=>crypto.randomUUID();
 
-export default function NetworkMapPage({data,busy,commit,onDirty}:Props){
-  const companies=useMemo(()=>[...new Set([...(data.companies??[]),...data.masters.filter(m=>m.active).map(m=>m.company||"Sem empresa")])].sort(),[data]);
-  const [companyChoice,setCompany]=useState("");
-  const company=companies.includes(companyChoice)?companyChoice:companies[0]??"";
+export default function NetworkMapPage({data,busy,commit,onDirty,company}:Props & {company:string}){
   const masters=data.masters.filter(m=>m.active&&(m.company||"Sem empresa")===company).sort((a,b)=>a.name.localeCompare(b.name));
   const [masterChoice,setMaster]=useState("");
   const master=masters.find(m=>m.id===masterChoice)??masters[0];
@@ -28,11 +25,10 @@ export default function NetworkMapPage({data,busy,commit,onDirty}:Props){
   const markDirty=(value:boolean)=>{setDirty(value);onDirty(value);};
   return <section className={"panel asi-map-page"+(fullScreen?" asi-map-fullscreen":"")}>
     <div className="asi-map-selectors">
-      <label>Empresa<select disabled={busy} value={company} onChange={e=>change(()=>{setCompany(e.target.value);setMaster("");})}>{companies.map(c=><option key={c}>{c}</option>)}</select></label>
       <label>Master ASi<select disabled={busy} value={master?.id??""} onChange={e=>change(()=>setMaster(e.target.value))}>{!master&&<option value="">Sem Masters</option>}{masters.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
       <div className="asi-map-line" aria-label="Linha ASi">{([1,2] as const).map(b=><button type="button" key={b} disabled={busy} className={bus===b?"primary":"secondary"} aria-pressed={bus===b} onClick={()=>{if(b!==bus)change(()=>setBus(b));}}>L{b}</button>)}</div>
     </div>
-    {master?<Editor key={master.id+":"+bus} data={data} busy={busy} commit={commit} onDirty={markDirty} masterId={master.id} masterName={master.name} bus={bus} fullScreen={fullScreen} toggleFullScreen={()=>setFullScreen(v=>!v)}/>:<div className="asi-map-empty">Seleciona uma empresa com um Master ASi registado. {fullScreen&&<button type="button" className="secondary" onClick={()=>setFullScreen(false)}>Sair do ecrã inteiro</button>}</div>}
+    {master?<Editor key={master.id+":"+bus} data={data} busy={busy} commit={commit} onDirty={markDirty} masterId={master.id} masterName={master.name} bus={bus} fullScreen={fullScreen} toggleFullScreen={()=>setFullScreen(v=>!v)}/>:<div className="asi-map-empty">Esta empresa ainda não tem Masters ASi registados. {fullScreen&&<button type="button" className="secondary" onClick={()=>setFullScreen(false)}>Sair do ecrã inteiro</button>}</div>}
   </section>;
 }
 function Editor({data,busy,commit,onDirty,masterId,masterName,bus,fullScreen,toggleFullScreen}:Props & {masterId:string;masterName:string;bus:Bus;fullScreen:boolean;toggleFullScreen:()=>void}){
