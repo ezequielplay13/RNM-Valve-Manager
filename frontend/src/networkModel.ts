@@ -1,7 +1,7 @@
 import type {SharedState, Identity} from "./githubStorage";
 export type Bus = 1 | 2;
 export type Point = {x:number;y:number};
-export type NetworkNode = Point & {id:string;parentId:string|null;valveId?:string};
+export type NetworkNode = Point & {id:string;parentId:string|null;valveId?:string;description?:string};
 export type NetworkMap = {masterId:string;bus:Bus;nodes:NetworkNode[]};
 export const GRID=20;
 export const snap=(p:Point):Point=>({x:Math.round(p.x/GRID)*GRID,y:Math.round(p.y/GRID)*GRID});
@@ -58,11 +58,16 @@ export function removePoint(map:NetworkMap,nodeId:string):NetworkMap {
 export function movePoint(map:NetworkMap,nodeId:string,p:Point):NetworkMap {
   return {...map,nodes:map.nodes.map(n=>n.id===nodeId&&n.parentId?{...n,...p}:n)};
 }
+export function describePoint(map:NetworkMap,nodeId:string,description:string):NetworkMap {
+  const value=description.trim();
+  if(value.length>80||!map.nodes.some(n=>n.id===nodeId&&n.parentId))throw Error("Descrição ou ponto inválido.");
+  return {...map,nodes:map.nodes.map(n=>{if(n.id!==nodeId)return n;const {description:previous,...rest}=n;return value?{...rest,description:value}:rest;})};
+}
 export function validMap(value:unknown):value is NetworkMap {
   if(!value||typeof value!=="object")return false;
   const m=value as NetworkMap;
   if(typeof m.masterId!=="string"||![1,2].includes(m.bus)||!Array.isArray(m.nodes)||m.nodes.length<2||m.nodes.length>2000)return false;
-  if(!m.nodes.every(n=>n&&typeof n.id==="string"&&n.id&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&Math.abs(n.x)<=1e7&&Math.abs(n.y)<=1e7&&(n.parentId===null||typeof n.parentId==="string")&&(n.valveId===undefined||typeof n.valveId==="string"&&n.valveId)))return false;
+  if(!m.nodes.every(n=>n&&typeof n.id==="string"&&n.id&&Number.isFinite(n.x)&&Number.isFinite(n.y)&&Math.abs(n.x)<=1e7&&Math.abs(n.y)<=1e7&&(n.parentId===null||typeof n.parentId==="string")&&(n.valveId===undefined||typeof n.valveId==="string"&&n.valveId)&&(n.description===undefined||(typeof n.description==="string"&&n.description.length<=80))))return false;
   const byId=new Map(m.nodes.map(n=>[n.id,n]));
   const root=byId.get("root");
   if(byId.size!==m.nodes.length||!root||root.parentId!==null||root.valveId||root.x!==0||root.y!==0)return false;
