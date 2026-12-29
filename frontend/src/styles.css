@@ -157,7 +157,7 @@ button:disabled{cursor:not-allowed;opacity:.5}
   flex-direction: column;
   gap: 0;
   margin: 0;
-  padding: 20px !important;
+  padding: 5px 20px 20px !important;
   border: 1px solid #e3e9ed;
   border-radius: 11px;
   overflow: hidden;
@@ -165,17 +165,18 @@ button:disabled{cursor:not-allowed;opacity:.5}
 .app-shell > .main > .company-masters > .company-controls,
 .app-shell > .main > #history > .company-controls {
   flex: 0 0 auto;
-  min-height: 44px;
-  margin: 0 0 16px;
+  min-height: 36px;
+  margin: 0 0 5px;
   align-items: center;
 }
 .app-shell > .main > .company-masters .master-search-control .search,
 .app-shell > .main > #history .master-search-control .search {
-  height: 40px;
+  height: 36px;
+  padding-block: 6px;
   min-width: 0;
 }
 /* Reserve the same toolbar space in the administrator view, which has no search. */
-.app-shell > .main > .admin-company-panel { padding-top: 80px !important; }
+.app-shell > .main > .admin-company-panel { padding-top: 46px !important; }
 .app-shell > .main > #history > .history-tools { flex-shrink: 0; margin-bottom: 12px; }
 .app-shell > .main > .company-masters > .history-table-wrap,
 .app-shell > .main > #history > .history-table-wrap {
