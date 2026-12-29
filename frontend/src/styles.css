@@ -261,3 +261,16 @@ button:disabled{cursor:not-allowed;opacity:.5}
 }
 .app-shell > .main > #history .history-table :is(th, td):is(:nth-child(3), :nth-child(4)) { padding-left: 10px; padding-right: 10px; }
 .app-shell > .main > #history .history-table tbody td.empty-history { text-align: center; padding: 24px 12px; color: #718391; font-weight: 400; }
+
+/* On touch layouts, vertical scrolling belongs to the page, not the table. */
+@media (max-width: 760px), (any-pointer: coarse) and (max-width: 1100px) {
+  .app-shell { height: auto; min-height: 100dvh; overflow: visible; }
+  .app-shell > .sidebar { position: static; top: auto; }
+  .app-shell > .main { flex: 1 1 auto; overflow: visible; }
+  .app-shell > .main > .company-masters,
+  .app-shell > .main > #history { flex: 0 0 auto; }
+  .app-shell > .main > .company-masters > .history-table-wrap,
+  .app-shell > .main > #history > .history-table-wrap { flex: 0 0 auto; height: auto; max-height: none; overflow-x: auto; overflow-y: hidden; }
+  .app-shell > .main > .company-masters > .history-table-wrap > .history-table thead th,
+  .app-shell > .main > #history > .history-table-wrap > .history-table thead th { position: static; }
+}
