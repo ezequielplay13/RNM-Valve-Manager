@@ -127,10 +127,10 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
     const nodeId=hit?.getAttribute("data-map-node")??undefined;
     const edgeId=hit?.getAttribute("data-map-edge")??undefined;
     const node=draft.nodes.find(n=>n.id===nodeId);
-    const endpoint=!!node&&!!node.parentId&&!draft.nodes.some(n=>n.parentId===node.id);
+    const endpoint=!!node&&!!node.parentId;
     const editEndpoint=e.button===0&&!busy&&endpoint;
     e.preventDefault();e.currentTarget.focus({preventScroll:true});
-    drag.current={pointerId:e.pointerId,kind:editEndpoint?"endpoint":"pan",start:local(e.clientX,e.clientY),camera,nodeId,edgeId,clickable:e.button===0&&!busy,moved:false,original:draft,origin:node?{x:node.x,y:node.y}:undefined,extensionId:editEndpoint&&node?.valveId?id():undefined};
+    drag.current={pointerId:e.pointerId,kind:editEndpoint?"endpoint":"pan",start:local(e.clientX,e.clientY),camera,nodeId,edgeId,clickable:e.button===0&&!busy,moved:false,original:draft,origin:node?{x:node.x,y:node.y}:undefined,extensionId:undefined};
     e.currentTarget.setPointerCapture(e.pointerId);
   }
   function pointerMove(e:ReactPointerEvent<SVGSVGElement>){
@@ -143,8 +143,8 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
     const q=grid?snap(raw):raw;
     const source=d.original.nodes.find(n=>n.id===d.nodeId)!;
     const parent=d.original.nodes.find(n=>n.id===source.parentId);
-    const fixed=d.extensionId?source:parent;
-    if(!fixed||Math.hypot(q.x-fixed.x,q.y-fixed.y)<10){d.latest=undefined;setPreview(null);return;}
+    const neighbors=[parent,...d.original.nodes.filter(n=>n.parentId===source.id)].filter(Boolean);
+    if(!parent||neighbors.some(n=>n&&Math.hypot(q.x-n.x,q.y-n.y)<10)){d.latest=undefined;setPreview(null);return;}
     d.latest=d.extensionId?addBranch(d.original,source.id,q,d.extensionId):movePoint(d.original,source.id,q);
     setPreview(d.latest);
   }
@@ -180,14 +180,14 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
             <g data-map-node="root"><rect x="-148" y="-42" width="148" height="84" rx="8" fill="#102a43"/><text x="-74" y="-13" textAnchor="middle" fill="#aebfce" fontSize="11">MASTER ASi · L{bus}</text><text x="-74" y="9" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">{masterName.length>19?masterName.slice(0,17)+"…":masterName}</text><title>{masterName}</title><circle cx="0" cy="0" r="6" fill="#e8b44b"/></g>
             {model.nodes.filter(n=>n.id!=="root").map(n=>{
               const v=valves.find(v=>v.id===n.valveId),chosen=selected===n.id,leaf=!model.nodes.some(x=>x.parentId===n.id);
-              return <g key={n.id} transform={`translate(${n.x} ${n.y})`} data-map-node={n.id} className={"asi-map-node"+(leaf?" endpoint":"")}>
+              return <g key={n.id} transform={`translate(${n.x} ${n.y})`} data-map-node={n.id} className="asi-map-node endpoint">
                 <circle r={15/camera.scale} fill="transparent"/>
                 {n.valveId?<><rect x="-15" y="-15" width="30" height="30" rx="5" fill={v?"#fff":"#fff0ee"} stroke={chosen?"#1483a3":v?"#536979":"#be443b"} strokeWidth={chosen?3:1.6}/><path d="M-9 -6 L9 6 V-6 L-9 6 Z" fill="none" stroke={v?"#102a43":"#be443b"} strokeWidth="1.5"/><text x="0" y="32" fill={v?"#102a43":"#be443b"} fontSize="12" fontWeight="700" textAnchor="middle" paintOrder="stroke" stroke="#f8fafc" strokeWidth="4">{v?v.address+" · "+v.name:"Válvula deslocada"}</text><title>{v?v.address+" · "+v.name+(v.note?" — "+v.note:""):"Válvula já não pertence à linha"}</title></>:<><circle r={leaf?7:5} fill={chosen?"#1483a3":leaf?"white":"#d5aa32"} stroke={chosen?"#0e5e76":"#b58d1e"} strokeWidth="1.7"/>{leaf&&<path d="M-3 0H3 M0 -3V3" stroke={chosen?"#fff":"#8e701d"} pointerEvents="none"/>}<title>{leaf?"Extremidade do cabo":"Ponto de ligação"}</title></>}
               </g>;
             })}
           </g>
         </svg>
-        <div className="asi-map-hint">Arrasta para navegar · Clica no cabo para inserir válvulas · Arrasta as extremidades para editar o cabo.</div>
+        <div className="asi-map-hint">Arrasta para navegar · Clica no cabo para inserir válvulas · Arrasta os pontos ou válvulas para editar o cabo.</div>
         <div className="asi-map-zoom"><button className="asi-tool" type="button" onClick={()=>zoom(1/1.2)} aria-label="Reduzir zoom"><ZoomOut size={18}/></button><span>{Math.round(camera.scale*100)}%</span><button className="asi-tool" type="button" onClick={()=>zoom(1.2)} aria-label="Aumentar zoom"><ZoomIn size={18}/></button><button className="asi-tool" type="button" onClick={fit} title="Ajustar à janela" aria-label="Ajustar à janela"><Maximize size={18}/></button></div>
       </div>
       
@@ -195,7 +195,7 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
     {popup&&popupNode&&<dialog ref={dialog} className="asi-point-dialog" onCancel={e=>{e.preventDefault();closePopup();}} onClick={e=>{if(e.target===e.currentTarget)closePopup();}} aria-labelledby="asi-point-title">
       <div className="asi-point-content">
         <header className="asi-point-header"><div><h2 id="asi-point-title">{popupNode.valveId?"Válvula no cabo":popupNode.id==="root"?"Saída do Master ASi":"Ponto do cabo"}</h2><p>{masterName} · L{bus}</p></div><button type="button" className="icon-button" aria-label="Fechar" onClick={closePopup}><X size={19}/></button></header>
-        {popupNode.valveId?<div className="asi-point-current"><b>{popupValve?popupValve.address+" · "+popupValve.name:"Válvula deslocada"}</b>{popupValve?.note&&<p>{popupValve.note}</p>}<button type="button" className="secondary" disabled={busy} onClick={removePopupPoint}><Trash2 size={16}/> Retirar do mapa</button><small>Não elimina a válvula do sistema.</small></div>:popupNode.id!=="root"&&<>
+        {popupNode.valveId?<div className="asi-point-current"><b>{popupValve?popupValve.address+" · "+popupValve.name:"Válvula deslocada"}</b>{popupValve?.note&&<p>{popupValve.note}</p>}<button type="button" className="secondary" disabled={busy} onClick={removePopupPoint}><Trash2 size={16}/> Retirar do mapa</button><small>Não elimina a válvula do sistema.</small><details><summary style={{cursor:"pointer",fontWeight:600}}>Show more · Histórico</summary><div className="asi-point-valves" style={{marginTop:10}}>{data.history.filter(h=>h.valveId===popupNode.valveId).sort((a,b)=>b.date.localeCompare(a.date)).map(h=><div key={h.id} style={{padding:12,borderBottom:"1px solid #e3e9ed",overflowWrap:"anywhere"}}><b>{h.operation}</b><p>{new Date(h.date).toLocaleString("pt-PT")}</p>{h.from&&<p>Origem: {h.from.masterName} · L{h.from.bus??1} · {h.from.position}</p>}{h.to&&<p>Destino: {h.to.masterName} · L{h.to.bus??1} · {h.to.position}</p>}{h.observation&&<p>{h.observation}</p>}</div>)}{!data.history.some(h=>h.valveId===popupNode.valveId)&&<p style={{padding:12}}>Sem histórico registado.</p>}</div></details></div>:popupNode.id!=="root"&&<>
           <h3>Adicionar válvula</h3>
           <div className="asi-point-search"><Search size={17}/><input ref={search} value={valveQuery} onChange={e=>setValveQuery(e.target.value)} placeholder="Pesquisar nome ou endereço" aria-label="Pesquisar válvulas"/></div>
           <div className="asi-point-valves">{filteredValves.map(v=><button type="button" className="asi-point-valve" key={v.id} disabled={busy||used.has(v.id)} onClick={()=>chooseValve(v.id)}><span className="asi-point-address">{v.address}</span><span>{v.name}</span>{used.has(v.id)&&<small>No mapa</small>}</button>)}{!filteredValves.length&&<p className="asi-map-muted">{valves.length?"Nenhuma válvula encontrada.":"Não existem válvulas associadas a esta linha."}</p>}</div>
