@@ -190,10 +190,7 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
         <div className="asi-map-hint">Arrasta para navegar · Clica no cabo para inserir válvulas · Arrasta as extremidades para editar o cabo.</div>
         <div className="asi-map-zoom"><button className="asi-tool" type="button" onClick={()=>zoom(1/1.2)} aria-label="Reduzir zoom"><ZoomOut size={18}/></button><span>{Math.round(camera.scale*100)}%</span><button className="asi-tool" type="button" onClick={()=>zoom(1.2)} aria-label="Aumentar zoom"><ZoomIn size={18}/></button><button className="asi-tool" type="button" onClick={fit} title="Ajustar à janela" aria-label="Ajustar à janela"><Maximize size={18}/></button></div>
       </div>
-      <aside className="asi-map-inspector">
-        <h3>Válvulas da linha L{bus}</h3><div className="asi-map-count">{valves.filter(v=>used.has(v.id)).length} / {valves.length} no mapa</div>
-        <div className="asi-map-valves">{valves.map(v=>{const n=draft.nodes.find(n=>n.valveId===v.id);return <button type="button" key={v.id} className={"asi-map-valve"+(n?" placed":"")} disabled={busy||!n} title={n?"Localizar no mapa":"Clica no cabo para posicionar esta válvula"} onClick={()=>{if(!n)return;setSelected(n.id);const r=svg.current?.getBoundingClientRect();if(r)setCamera(c=>({...c,x:r.width/2-n.x*c.scale,y:r.height/2-n.y*c.scale}));}}><span>{v.address}</span><b>{v.name}</b><small>{n?"No mapa":"Por posicionar"}</small></button>})}</div>
-      </aside>
+      
     </div>
     {popup&&popupNode&&<dialog ref={dialog} className="asi-point-dialog" onCancel={e=>{e.preventDefault();closePopup();}} onClick={e=>{if(e.target===e.currentTarget)closePopup();}} aria-labelledby="asi-point-title">
       <div className="asi-point-content">
