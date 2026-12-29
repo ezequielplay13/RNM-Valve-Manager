@@ -52,3 +52,18 @@ test("wheel zoom keeps the same world point under the cursor",()=>{
  assert.equal((at.y-camera.y)/camera.scale,(at.y-next.y)/next.scale);
  assert.equal(m.zoomCamera(camera,at,100).scale,3);
 });
+
+test("pinch zoom anchors the world point at the moving midpoint",()=>{
+ const camera={x:100,y:50,scale:1};
+ const next=m.pinchCamera(camera,{x:100,y:100},{x:200,y:100},{x:80,y:150},{x:280,y:150});
+ assert.deepEqual(next,{x:80,y:50,scale:2});
+ assert.equal((150-camera.x)/camera.scale,(180-next.x)/next.scale);
+ assert.equal((100-camera.y)/camera.scale,(150-next.y)/next.scale);
+});
+test("pinch translation, scale limits and coincident fingers",()=>{
+ const camera={x:20,y:30,scale:1};
+ assert.deepEqual(m.pinchCamera(camera,{x:0,y:0},{x:100,y:0},{x:40,y:20},{x:140,y:20}),{x:60,y:50,scale:1});
+ assert.equal(m.pinchCamera(camera,{x:0,y:0},{x:10,y:0},{x:0,y:0},{x:1000,y:0}).scale,3);
+ assert.equal(m.pinchCamera(camera,{x:0,y:0},{x:100,y:0},{x:10,y:0},{x:10,y:0}).scale,.15);
+ assert.ok(Number.isFinite(m.pinchCamera(camera,{x:0,y:0},{x:0,y:0},{x:0,y:0},{x:10,y:0}).x));
+});

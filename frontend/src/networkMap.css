@@ -22,8 +22,6 @@
 .asi-map-footer{display:flex;justify-content:space-between;gap:12px;padding:9px 16px;color:#617684;font-size:12px;border-top:1px solid #e3e9ed;flex-wrap:wrap}
 .asi-map-notices{padding:7px 16px;display:grid;gap:5px;font-size:12px;background:#fff7e2;color:#70551d;border-bottom:1px solid #eedcaa}.asi-map-notices .secondary{padding:5px 8px;margin-left:5px}.asi-map-empty{padding:18px;color:#718391}
 @media(max-width:900px){.asi-map-inspector{width:220px;flex-basis:220px}.asi-map-toolbar .asi-tool span{display:none}}
-@media(max-height:600px),(max-width:760px){.app-shell > .main > .asi-map-page{flex:0 0 auto;min-height:650px}.asi-map-workspace{flex:1 1 auto;min-height:480px}}
-@media(max-width:640px){.asi-map-workspace{flex-direction:column}.asi-map-canvas{flex:0 0 420px}.asi-map-inspector{width:100%;flex:0 0 auto;max-height:300px;border-left:0;border-top:1px solid #e3e9ed}.asi-map-valves{max-height:120px}.asi-map-save{margin-left:0}}
 
 /* Direct cable-point editing: a single modal, no persistent interaction modes. */
 .asi-map-valve:disabled{opacity:1;cursor:default}.asi-map-valve:disabled:hover{border-color:#e1e7eb}
@@ -40,3 +38,54 @@
 .asi-point-valve:last-child{border-bottom:0}.asi-point-valve:not(:disabled):hover,.asi-point-valve:not(:disabled):focus-visible{background:#edf4f7}.asi-point-address{font-weight:700;color:#506675}.asi-point-valve small{font-size:11px;color:#718391}.asi-point-valve:disabled{opacity:1;color:#85949e;background:#f7f9fa}.asi-point-valve:disabled .asi-point-address{color:#85949e}
 .asi-point-current{display:grid;gap:10px;font-size:14px}.asi-point-current p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#536979}.asi-point-current button{justify-self:start}.asi-point-current small{color:#718391;font-size:12px}
 .asi-point-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #e3e9ed;padding-top:14px}
+
+/* Touch navigation and a viewport-sized map, independent of the desktop shell. */
+.asi-map-svg{overscroll-behavior:contain;-webkit-user-select:none;-webkit-touch-callout:none}
+.asi-fullscreen-toggle{margin-left:auto}
+.asi-map-save{margin-left:0}
+.asi-fullscreen-toggle[aria-pressed="true"]{background:#e8eff4;color:#102a43}
+.app-shell > .main > .asi-map-page.asi-map-fullscreen{position:fixed;inset:0;z-index:100;width:100%;height:100vh;height:100dvh;min-height:0;max-height:none;margin:0;border:0;border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:#fff;overscroll-behavior:contain}
+.asi-map-fullscreen .asi-map-workspace,.asi-map-fullscreen .asi-map-canvas{flex:1 1 0;min-height:0}
+@media (any-pointer:coarse){
+  .asi-map-toolbar .asi-tool,.asi-map-zoom .asi-tool,.asi-map-line button,.asi-point-header .icon-button{min-width:44px;min-height:44px}
+  .asi-map-selectors select,.asi-map-save,.asi-point-footer button,.asi-point-current button,.asi-point-valve{min-height:44px}
+  .asi-map-selectors select,.asi-point-search input{font-size:16px}
+  .asi-point-search{min-height:44px}
+  .asi-point-current summary{min-height:44px;align-content:center}
+  .asi-map-svg:not(.dragging) .asi-map-edge:hover line:last-child{stroke:#d5aa32}
+}
+@media(max-width:760px),(max-height:600px){
+  .app-shell > .main > .asi-map-page{flex:0 0 auto;min-height:0;height:max(440px,calc(100dvh - 180px))}
+  .asi-map-workspace,.asi-map-canvas{flex:1 1 0;min-height:0}
+  .asi-map-selectors,.asi-map-toolbar{padding:8px 10px;gap:8px}
+  .asi-map-selectors label:first-child,.asi-map-selectors label:nth-child(2){width:auto;flex:1 1 140px;min-width:0}
+  .asi-map-selectors select{max-width:100%}
+  .asi-map-line{flex-shrink:0}
+  .asi-map-toolbar .asi-tool{min-width:38px}
+  .asi-map-actions{gap:0}
+  .asi-map-save{padding-inline:10px;white-space:nowrap;gap:5px}
+  .asi-map-hint{top:8px;left:8px;max-width:calc(100% - 16px);padding:5px 8px;font-size:11px}
+  .asi-map-zoom{bottom:8px;right:8px}
+  .asi-map-footer{padding:7px 10px;gap:3px;font-size:11px}
+  .asi-map-notices{padding:6px 10px}
+}
+@media(max-width:600px){
+  .app-shell > .main:has(> .asi-map-page){min-width:0;padding-inline:10px}
+  .asi-map-selectors label:first-child,.asi-map-selectors label:nth-child(2){flex:1 1 calc(50% - 4px)}
+  .asi-map-selectors label:nth-child(2) select{text-overflow:ellipsis}
+  .asi-map-line button{min-width:48px}
+  .asi-point-dialog{position:fixed;inset:auto 0 0;width:100%;max-width:100%;margin:0;max-height:85dvh;border-radius:16px 16px 0 0;overscroll-behavior:contain}
+  .asi-point-content{padding:16px 16px calc(16px + env(safe-area-inset-bottom));gap:12px}
+  .asi-point-header h2{font-size:18px}
+  .asi-point-header p,.asi-point-valve span{overflow-wrap:anywhere;min-width:0}
+  .asi-point-valve{grid-template-columns:42px minmax(0,1fr) auto;gap:8px}
+  .asi-point-valves{max-height:38dvh;overscroll-behavior:contain}
+  .asi-point-footer button{flex:1 1 auto}
+}
+@media (max-height:500px){
+  .asi-map-fullscreen .asi-map-selectors,.asi-map-fullscreen .asi-map-toolbar{padding-block:4px}
+  .asi-map-fullscreen .asi-map-footer{padding-block:3px}
+  .asi-point-dialog{max-height:92dvh}
+}
+
+@media (any-pointer:coarse){.asi-map-toolbar .asi-tool{min-width:44px}}

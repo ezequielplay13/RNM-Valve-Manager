@@ -1,12 +1,14 @@
 import {useEffect,useMemo,useRef,useState} from "react";
 import type {PointerEvent as ReactPointerEvent} from "react";
-import {GitBranch,Undo2,Redo2,ZoomIn,ZoomOut,Maximize,Save,Trash2,Grid3X3,X,Search} from "lucide-react";
+import {GitBranch,Undo2,Redo2,ZoomIn,ZoomOut,Maximize,Minimize2,Expand,Save,Trash2,Grid3X3,X,Search} from "lucide-react";
 import type {SharedState,Edit} from "./githubStorage";
-import {addBranch,attachValve,findMap,initialMap,movePoint,removePoint,removeValveFromMap,saveNetworkMap,signature,snap,splitEdge,zoomCamera,GRID,type Bus,type Camera,type NetworkMap,type Point} from "./networkModel";
+import {addBranch,attachValve,findMap,initialMap,movePoint,removePoint,removeValveFromMap,saveNetworkMap,signature,snap,splitEdge,zoomCamera,pinchCamera,GRID,type Bus,type Camera,type NetworkMap,type Point} from "./networkModel";
 import "./networkMap.css";
 type Props={data:SharedState;busy:boolean;commit:(edit:Edit,adminOnly?:boolean)=>Promise<SharedState>;onDirty:(dirty:boolean)=>void};
 type CablePoint={map:NetworkMap;nodeId:string;existing:boolean};
-type Gesture={pointerId:number;kind:"pan"|"endpoint";start:Point;camera:Camera;nodeId?:string;edgeId?:string;clickable:boolean;moved:boolean;original:NetworkMap;origin?:Point;latest?:NetworkMap;extensionId?:string};
+type Gesture={pointerId:number;kind:"pan"|"node";start:Point;camera:Camera;nodeId?:string;edgeId?:string;clickable:boolean;moved:boolean;original:NetworkMap;origin?:Point;latest?:NetworkMap;started:number;touch:boolean;holdTimer?:number};
+type Pinch={camera:Camera;first:Point;second:Point};
+const HOLD_MS=300;
 const msg=(e:unknown)=>e instanceof Error?e.message:"Não foi possível concluir a operação.";
 const confirmDiscard=()=>window.confirm("Descartar as alterações não guardadas do mapa?");
 const id=()=>crypto.randomUUID();
@@ -20,18 +22,20 @@ export default function NetworkMapPage({data,busy,commit,onDirty}:Props){
   const master=masters.find(m=>m.id===masterChoice)??masters[0];
   const [bus,setBus]=useState<Bus>(1);
   const [dirty,setDirty]=useState(false);
+  const [fullScreen,setFullScreen]=useState(false);
+  useEffect(()=>{if(!fullScreen)return;const previous=document.body.style.overflow;document.body.style.overflow="hidden";const key=(e:KeyboardEvent)=>{if(e.key==="Escape"&&!document.querySelector("dialog[open]")&&!e.defaultPrevented)setFullScreen(false);};window.addEventListener("keydown",key);return()=>{document.body.style.overflow=previous;window.removeEventListener("keydown",key);};},[fullScreen]);
   const change=(fn:()=>void)=>{if(!busy&&(!dirty||confirmDiscard())){setDirty(false);onDirty(false);fn();}};
   const markDirty=(value:boolean)=>{setDirty(value);onDirty(value);};
-  return <section className="panel asi-map-page">
+  return <section className={"panel asi-map-page"+(fullScreen?" asi-map-fullscreen":"")}>
     <div className="asi-map-selectors">
       <label>Empresa<select disabled={busy} value={company} onChange={e=>change(()=>{setCompany(e.target.value);setMaster("");})}>{companies.map(c=><option key={c}>{c}</option>)}</select></label>
       <label>Master ASi<select disabled={busy} value={master?.id??""} onChange={e=>change(()=>setMaster(e.target.value))}>{!master&&<option value="">Sem Masters</option>}{masters.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
       <div className="asi-map-line" aria-label="Linha ASi">{([1,2] as const).map(b=><button type="button" key={b} disabled={busy} className={bus===b?"primary":"secondary"} aria-pressed={bus===b} onClick={()=>{if(b!==bus)change(()=>setBus(b));}}>L{b}</button>)}</div>
     </div>
-    {master?<Editor key={master.id+":"+bus} data={data} busy={busy} commit={commit} onDirty={markDirty} masterId={master.id} masterName={master.name} bus={bus}/>:<p className="asi-map-empty">Seleciona uma empresa com um Master ASi registado.</p>}
+    {master?<Editor key={master.id+":"+bus} data={data} busy={busy} commit={commit} onDirty={markDirty} masterId={master.id} masterName={master.name} bus={bus} fullScreen={fullScreen} toggleFullScreen={()=>setFullScreen(v=>!v)}/>:<div className="asi-map-empty">Seleciona uma empresa com um Master ASi registado. {fullScreen&&<button type="button" className="secondary" onClick={()=>setFullScreen(false)}>Sair do ecrã inteiro</button>}</div>}
   </section>;
 }
-function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {masterId:string;masterName:string;bus:Bus}){
+function Editor({data,busy,commit,onDirty,masterId,masterName,bus,fullScreen,toggleFullScreen}:Props & {masterId:string;masterName:string;bus:Bus;fullScreen:boolean;toggleFullScreen:()=>void}){
   const remote=findMap(data,masterId,bus);
   const remoteSig=signature(remote);
   const [expected,setExpected]=useState(remoteSig);
@@ -46,10 +50,19 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
   const search=useRef<HTMLInputElement>(null);
   const [grid,setGrid]=useState(true);
   const [camera,setCamera]=useState<Camera>({x:180,y:200,scale:1});
+  const cameraRef=useRef(camera);
+  function updateCamera(next:Camera){cameraRef.current=next;setCamera(next);}
+  const [touchUI,setTouchUI]=useState(()=>window.matchMedia("(any-pointer: coarse)").matches);
+  useEffect(()=>{const q=window.matchMedia("(any-pointer: coarse)");const change=()=>setTouchUI(q.matches);q.addEventListener("change",change);return()=>q.removeEventListener("change",change);},[]);
   const [problem,setProblem]=useState("");
   const [notice,setNotice]=useState("");
   const svg=useRef<SVGSVGElement>(null);
   const drag=useRef<Gesture|null>(null);
+  const touches=useRef(new Map<number,Point>());
+  const pinch=useRef<Pinch|null>(null);
+  const suppressTouch=useRef(false);
+  const [held,setHeld]=useState("");
+  useEffect(()=>()=>{if(drag.current?.holdTimer)window.clearTimeout(drag.current.holdTimer);},[]);
   const [preview,setPreview]=useState<NetworkMap|null>(null);
   const [dragging,setDragging]=useState(false);
   const dirty=signature(draft)!==base;
@@ -64,7 +77,7 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
   const popupNode=popup?.map.nodes.find(n=>n.id===popup.nodeId);
   const popupValve=valves.find(v=>v.id===popupNode?.valveId);
   const filteredValves=valves.filter(v=>!valveQuery.trim()||[v.address,v.name,v.note].some(t=>t.toLocaleLowerCase().includes(valveQuery.trim().toLocaleLowerCase())));
-  useEffect(()=>{if(popup&&dialog.current&&!dialog.current.open){dialog.current.showModal();search.current?.focus();}},[popup]);
+  useEffect(()=>{if(popup&&dialog.current&&!dialog.current.open){dialog.current.showModal();if(!touchUI)search.current?.focus();}},[popup]);
   useEffect(()=>{onDirty(dirty);},[dirty]); // parent callback only updates dirty flags
   useEffect(()=>{if(!dirty&&changed&&!busy){const next=remote??initialMap(masterId,bus);setDraft(next);setBase(signature(next));setExpected(remoteSig);setPast([]);setFuture([]);setPopup(null);setSelected("");}},[dirty,changed,busy,remoteSig,masterId,bus]);
   useEffect(()=>{if(!dirty)return;const handler=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue="";};window.addEventListener("beforeunload",handler);return()=>window.removeEventListener("beforeunload",handler);},[dirty]);
@@ -80,12 +93,12 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
     const minX=Math.min(-155,...draft.nodes.map(n=>n.x-70)),maxX=Math.max(...draft.nodes.map(n=>n.x+80));
     const minY=Math.min(-55,...draft.nodes.map(n=>n.y-55)),maxY=Math.max(55,...draft.nodes.map(n=>n.y+65));
     const scale=Math.min(1.5,Math.max(.15,Math.min((r.width-60)/(maxX-minX),(r.height-60)/(maxY-minY))));
-    setCamera({scale,x:r.width/2-(minX+maxX)*scale/2,y:r.height/2-(minY+maxY)*scale/2});
+    updateCamera({scale,x:r.width/2-(minX+maxX)*scale/2,y:r.height/2-(minY+maxY)*scale/2});
   }
-  useEffect(()=>{fit();},[]);
+  useEffect(()=>{fit();const el=svg.current;if(!el)return;let old={width:el.clientWidth,height:el.clientHeight};const observer=new ResizeObserver(()=>{const next={width:el.clientWidth,height:el.clientHeight};if(next.width&&next.height&&old.width&&old.height&&(next.width!==old.width||next.height!==old.height)){const c=cameraRef.current;updateCamera({...c,x:c.x+(next.width-old.width)/2,y:c.y+(next.height-old.height)/2});}old=next;});observer.observe(el);return()=>observer.disconnect();},[]);
   useEffect(()=>{
     const el=svg.current;if(!el)return;
-    const wheel=(e:WheelEvent)=>{e.preventDefault();if(drag.current)return;const r=el.getBoundingClientRect();setCamera(c=>zoomCamera(c,{x:e.clientX-r.left,y:e.clientY-r.top},Math.exp(-e.deltaY*.0015)));};
+    const wheel=(e:WheelEvent)=>{e.preventDefault();if(drag.current||touches.current.size)return;const r=el.getBoundingClientRect();updateCamera(zoomCamera(cameraRef.current,{x:e.clientX-r.left,y:e.clientY-r.top},Math.exp(-e.deltaY*.0015)));};
     el.addEventListener("wheel",wheel,{passive:false});return()=>el.removeEventListener("wheel",wheel);
   },[]);
   function closePopup(){setPopup(null);setValveQuery("");setProblem("");}
@@ -120,40 +133,82 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
     if(!popup||!popupNode||busy||!popup.existing||popupNode.id==="root")return;
     try{apply(popupNode.valveId?removeValveFromMap(draft,popupNode.id):removePoint(draft,popupNode.id));setSelected("");}catch(e){setProblem(msg(e));}
   }
+  function clearGesture(){
+    if(drag.current?.holdTimer)window.clearTimeout(drag.current.holdTimer);
+    drag.current=null;setHeld("");setPreview(null);
+  }
+  function beginPinch(){
+    const points=[...touches.current.values()];
+    if(points.length<2)return;
+    clearGesture();suppressTouch.current=true;setDragging(true);
+    pinch.current={camera:cameraRef.current,first:points[0],second:points[1]};
+  }
   function pointerDown(e:ReactPointerEvent<SVGSVGElement>){
-    if((e.button!==0&&e.button!==1)||!e.isPrimary||drag.current)return;
-    const target=e.target as Element;
-    const hit=target.closest("[data-map-node],[data-map-edge]");
+    const touch=e.pointerType==="touch";
+    if(!touch&&((e.button!==0&&e.button!==1)||!e.isPrimary||drag.current||touches.current.size))return;
+    const p=local(e.clientX,e.clientY);
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    if(touch){
+      touches.current.set(e.pointerId,p);
+      if(touches.current.size>=2){if(!pinch.current)beginPinch();return;}
+      if(suppressTouch.current)return;
+    }else e.currentTarget.focus({preventScroll:true});
+    const hit=(e.target as Element).closest("[data-map-node],[data-map-edge]");
     const nodeId=hit?.getAttribute("data-map-node")??undefined;
     const edgeId=hit?.getAttribute("data-map-edge")??undefined;
     const node=draft.nodes.find(n=>n.id===nodeId);
-    const endpoint=!!node&&!!node.parentId;
-    const editEndpoint=e.button===0&&!busy&&endpoint;
-    e.preventDefault();e.currentTarget.focus({preventScroll:true});
-    drag.current={pointerId:e.pointerId,kind:editEndpoint?"endpoint":"pan",start:local(e.clientX,e.clientY),camera,nodeId,edgeId,clickable:e.button===0&&!busy,moved:false,original:draft,origin:node?{x:node.x,y:node.y}:undefined,extensionId:undefined};
-    e.currentTarget.setPointerCapture(e.pointerId);
+    const editNode=e.button===0&&!busy&&!!node?.parentId;
+    const d:Gesture={pointerId:e.pointerId,kind:editNode?"node":"pan",start:p,camera:cameraRef.current,nodeId,edgeId,clickable:e.button===0&&!busy,moved:false,original:draft,origin:node?{x:node.x,y:node.y}:undefined,started:performance.now(),touch};
+    drag.current=d;
+    if(touch&&editNode)d.holdTimer=window.setTimeout(()=>{if(drag.current===d&&!d.moved)setHeld(nodeId!);},HOLD_MS);
   }
   function pointerMove(e:ReactPointerEvent<SVGSVGElement>){
+    const p=local(e.clientX,e.clientY);
+    if(e.pointerType==="touch"&&touches.current.has(e.pointerId)){
+      touches.current.set(e.pointerId,p);
+      if(pinch.current){
+        const points=[...touches.current.values()];
+        if(points.length>=2){const g=pinch.current;updateCamera(pinchCamera(g.camera,g.first,g.second,points[0],points[1]));}
+        return;
+      }
+      if(suppressTouch.current)return;
+    }
     const d=drag.current;if(!d||d.pointerId!==e.pointerId)return;
-    const p=local(e.clientX,e.clientY),dx=p.x-d.start.x,dy=p.y-d.start.y;
-    if(!d.moved&&Math.hypot(dx,dy)<5)return;
+    const dx=p.x-d.start.x,dy=p.y-d.start.y;
+    if(!d.moved&&Math.hypot(dx,dy)<(d.touch?7:5))return;
+    if(!d.moved){
+      if(d.holdTimer)window.clearTimeout(d.holdTimer);
+      if(d.touch&&d.kind==="node"&&performance.now()-d.started<HOLD_MS){d.kind="pan";setHeld("");}
+    }
     d.moved=true;setDragging(true);
-    if(d.kind==="pan"){setCamera({...d.camera,x:d.camera.x+dx,y:d.camera.y+dy});return;}
+    if(d.kind==="pan"){updateCamera({...d.camera,x:d.camera.x+dx,y:d.camera.y+dy});return;}
     const raw={x:d.origin!.x+dx/d.camera.scale,y:d.origin!.y+dy/d.camera.scale};
     const q=grid?snap(raw):raw;
     const source=d.original.nodes.find(n=>n.id===d.nodeId)!;
     const parent=d.original.nodes.find(n=>n.id===source.parentId);
-    const neighbors=[parent,...d.original.nodes.filter(n=>n.parentId===source.id)].filter(Boolean);
+    const neighbors=[parent,...d.original.nodes.filter(n=>n.parentId===source.id)];
     if(!parent||neighbors.some(n=>n&&Math.hypot(q.x-n.x,q.y-n.y)<10)){d.latest=undefined;setPreview(null);return;}
-    d.latest=d.extensionId?addBranch(d.original,source.id,q,d.extensionId):movePoint(d.original,source.id,q);
+    d.latest=movePoint(d.original,source.id,q);
     setPreview(d.latest);
   }
   function end(e:ReactPointerEvent<SVGSVGElement>,cancel=false){
+    if(touches.current.has(e.pointerId)){
+      touches.current.delete(e.pointerId);
+      if(suppressTouch.current){
+        if(touches.current.size>=2)beginPinch();
+        else pinch.current=null;
+        if(!touches.current.size){suppressTouch.current=false;setDragging(false);}
+        if(svg.current?.hasPointerCapture(e.pointerId))svg.current.releasePointerCapture(e.pointerId);
+        return;
+      }
+    }
     const d=drag.current;if(!d||d.pointerId!==e.pointerId)return;
-    drag.current=null;setDragging(false);setPreview(null);
+    clearGesture();setDragging(false);
     if(svg.current?.hasPointerCapture(e.pointerId))svg.current.releasePointerCapture(e.pointerId);
-    if(cancel){if(d.kind==="pan")setCamera(d.camera);return;}
-    if(d.moved){if(d.latest&&!busy){apply(d.latest);setSelected(d.extensionId??d.nodeId??"");}return;}
+    if(cancel){if(d.kind==="pan")updateCamera(d.camera);return;}
+    if(d.moved){if(d.latest&&!busy&&signature(d.original)===signature(draft)){apply(d.latest);setSelected(d.nodeId??"");}return;}
+    if(d.touch&&performance.now()-d.started>=HOLD_MS)return;
     if(d.clickable&&!busy){const p=local(e.clientX,e.clientY);openPoint(d.nodeId,d.edgeId,{x:(p.x-d.camera.x)/d.camera.scale,y:(p.y-d.camera.y)/d.camera.scale});}
   }
   async function save(){
@@ -163,31 +218,31 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
     catch(e){setProblem(msg(e));}
   }
   function reload(){if(dirty&&!confirmDiscard())return;const next=remote??initialMap(masterId,bus);setDraft(next);setBase(signature(next));setExpected(remoteSig);setPast([]);setFuture([]);setPopup(null);setSelected("");setProblem("");setNotice("");}
-  function zoom(factor:number){const r=svg.current?.getBoundingClientRect();if(r)setCamera(c=>zoomCamera(c,{x:r.width/2,y:r.height/2},factor));}
+  function zoom(factor:number){const r=svg.current?.getBoundingClientRect();if(r)updateCamera(zoomCamera(cameraRef.current,{x:r.width/2,y:r.height/2},factor));}
   return <>
     <div className="asi-map-toolbar">
       <div className="asi-map-actions"><button type="button" className="asi-tool" disabled={busy||!past.length} onClick={undo} title="Desfazer" aria-label="Desfazer"><Undo2 size={18}/></button><button type="button" className="asi-tool" disabled={busy||!future.length} onClick={redo} title="Refazer" aria-label="Refazer"><Redo2 size={18}/></button><button type="button" className={"asi-tool"+(grid?" active":"")} aria-pressed={grid} title="Grelha e encaixe" aria-label="Grelha e encaixe" onClick={()=>setGrid(!grid)}><Grid3X3 size={18}/></button></div>
-      <button className="primary asi-map-save" type="button" disabled={busy||!dirty||changed||!!stale.length} onClick={()=>void save()}><Save size={17}/> {busy?"A guardar…":"Guardar mapa"}</button>
+      <button type="button" className="asi-tool asi-fullscreen-toggle" title={fullScreen?"Sair do ecrã inteiro":"Ecrã inteiro"} aria-label={fullScreen?"Sair do ecrã inteiro":"Ecrã inteiro"} aria-pressed={fullScreen} onClick={toggleFullScreen}>{fullScreen?<Minimize2 size={18}/>:<Expand size={18}/>}</button><button className="primary asi-map-save" type="button" disabled={busy||!dirty||changed||!!stale.length} onClick={()=>void save()}><Save size={17}/> {busy?"A guardar…":"Guardar mapa"}</button>
     </div>
     {(changed||!!stale.length||(problem&&!popup)||notice)&&<div className="asi-map-notices" role="status">{changed&&<div>O mapa remoto foi alterado. <button type="button" className="secondary" disabled={busy} onClick={reload}>Carregar versão do GitHub</button></div>}{!!stale.length&&<div>{stale.length} válvula(s) já não pertencem a esta linha. Retira-as do desenho antes de guardar.</div>}{problem&&!popup&&<div className="sync-error">{problem}</div>}{notice&&<div>{notice}</div>}</div>}
     <div className="asi-map-workspace">
       <div className="asi-map-canvas">
-        <svg ref={svg} className={"asi-map-svg"+(dragging?" dragging":"")} aria-label={"Mapa do Master "+masterName+", linha "+bus} tabIndex={0} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)} onLostPointerCapture={e=>{if(drag.current)end(e,true);}} onContextMenu={e=>e.preventDefault()} onKeyDown={e=>{if(e.key==="Escape"){setSelected("");closePopup();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();redo();}}}>
+        <svg ref={svg} className={"asi-map-svg"+(dragging?" dragging":"")} aria-label={"Mapa do Master "+masterName+", linha "+bus} tabIndex={0} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)} onLostPointerCapture={e=>{if(drag.current?.pointerId===e.pointerId||touches.current.has(e.pointerId))end(e,true);}} onContextMenu={e=>e.preventDefault()} onKeyDown={e=>{if(e.key==="Escape"){setSelected("");closePopup();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();redo();}}}>
           <defs><pattern id="asi-grid" x={camera.x} y={camera.y} width={GRID*camera.scale} height={GRID*camera.scale} patternUnits="userSpaceOnUse"><circle cx={0} cy={0} r={Math.min(1,camera.scale)} fill="#a5b4c3"/></pattern></defs>
           <rect width="100%" height="100%" fill={grid?"url(#asi-grid)":"transparent"}/>
           <g transform={`translate(${camera.x} ${camera.y}) scale(${camera.scale})`}>
-            {model.nodes.filter(n=>n.parentId).map(n=>{const p=model.nodes.find(x=>x.id===n.parentId)!;return <g key={n.id} data-map-edge={n.id} className="asi-map-edge"><line x1={p.x} y1={p.y} x2={n.x} y2={n.y} stroke="transparent" strokeWidth={18/camera.scale}/><line x1={p.x} y1={p.y} x2={n.x} y2={n.y} stroke="#d5aa32" strokeWidth={4} strokeLinecap="round" pointerEvents="none"/></g>;})}
+            {model.nodes.filter(n=>n.parentId).map(n=>{const p=model.nodes.find(x=>x.id===n.parentId)!;return <g key={n.id} data-map-edge={n.id} className="asi-map-edge"><line x1={p.x} y1={p.y} x2={n.x} y2={n.y} stroke="transparent" strokeWidth={(touchUI?32:18)/camera.scale}/><line x1={p.x} y1={p.y} x2={n.x} y2={n.y} stroke="#d5aa32" strokeWidth={4} strokeLinecap="round" pointerEvents="none"/></g>;})}
             <g data-map-node="root"><rect x="-148" y="-42" width="148" height="84" rx="8" fill="#102a43"/><text x="-74" y="-13" textAnchor="middle" fill="#aebfce" fontSize="11">MASTER ASi · L{bus}</text><text x="-74" y="9" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">{masterName.length>19?masterName.slice(0,17)+"…":masterName}</text><title>{masterName}</title><circle cx="0" cy="0" r="6" fill="#e8b44b"/></g>
             {model.nodes.filter(n=>n.id!=="root").map(n=>{
-              const v=valves.find(v=>v.id===n.valveId),chosen=selected===n.id,leaf=!model.nodes.some(x=>x.parentId===n.id);
+              const v=valves.find(v=>v.id===n.valveId),chosen=selected===n.id||held===n.id,leaf=!model.nodes.some(x=>x.parentId===n.id);
               return <g key={n.id} transform={`translate(${n.x} ${n.y})`} data-map-node={n.id} className="asi-map-node endpoint">
-                <circle r={15/camera.scale} fill="transparent"/>
+                <circle r={(touchUI?22:15)/camera.scale} fill="transparent"/>
                 {n.valveId?<><rect x="-15" y="-15" width="30" height="30" rx="5" fill={v?"#fff":"#fff0ee"} stroke={chosen?"#1483a3":v?"#536979":"#be443b"} strokeWidth={chosen?3:1.6}/><path d="M-9 -6 L9 6 V-6 L-9 6 Z" fill="none" stroke={v?"#102a43":"#be443b"} strokeWidth="1.5"/><text x="0" y="32" fill={v?"#102a43":"#be443b"} fontSize="12" fontWeight="700" textAnchor="middle" paintOrder="stroke" stroke="#f8fafc" strokeWidth="4">{v?v.address+" · "+v.name:"Válvula deslocada"}</text><title>{v?v.address+" · "+v.name+(v.note?" — "+v.note:""):"Válvula já não pertence à linha"}</title></>:<><circle r={leaf?7:5} fill={chosen?"#1483a3":leaf?"white":"#d5aa32"} stroke={chosen?"#0e5e76":"#b58d1e"} strokeWidth="1.7"/>{leaf&&<path d="M-3 0H3 M0 -3V3" stroke={chosen?"#fff":"#8e701d"} pointerEvents="none"/>}<title>{leaf?"Extremidade do cabo":"Ponto de ligação"}</title></>}
               </g>;
             })}
           </g>
         </svg>
-        <div className="asi-map-hint">Arrasta para navegar · Clica no cabo para inserir válvulas · Arrasta os pontos ou válvulas para editar o cabo.</div>
+        <div className="asi-map-hint">{touchUI?"Arrasta para navegar · Dois dedos para zoom · Toca no cabo · Segura 300 ms para mover pontos ou válvulas.":"Arrasta para navegar · Clica no cabo para inserir válvulas · Arrasta os pontos ou válvulas para editar o cabo."}</div>
         <div className="asi-map-zoom"><button className="asi-tool" type="button" onClick={()=>zoom(1/1.2)} aria-label="Reduzir zoom"><ZoomOut size={18}/></button><span>{Math.round(camera.scale*100)}%</span><button className="asi-tool" type="button" onClick={()=>zoom(1.2)} aria-label="Aumentar zoom"><ZoomIn size={18}/></button><button className="asi-tool" type="button" onClick={fit} title="Ajustar à janela" aria-label="Ajustar à janela"><Maximize size={18}/></button></div>
       </div>
       

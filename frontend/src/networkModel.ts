@@ -81,3 +81,13 @@ export function zoomCamera(camera:Camera,at:Point,factor:number):Camera{
   const ratio=scale/camera.scale;
   return {x:at.x-(at.x-camera.x)*ratio,y:at.y-(at.y-camera.y)*ratio,scale};
 }
+
+/** Two-finger zoom and translation, anchored at the original midpoint. */
+export function pinchCamera(camera:Camera,first:Point,second:Point,nextFirst:Point,nextSecond:Point):Camera {
+  const midpoint=(a:Point,b:Point):Point=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+  const start=midpoint(first,second),end=midpoint(nextFirst,nextSecond);
+  const oldDistance=Math.max(1,Math.hypot(first.x-second.x,first.y-second.y));
+  const distance=Math.hypot(nextFirst.x-nextSecond.x,nextFirst.y-nextSecond.y);
+  const next=zoomCamera(camera,start,distance/oldDistance);
+  return {...next,x:next.x+end.x-start.x,y:next.y+end.y-start.y};
+}
