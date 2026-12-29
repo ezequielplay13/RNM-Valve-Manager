@@ -80,8 +80,7 @@ body{font-size:15px}.nav{font-size:15px}.brand b{font-size:17px}.brand small,.si
 }
 @media (max-width: 760px) {
   .app-shell > .sidebar {
-    position: sticky;
-    top: 0;
+    position: static;
     flex-wrap: wrap;
     min-height: 0;
     padding: 12px 14px;
