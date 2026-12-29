@@ -1,12 +1,12 @@
 import {useEffect,useMemo,useRef,useState} from "react";
 import type {PointerEvent as ReactPointerEvent} from "react";
-import {MousePointer2,Hand,GitBranch,Plus,Undo2,Redo2,ZoomIn,ZoomOut,Maximize,Save,Trash2,Grid3X3} from "lucide-react";
+import {GitBranch,Undo2,Redo2,ZoomIn,ZoomOut,Maximize,Save,Trash2,Grid3X3,X,Search} from "lucide-react";
 import type {SharedState,Edit} from "./githubStorage";
-import {addBranch,attachValve,findMap,initialMap,movePoint,projected,removePoint,removeValveFromMap,saveNetworkMap,signature,snap,splitEdge,zoomCamera,GRID,type Bus,type Camera,type NetworkMap,type Point} from "./networkModel";
+import {addBranch,attachValve,findMap,initialMap,movePoint,removePoint,removeValveFromMap,saveNetworkMap,signature,snap,splitEdge,zoomCamera,GRID,type Bus,type Camera,type NetworkMap,type Point} from "./networkModel";
 import "./networkMap.css";
 type Props={data:SharedState;busy:boolean;commit:(edit:Edit,adminOnly?:boolean)=>Promise<SharedState>;onDirty:(dirty:boolean)=>void};
-type Tool="select"|"pan"|"branch"|"valve";
-type Anchor={map:NetworkMap;nodeId:string};
+type CablePoint={map:NetworkMap;nodeId:string;existing:boolean};
+type Gesture={pointerId:number;kind:"pan"|"endpoint";start:Point;camera:Camera;nodeId?:string;edgeId?:string;clickable:boolean;moved:boolean;original:NetworkMap;origin?:Point;latest?:NetworkMap;extensionId?:string};
 const msg=(e:unknown)=>e instanceof Error?e.message:"Não foi possível concluir a operação.";
 const confirmDiscard=()=>window.confirm("Descartar as alterações não guardadas do mapa?");
 const id=()=>crypto.randomUUID();
@@ -39,17 +39,17 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
   const [base,setBase]=useState(()=>signature(remote??initialMap(masterId,bus)));
   const [past,setPast]=useState<NetworkMap[]>([]);
   const [future,setFuture]=useState<NetworkMap[]>([]);
-  const [tool,setTool]=useState<Tool>("select");
   const [selected,setSelected]=useState("");
-  const [anchor,setAnchor]=useState<Anchor|null>(null);
-  const [cursor,setCursor]=useState<Point|null>(null);
-  const [valveChoice,setValveChoice]=useState("");
+  const [popup,setPopup]=useState<CablePoint|null>(null);
+  const [valveQuery,setValveQuery]=useState("");
+  const dialog=useRef<HTMLDialogElement>(null);
+  const search=useRef<HTMLInputElement>(null);
   const [grid,setGrid]=useState(true);
   const [camera,setCamera]=useState<Camera>({x:180,y:200,scale:1});
   const [problem,setProblem]=useState("");
   const [notice,setNotice]=useState("");
   const svg=useRef<SVGSVGElement>(null);
-  const drag=useRef<{kind:"pan"|"node";start:Point;camera:Camera;nodeId?:string;original?:NetworkMap;origin?:Point;latest?:NetworkMap}|null>(null);
+  const drag=useRef<Gesture|null>(null);
   const [preview,setPreview]=useState<NetworkMap|null>(null);
   const [dragging,setDragging]=useState(false);
   const dirty=signature(draft)!==base;
@@ -59,24 +59,22 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
     return v?[{id:v.id,name:v.name,address:a.position,note:v.observation}]:[];
   }).sort((a,b)=>a.address.localeCompare(b.address,"pt",{numeric:true})),[data,masterId,bus]);
   const used=new Set(draft.nodes.flatMap(n=>n.valveId?[n.valveId]:[]));
-  const available=valves.filter(v=>!used.has(v.id));
   const stale=draft.nodes.filter(n=>n.valveId&&!valves.some(v=>v.id===n.valveId));
-  const valveId=available.some(v=>v.id===valveChoice)?valveChoice:"";
-  const model=preview??anchor?.map??draft;
-  const selectedNode=draft.nodes.find(n=>n.id===selected);
-  const anchorNode=anchor?.map.nodes.find(n=>n.id===anchor.nodeId);
+  const model=preview??draft;
+  const popupNode=popup?.map.nodes.find(n=>n.id===popup.nodeId);
+  const popupValve=valves.find(v=>v.id===popupNode?.valveId);
+  const filteredValves=valves.filter(v=>!valveQuery.trim()||[v.address,v.name,v.note].some(t=>t.toLocaleLowerCase().includes(valveQuery.trim().toLocaleLowerCase())));
+  useEffect(()=>{if(popup&&dialog.current&&!dialog.current.open){dialog.current.showModal();search.current?.focus();}},[popup]);
   useEffect(()=>{onDirty(dirty);},[dirty]); // parent callback only updates dirty flags
-  useEffect(()=>{if(!dirty&&changed&&!busy){const next=remote??initialMap(masterId,bus);setDraft(next);setBase(signature(next));setExpected(remoteSig);setPast([]);setFuture([]);setAnchor(null);setSelected("");}},[dirty,changed,busy,remoteSig,masterId,bus]);
+  useEffect(()=>{if(!dirty&&changed&&!busy){const next=remote??initialMap(masterId,bus);setDraft(next);setBase(signature(next));setExpected(remoteSig);setPast([]);setFuture([]);setPopup(null);setSelected("");}},[dirty,changed,busy,remoteSig,masterId,bus]);
   useEffect(()=>{if(!dirty)return;const handler=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue="";};window.addEventListener("beforeunload",handler);return()=>window.removeEventListener("beforeunload",handler);},[dirty]);
   function apply(next:NetworkMap){
     if(signature(next)===signature(draft))return;
-    setPast(p=>[...p.slice(-99),draft]);setFuture([]);setDraft(next);setAnchor(null);setProblem("");setNotice("");
+    setPast(p=>[...p.slice(-99),draft]);setFuture([]);setDraft(next);setPopup(null);setProblem("");setNotice("");
   }
-  function undo(){if(busy||!past.length)return;setFuture(f=>[draft,...f]);setDraft(past[past.length-1]);setPast(p=>p.slice(0,-1));setAnchor(null);setSelected("");setProblem("");}
-  function redo(){if(busy||!future.length)return;setPast(p=>[...p,draft]);setDraft(future[0]);setFuture(f=>f.slice(1));setAnchor(null);setSelected("");setProblem("");}
-  function chooseTool(next:Tool){setTool(next);setAnchor(null);setProblem("");setNotice("");}
+  function undo(){if(busy||!past.length)return;setFuture(f=>[draft,...f]);setDraft(past[past.length-1]);setPast(p=>p.slice(0,-1));setPopup(null);setSelected("");setProblem("");}
+  function redo(){if(busy||!future.length)return;setPast(p=>[...p,draft]);setDraft(future[0]);setFuture(f=>f.slice(1));setPopup(null);setSelected("");setProblem("");}
   function local(clientX:number,clientY:number):Point{const r=svg.current!.getBoundingClientRect();return {x:clientX-r.left,y:clientY-r.top};}
-  function world(p:Point):Point{return {x:(p.x-camera.x)/camera.scale,y:(p.y-camera.y)/camera.scale};}
   function fit(){
     const r=svg.current?.getBoundingClientRect();if(!r)return;
     const minX=Math.min(-155,...draft.nodes.map(n=>n.x-70)),maxX=Math.max(...draft.nodes.map(n=>n.x+80));
@@ -90,55 +88,73 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
     const wheel=(e:WheelEvent)=>{e.preventDefault();if(drag.current)return;const r=el.getBoundingClientRect();setCamera(c=>zoomCamera(c,{x:e.clientX-r.left,y:e.clientY-r.top},Math.exp(-e.deltaY*.0015)));};
     el.addEventListener("wheel",wheel,{passive:false});return()=>el.removeEventListener("wheel",wheel);
   },[]);
-  function pointClick(nodeId:string,edge=false,p?:Point){
-    if(busy)return;
+  function closePopup(){setPopup(null);setValveQuery("");setProblem("");}
+  function openPoint(nodeId?:string,edgeId?:string,p?:Point){
+    if(busy||(!nodeId&&!edgeId))return;
     try{
-      if(tool==="select"){setSelected(nodeId);return;}
-      if(tool==="pan")return;
-      if(tool==="branch"&&anchor){setProblem("Clica numa posição livre para terminar o segmento.");return;}
-      const target=edge?splitEdge(draft,nodeId,p!,id()):{map:draft,nodeId};
-      if(tool==="branch"){setAnchor(target);setSelected("");setProblem("");return;}
-      if(!valveId){setProblem("Seleciona primeiro uma válvula disponível.");return;}
-      const next=attachValve(target.map,target.nodeId,valveId);
-      apply(next);setSelected(target.nodeId);setValveChoice("");setTool("select");
+      const target=edgeId?splitEdge(draft,edgeId,p!,id()):{map:draft,nodeId:nodeId!};
+      setSelected(target.nodeId);setValveQuery("");setProblem("");setNotice("");
+      setPopup({...target,existing:target.map===draft});
     }catch(e){setProblem(msg(e));}
   }
-  function start(e:ReactPointerEvent<SVGSVGElement>,nodeId?:string,edge=false){
-    if(e.button!==0&&e.button!==1)return;
-    const p=local(e.clientX,e.clientY);
-    const pan=e.button===1||tool==="pan"||(tool==="select"&&!nodeId);
-    if(pan){e.preventDefault();drag.current={kind:"pan",start:p,camera};setDragging(true);e.currentTarget.setPointerCapture(e.pointerId);return;}
-    if(busy)return;
-    if(nodeId){
-      if(tool==="select"&&!edge&&nodeId!=="root"){
-        const node=draft.nodes.find(n=>n.id===nodeId)!;setSelected(nodeId);
-        drag.current={kind:"node",start:p,camera,nodeId,original:draft,origin:{x:node.x,y:node.y}};
-        e.currentTarget.setPointerCapture(e.pointerId);return;
-      }
-      pointClick(nodeId,edge,world(p));return;
-    }
-    if(tool==="branch"&&anchor){try{const q=world(p);apply(addBranch(anchor.map,anchor.nodeId,grid?snap(q):q,id()));setSelected("");}catch(e){setProblem(msg(e));}}
-    else if(tool==="branch"||tool==="valve")setProblem("Seleciona um ponto ou segmento do cabo.");
+  function chooseValve(valveId:string){
+    if(!popup||busy||used.has(valveId)||!valves.some(v=>v.id===valveId))return;
+    try{const next=attachValve(popup.map,popup.nodeId,valveId);apply(next);setSelected(popup.nodeId);setValveQuery("");}catch(e){setProblem(msg(e));}
+  }
+  function createBranch(){
+    if(!popup||!popupNode||busy)return;
+    try{
+      const parent=popup.map.nodes.find(n=>n.id===popupNode.parentId);
+      const child=popup.map.nodes.find(n=>n.parentId===popupNode.id);
+      const neighbor=parent??child;
+      const dx=neighbor?popupNode.x-neighbor.x:1,dy=neighbor?popupNode.y-neighbor.y:0;
+      // Start a perpendicular branch; the operator can then drag its new endpoint anywhere.
+      const offset=Math.abs(dx)>=Math.abs(dy)?{x:0,y:-120}:{x:120,y:0};
+      let p={x:popupNode.x+offset.x,y:popupNode.y+offset.y};
+      if(grid)p=snap(p);
+      if(popup.map.nodes.some(n=>n.parentId===popupNode.id&&Math.hypot(n.x-p.x,n.y-p.y)<10))p={x:popupNode.x-offset.x,y:popupNode.y-offset.y};
+      const nextId=id();apply(addBranch(popup.map,popup.nodeId,p,nextId));setSelected(nextId);
+    }catch(e){setProblem(msg(e));}
+  }
+  function removePopupPoint(){
+    if(!popup||!popupNode||busy||!popup.existing||popupNode.id==="root")return;
+    try{apply(popupNode.valveId?removeValveFromMap(draft,popupNode.id):removePoint(draft,popupNode.id));setSelected("");}catch(e){setProblem(msg(e));}
   }
   function pointerDown(e:ReactPointerEvent<SVGSVGElement>){
+    if((e.button!==0&&e.button!==1)||!e.isPrimary||drag.current)return;
     const target=e.target as Element;
     const hit=target.closest("[data-map-node],[data-map-edge]");
-    const n=hit?.getAttribute("data-map-node");const edge=hit?.getAttribute("data-map-edge");
-    start(e,n??edge??undefined,!!edge);
+    const nodeId=hit?.getAttribute("data-map-node")??undefined;
+    const edgeId=hit?.getAttribute("data-map-edge")??undefined;
+    const node=draft.nodes.find(n=>n.id===nodeId);
+    const endpoint=!!node&&!!node.parentId&&!draft.nodes.some(n=>n.parentId===node.id);
+    const editEndpoint=e.button===0&&!busy&&endpoint;
+    e.preventDefault();e.currentTarget.focus({preventScroll:true});
+    drag.current={pointerId:e.pointerId,kind:editEndpoint?"endpoint":"pan",start:local(e.clientX,e.clientY),camera,nodeId,edgeId,clickable:e.button===0&&!busy,moved:false,original:draft,origin:node?{x:node.x,y:node.y}:undefined,extensionId:editEndpoint&&node?.valveId?id():undefined};
+    e.currentTarget.setPointerCapture(e.pointerId);
   }
   function pointerMove(e:ReactPointerEvent<SVGSVGElement>){
-    const p=local(e.clientX,e.clientY);setCursor(world(p));
-    const d=drag.current;if(!d)return;
-    const dx=p.x-d.start.x,dy=p.y-d.start.y;
+    const d=drag.current;if(!d||d.pointerId!==e.pointerId)return;
+    const p=local(e.clientX,e.clientY),dx=p.x-d.start.x,dy=p.y-d.start.y;
+    if(!d.moved&&Math.hypot(dx,dy)<5)return;
+    d.moved=true;setDragging(true);
     if(d.kind==="pan"){setCamera({...d.camera,x:d.camera.x+dx,y:d.camera.y+dy});return;}
-    if(Math.hypot(dx,dy)<3&&!d.latest)return;
-    const q={x:d.origin!.x+dx/d.camera.scale,y:d.origin!.y+dy/d.camera.scale};
-    d.latest=movePoint(d.original!,d.nodeId!,grid?snap(q):q);setPreview(d.latest);setDragging(true);
+    const raw={x:d.origin!.x+dx/d.camera.scale,y:d.origin!.y+dy/d.camera.scale};
+    const q=grid?snap(raw):raw;
+    const source=d.original.nodes.find(n=>n.id===d.nodeId)!;
+    const parent=d.original.nodes.find(n=>n.id===source.parentId);
+    const fixed=d.extensionId?source:parent;
+    if(!fixed||Math.hypot(q.x-fixed.x,q.y-fixed.y)<10){d.latest=undefined;setPreview(null);return;}
+    d.latest=d.extensionId?addBranch(d.original,source.id,q,d.extensionId):movePoint(d.original,source.id,q);
+    setPreview(d.latest);
   }
   function end(e:ReactPointerEvent<SVGSVGElement>,cancel=false){
-    const d=drag.current;drag.current=null;setDragging(false);setPreview(null);
+    const d=drag.current;if(!d||d.pointerId!==e.pointerId)return;
+    drag.current=null;setDragging(false);setPreview(null);
     if(svg.current?.hasPointerCapture(e.pointerId))svg.current.releasePointerCapture(e.pointerId);
-    if(!cancel&&d?.latest)apply(d.latest);
+    if(cancel){if(d.kind==="pan")setCamera(d.camera);return;}
+    if(d.moved){if(d.latest&&!busy){apply(d.latest);setSelected(d.extensionId??d.nodeId??"");}return;}
+    if(d.clickable&&!busy){const p=local(e.clientX,e.clientY);openPoint(d.nodeId,d.edgeId,{x:(p.x-d.camera.x)/d.camera.scale,y:(p.y-d.camera.y)/d.camera.scale});}
   }
   async function save(){
     if(!dirty||busy||changed||stale.length)return;
@@ -146,47 +162,51 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus}:Props & {mast
     try{const state=await commit((s,actor)=>saveNetworkMap(s,actor,draft,expected),true);const saved=findMap(state,masterId,bus);setExpected(signature(saved));setBase(signature(draft));setNotice("Mapa guardado no GitHub.");onDirty(false);}
     catch(e){setProblem(msg(e));}
   }
-  function reload(){if(dirty&&!confirmDiscard())return;const next=remote??initialMap(masterId,bus);setDraft(next);setBase(signature(next));setExpected(remoteSig);setPast([]);setFuture([]);setAnchor(null);setSelected("");setProblem("");setNotice("");}
-  function remove(){if(!selectedNode||busy)return;try{apply(selectedNode.valveId?removeValveFromMap(draft,selectedNode.id):removePoint(draft,selectedNode.id));setSelected("");}catch(e){setProblem(msg(e));}}
+  function reload(){if(dirty&&!confirmDiscard())return;const next=remote??initialMap(masterId,bus);setDraft(next);setBase(signature(next));setExpected(remoteSig);setPast([]);setFuture([]);setPopup(null);setSelected("");setProblem("");setNotice("");}
   function zoom(factor:number){const r=svg.current?.getBoundingClientRect();if(r)setCamera(c=>zoomCamera(c,{x:r.width/2,y:r.height/2},factor));}
-  const actions=[{key:"select",label:"Selecionar",Icon:MousePointer2},{key:"pan",label:"Mover vista",Icon:Hand},{key:"branch",label:"Cabo / ramificação",Icon:GitBranch},{key:"valve",label:"Adicionar válvula",Icon:Plus}] as const;
-  const instruction=tool==="branch"?(anchor?"Clica numa posição livre para terminar o segmento.":"Clica no cabo ou numa extremidade para iniciar."):tool==="valve"?"Escolhe uma válvula e clica num ponto do cabo.":tool==="pan"?"Arrasta para navegar pelo mapa.":"Arrasta os pontos para ajustar o desenho. Arrasta o fundo para navegar.";
   return <>
     <div className="asi-map-toolbar">
-      <div className="asi-map-actions">{actions.map(({key,label,Icon})=><button key={key} type="button" className={tool===key?"asi-tool active":"asi-tool"} aria-pressed={tool===key} disabled={busy} onClick={()=>chooseTool(key)} title={label}><Icon size={17}/><span>{label}</span></button>)}</div>
       <div className="asi-map-actions"><button type="button" className="asi-tool" disabled={busy||!past.length} onClick={undo} title="Desfazer" aria-label="Desfazer"><Undo2 size={18}/></button><button type="button" className="asi-tool" disabled={busy||!future.length} onClick={redo} title="Refazer" aria-label="Refazer"><Redo2 size={18}/></button><button type="button" className={"asi-tool"+(grid?" active":"")} aria-pressed={grid} title="Grelha e encaixe" aria-label="Grelha e encaixe" onClick={()=>setGrid(!grid)}><Grid3X3 size={18}/></button></div>
       <button className="primary asi-map-save" type="button" disabled={busy||!dirty||changed||!!stale.length} onClick={()=>void save()}><Save size={17}/> {busy?"A guardar…":"Guardar mapa"}</button>
     </div>
-    {(changed||!!stale.length||problem||notice)&&<div className="asi-map-notices" role="status">{changed&&<div>O mapa remoto foi alterado. <button type="button" className="secondary" disabled={busy} onClick={reload}>Carregar versão do GitHub</button></div>}{!!stale.length&&<div>{stale.length} válvula(s) já não pertencem a esta linha. Retira-as do desenho antes de guardar.</div>}{problem&&<div className="sync-error">{problem}</div>}{notice&&<div>{notice}</div>}</div>}
+    {(changed||!!stale.length||(problem&&!popup)||notice)&&<div className="asi-map-notices" role="status">{changed&&<div>O mapa remoto foi alterado. <button type="button" className="secondary" disabled={busy} onClick={reload}>Carregar versão do GitHub</button></div>}{!!stale.length&&<div>{stale.length} válvula(s) já não pertencem a esta linha. Retira-as do desenho antes de guardar.</div>}{problem&&!popup&&<div className="sync-error">{problem}</div>}{notice&&<div>{notice}</div>}</div>}
     <div className="asi-map-workspace">
       <div className="asi-map-canvas">
-        <svg ref={svg} className={"asi-map-svg "+(dragging?"dragging":tool)} aria-label={"Mapa do Master "+masterName+", linha "+bus} tabIndex={0} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)} onLostPointerCapture={e=>{if(drag.current)end(e,true);}} onContextMenu={e=>e.preventDefault()} onKeyDown={e=>{if(e.key==="Escape"){chooseTool("select");}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();redo();}if(e.key==="Delete")remove();}}>
+        <svg ref={svg} className={"asi-map-svg"+(dragging?" dragging":"")} aria-label={"Mapa do Master "+masterName+", linha "+bus} tabIndex={0} onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={e=>end(e)} onPointerCancel={e=>end(e,true)} onLostPointerCapture={e=>{if(drag.current)end(e,true);}} onContextMenu={e=>e.preventDefault()} onKeyDown={e=>{if(e.key==="Escape"){setSelected("");closePopup();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){e.preventDefault();e.shiftKey?redo():undo();}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="y"){e.preventDefault();redo();}}}>
           <defs><pattern id="asi-grid" x={camera.x} y={camera.y} width={GRID*camera.scale} height={GRID*camera.scale} patternUnits="userSpaceOnUse"><circle cx={0} cy={0} r={Math.min(1,camera.scale)} fill="#a5b4c3"/></pattern></defs>
           <rect width="100%" height="100%" fill={grid?"url(#asi-grid)":"transparent"}/>
           <g transform={`translate(${camera.x} ${camera.y}) scale(${camera.scale})`}>
             {model.nodes.filter(n=>n.parentId).map(n=>{const p=model.nodes.find(x=>x.id===n.parentId)!;return <g key={n.id} data-map-edge={n.id} className="asi-map-edge"><line x1={p.x} y1={p.y} x2={n.x} y2={n.y} stroke="transparent" strokeWidth={18/camera.scale}/><line x1={p.x} y1={p.y} x2={n.x} y2={n.y} stroke="#d5aa32" strokeWidth={4} strokeLinecap="round" pointerEvents="none"/></g>;})}
-            {anchorNode&&cursor&&<line x1={anchorNode.x} y1={anchorNode.y} x2={(grid?snap(cursor):cursor).x} y2={(grid?snap(cursor):cursor).y} stroke="#b48b1d" strokeWidth={2} strokeDasharray="8 5" pointerEvents="none"/>}
             <g data-map-node="root"><rect x="-148" y="-42" width="148" height="84" rx="8" fill="#102a43"/><text x="-74" y="-13" textAnchor="middle" fill="#aebfce" fontSize="11">MASTER ASi · L{bus}</text><text x="-74" y="9" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="700">{masterName.length>19?masterName.slice(0,17)+"…":masterName}</text><title>{masterName}</title><circle cx="0" cy="0" r="6" fill="#e8b44b"/></g>
             {model.nodes.filter(n=>n.id!=="root").map(n=>{
-              const v=valves.find(v=>v.id===n.valveId),chosen=selected===n.id||anchor?.nodeId===n.id,leaf=!model.nodes.some(x=>x.parentId===n.id);
-              return <g key={n.id} transform={`translate(${n.x} ${n.y})`} data-map-node={n.id} className="asi-map-node">
+              const v=valves.find(v=>v.id===n.valveId),chosen=selected===n.id,leaf=!model.nodes.some(x=>x.parentId===n.id);
+              return <g key={n.id} transform={`translate(${n.x} ${n.y})`} data-map-node={n.id} className={"asi-map-node"+(leaf?" endpoint":"")}>
                 <circle r={15/camera.scale} fill="transparent"/>
                 {n.valveId?<><rect x="-15" y="-15" width="30" height="30" rx="5" fill={v?"#fff":"#fff0ee"} stroke={chosen?"#1483a3":v?"#536979":"#be443b"} strokeWidth={chosen?3:1.6}/><path d="M-9 -6 L9 6 V-6 L-9 6 Z" fill="none" stroke={v?"#102a43":"#be443b"} strokeWidth="1.5"/><text x="0" y="32" fill={v?"#102a43":"#be443b"} fontSize="12" fontWeight="700" textAnchor="middle" paintOrder="stroke" stroke="#f8fafc" strokeWidth="4">{v?v.address+" · "+v.name:"Válvula deslocada"}</text><title>{v?v.address+" · "+v.name+(v.note?" — "+v.note:""):"Válvula já não pertence à linha"}</title></>:<><circle r={leaf?7:5} fill={chosen?"#1483a3":leaf?"white":"#d5aa32"} stroke={chosen?"#0e5e76":"#b58d1e"} strokeWidth="1.7"/>{leaf&&<path d="M-3 0H3 M0 -3V3" stroke={chosen?"#fff":"#8e701d"} pointerEvents="none"/>}<title>{leaf?"Extremidade do cabo":"Ponto de ligação"}</title></>}
               </g>;
             })}
           </g>
         </svg>
-        <div className="asi-map-hint">{instruction}</div>
+        <div className="asi-map-hint">Arrasta para navegar · Clica no cabo para inserir válvulas · Arrasta as extremidades para editar o cabo.</div>
         <div className="asi-map-zoom"><button className="asi-tool" type="button" onClick={()=>zoom(1/1.2)} aria-label="Reduzir zoom"><ZoomOut size={18}/></button><span>{Math.round(camera.scale*100)}%</span><button className="asi-tool" type="button" onClick={()=>zoom(1.2)} aria-label="Aumentar zoom"><ZoomIn size={18}/></button><button className="asi-tool" type="button" onClick={fit} title="Ajustar à janela" aria-label="Ajustar à janela"><Maximize size={18}/></button></div>
       </div>
       <aside className="asi-map-inspector">
         <h3>Válvulas da linha L{bus}</h3><div className="asi-map-count">{valves.filter(v=>used.has(v.id)).length} / {valves.length} no mapa</div>
-        <label>Válvula a adicionar<select value={valveId} disabled={busy||!available.length} onChange={e=>{setValveChoice(e.target.value);chooseTool("valve");}}><option value="">Selecionar válvula</option>{available.map(v=><option key={v.id} value={v.id}>{v.address} · {v.name}</option>)}</select></label>
-        {!available.length&&<p className="asi-map-muted">Sem válvulas por posicionar.</p>}
-        <div className="asi-map-valves">{valves.map(v=><button type="button" key={v.id} className={"asi-map-valve"+(used.has(v.id)?" placed":"")} disabled={busy} onClick={()=>{const n=draft.nodes.find(n=>n.valveId===v.id);if(n){chooseTool("select");setSelected(n.id);const r=svg.current?.getBoundingClientRect();if(r)setCamera(c=>({...c,x:r.width/2-n.x*c.scale,y:r.height/2-n.y*c.scale}));}else{setValveChoice(v.id);chooseTool("valve");}}}><span>{v.address}</span><b>{v.name}</b><small>{used.has(v.id)?"No mapa":"Por posicionar"}</small></button>)}</div>
-        {selectedNode&&selectedNode.id!=="root"&&<div className="asi-map-selection"><h3>{selectedNode.valveId?"Válvula selecionada":"Ponto selecionado"}</h3>{selectedNode.valveId&&<p>{valves.find(v=>v.id===selectedNode.valveId)?.name??"Válvula deslocada"}</p>}<button type="button" className="secondary" disabled={busy} onClick={remove}><Trash2 size={15}/> {selectedNode.valveId?"Retirar do mapa":"Eliminar ponto"}</button>{selectedNode.valveId&&<small>Não elimina a válvula do sistema.</small>}</div>}
+        <div className="asi-map-valves">{valves.map(v=>{const n=draft.nodes.find(n=>n.valveId===v.id);return <button type="button" key={v.id} className={"asi-map-valve"+(n?" placed":"")} disabled={busy||!n} title={n?"Localizar no mapa":"Clica no cabo para posicionar esta válvula"} onClick={()=>{if(!n)return;setSelected(n.id);const r=svg.current?.getBoundingClientRect();if(r)setCamera(c=>({...c,x:r.width/2-n.x*c.scale,y:r.height/2-n.y*c.scale}));}}><span>{v.address}</span><b>{v.name}</b><small>{n?"No mapa":"Por posicionar"}</small></button>})}</div>
       </aside>
     </div>
+    {popup&&popupNode&&<dialog ref={dialog} className="asi-point-dialog" onCancel={e=>{e.preventDefault();closePopup();}} onClick={e=>{if(e.target===e.currentTarget)closePopup();}} aria-labelledby="asi-point-title">
+      <div className="asi-point-content">
+        <header className="asi-point-header"><div><h2 id="asi-point-title">{popupNode.valveId?"Válvula no cabo":popupNode.id==="root"?"Saída do Master ASi":"Ponto do cabo"}</h2><p>{masterName} · L{bus}</p></div><button type="button" className="icon-button" aria-label="Fechar" onClick={closePopup}><X size={19}/></button></header>
+        {popupNode.valveId?<div className="asi-point-current"><b>{popupValve?popupValve.address+" · "+popupValve.name:"Válvula deslocada"}</b>{popupValve?.note&&<p>{popupValve.note}</p>}<button type="button" className="secondary" disabled={busy} onClick={removePopupPoint}><Trash2 size={16}/> Retirar do mapa</button><small>Não elimina a válvula do sistema.</small></div>:popupNode.id!=="root"&&<>
+          <h3>Adicionar válvula</h3>
+          <div className="asi-point-search"><Search size={17}/><input ref={search} value={valveQuery} onChange={e=>setValveQuery(e.target.value)} placeholder="Pesquisar nome ou endereço" aria-label="Pesquisar válvulas"/></div>
+          <div className="asi-point-valves">{filteredValves.map(v=><button type="button" className="asi-point-valve" key={v.id} disabled={busy||used.has(v.id)} onClick={()=>chooseValve(v.id)}><span className="asi-point-address">{v.address}</span><span>{v.name}</span>{used.has(v.id)&&<small>No mapa</small>}</button>)}{!filteredValves.length&&<p className="asi-map-muted">{valves.length?"Nenhuma válvula encontrada.":"Não existem válvulas associadas a esta linha."}</p>}</div>
+        </>}
+        {problem&&<div className="sync-error" role="alert">{problem}</div>}
+        <footer className="asi-point-footer"><button className="secondary" type="button" disabled={busy} onClick={createBranch}><GitBranch size={16}/> Criar ramificação</button>{popup.existing&&!popupNode.valveId&&popupNode.id!=="root"&&<button type="button" className="secondary" disabled={busy} onClick={removePopupPoint}><Trash2 size={16}/> Eliminar ponto</button>}</footer>
+      </div>
+    </dialog>}
     <div className="asi-map-footer"><span>{masterName} · L{bus}</span><span>{dirty?"Alterações por guardar":remoteSig?"Mapa guardado":"Novo mapa"} · Esquema sem escala real</span></div>
   </>;
 }
