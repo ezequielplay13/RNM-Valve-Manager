@@ -56191,7 +56191,14 @@
       "observation": "Hora original não indicada"
     }
   ],
-  "leases": [],
+  "leases": [
+    {
+      "masterId": "master-asi-skidadblue-urteaga",
+      "holder": "ezequielplay13",
+      "editId": "5c00bc5f-8a27-41f9-b40b-c8f8260b69ca",
+      "expiresAt": "2026-12-29T17:57:04.574Z"
+    }
+  ],
   "companies": [
     "RNM - Landim",
     "Urteaga",
