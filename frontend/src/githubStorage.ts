@@ -1,3 +1,4 @@
+import {validMap,type NetworkMap} from "./networkModel";
 // Shared GitHub transport. No credentials are embedded or persisted.
 // The UI/domain layer must enforce lease ownership, validation and append-only history.
 export const repository = "ezequielplay13/RNM-Valve-Manager";
@@ -21,6 +22,7 @@ export type SharedState = {
   assignments: Assignment[];
   history: HistoryRecord[];
   leases: MasterLease[];
+  networkMaps?: NetworkMap[];
 };
 export type VersionedState = { state: SharedState; sha: string };
 
@@ -97,6 +99,10 @@ export function assertState(value: unknown): asserts value is SharedState {
   valid(unique(state.history.map(h=>h.id)));
   valid(state.leases.every(l=>l&&[l.masterId,l.holder,l.editId,l.expiresAt].every(text)&&Number.isFinite(Date.parse(l.expiresAt))));
   valid(unique(state.leases.map(l=>l.masterId)));
+  if(state.networkMaps!==undefined){
+    valid(Array.isArray(state.networkMaps)&&state.networkMaps.every(validMap));
+    valid(unique(state.networkMaps.map(m=>JSON.stringify([m.masterId,m.bus]))));
+  }
 
 }
 
