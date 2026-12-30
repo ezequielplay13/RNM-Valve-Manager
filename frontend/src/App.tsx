@@ -2,7 +2,7 @@
 import * as React from "react";
 import "./masters.css";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Plus, Search, Building2, History, X, Network, ShieldCheck, ArrowLeft } from "lucide-react";
+import { Plus, Search, Building2, History, X, Network, ShieldCheck, ArrowLeft, Pencil } from "lucide-react";
 
 import NetworkMapPage from "./NetworkMapPage";
 import {mobileLayout} from "./deviceLayout";
@@ -481,7 +481,7 @@ export default function App() {
               {([1,2] as const).map(line=><div key={line}><span>Endereços livres L{line}</span><strong>{free(portraitMaster,line)} <small>/ 62</small></strong></div>)}
             </div>
             {portraitMaster.note&&<div className="portrait-master-note"><span>Observações</span><p>{portraitMaster.note}</p></div>}
-            <div className="portrait-master-actions"><button type="button" className="primary portrait-master-open" disabled={busy} onClick={()=>openDetail(portraitMaster)}>Visualizar endereços</button><button type="button" className="secondary portrait-master-history-open" disabled={busy} onClick={()=>navigate({page:"master-history",company,masterId:portraitMaster.id})}><History size={17}/> Histórico do Master</button>{auth&&<button type="button" className="secondary portrait-master-edit" disabled={busy||!!domain.activeLease(data,portraitMaster.id)} onClick={()=>navigate({page:"edit-master",company,masterId:portraitMaster.id})}>Editar Master</button>}</div>
+            <div className="portrait-master-actions"><button type="button" className="primary portrait-master-open" disabled={busy} onClick={()=>openDetail(portraitMaster)}>Visualizar endereços</button><button type="button" className="secondary portrait-master-history-open" disabled={busy} onClick={()=>navigate({page:"master-history",company,masterId:portraitMaster.id})}><History size={17}/> Histórico do Master</button>{auth&&<button type="button" className="secondary portrait-master-edit" disabled={busy||!!domain.activeLease(data,portraitMaster.id)} onClick={()=>navigate({page:"edit-master",company,masterId:portraitMaster.id})}><Pencil size={17} aria-hidden="true"/> Editar Master</button>}</div>
           </article>:<p className="portrait-master-empty">Esta empresa ainda não tem Masters ASi registados.</p>}
         </div>
         <div className="company-controls desktop-master-control"><div className="master-search-control"><button className="icon-button" aria-label="Pesquisar" title="Pesquisar" onClick={()=>{setSearchOpen(!searchOpen);if(searchOpen)setQuery("");}}><Search size={20}/></button>{searchOpen&&<div className="search"><input autoComplete="off" spellCheck={false} autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Pesquisar Master, localização ou IP" onKeyDown={e=>{if(e.key==="Escape"){setSearchOpen(false);setQuery("");}}}/></div>}</div></div>
