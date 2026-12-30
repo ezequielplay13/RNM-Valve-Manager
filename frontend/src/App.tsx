@@ -104,7 +104,8 @@ export default function App() {
   const sessionRef=useRef<domain.EditSession|null>(null);
   const [editError,setEditError]=useState("");
   const [expectedValveId,setExpectedValveId]=useState<string|undefined>();
-  function setEditSession(value:domain.EditSession|null){sessionRef.current=value;setSession(value);}
+  function recoveredDesktopSession():domain.EditSession|null{if(mobileLayout)return null;try{const v=JSON.parse(sessionStorage.getItem("rnm.desktop.editSession")??"null");return v&&typeof v.masterId==="string"&&typeof v.holder==="string"&&typeof v.editId==="string"?v:null;}catch{return null;}}
+  function setEditSession(value:domain.EditSession|null){sessionRef.current=value;setSession(value);if(!mobileLayout)try{if(value)sessionStorage.setItem("rnm.desktop.editSession",JSON.stringify(value));else sessionStorage.removeItem("rnm.desktop.editSession");}catch{/* storage unavailable */}}
   async function loginAdmin(e:React.FormEvent){
     e.preventDefault();setAdminError("");
     try{await store.login(adminToken,effectiveLoginMode==="admin");setAdminOpen(false);}
@@ -193,7 +194,9 @@ export default function App() {
   function finishEdit(){setEditSession(null);setModal(null);setTransferOpen(false);setRemoveOpen(false);setEditError("");}
   async function acquire(id:string){
     if(!auth||busy)return null;
-    const candidate={masterId:id,holder:auth.login,editId:crypto.randomUUID()};
+    const recovered=recoveredDesktopSession();
+    const candidate=recovered?.masterId===id&&recovered.holder===auth.login?recovered:{masterId:id,holder:auth.login,editId:crypto.randomUUID()};
+    if(!mobileLayout)try{sessionStorage.setItem("rnm.desktop.editSession",JSON.stringify(candidate));}catch{/* storage unavailable */}
     try{
       const updated=await commit(s=>domain.lockMasters(s,[id],candidate));
       setEditSession(candidate);return updated;
@@ -406,7 +409,8 @@ export default function App() {
     else if(routeValve)navigate({...target,page:kind,valveId:routeValve.id});
   }
   const lock= current?domain.activeLease(data,current.id):undefined;
-  const lockedByOther=!!lock&&lock.editId!==session?.editId;
+  const recoveredLock=recoveredDesktopSession();
+  const lockedByOther=!!lock&&lock.editId!==session?.editId&&!(auth&&recoveredLock?.holder===auth.login&&lock.holder===auth.login&&recoveredLock.masterId===current?.id&&recoveredLock.editId===lock.editId);
   const syncInfo=<div className="sync-status" role="status"><span>{busy?"A sincronizar…":status}</span>{!mobileLayout&&<button type="button" className="secondary" disabled={busy} onClick={()=>void refresh()}>Atualizar</button>}{error&&<span className="sync-error">{error}</span>}</div>;
   const formError=editError&&<p className="sync-error" role="alert">{editError}</p>;
   const masterFormContent=<form autoComplete="off" onSubmit={saveMaster}><label>Nome do Master<input autoComplete="off" spellCheck={false} required value={masterForm.name} onChange={e=>setMasterForm({...masterForm,name:e.target.value})} placeholder="Ex.: Master ASi 02"/></label><label>Localização<input autoComplete="off" spellCheck={false} required value={masterForm.location} onChange={e=>setMasterForm({...masterForm,location:e.target.value})} placeholder="Ex.: Linha de enchimento"/></label><label>Endereço IP<input autoComplete="off" spellCheck={false} inputMode="decimal" maxLength={15} value={masterForm.ip} onChange={e=>{const raw=(mobileLayout?e.target.value.replace(/,/g,".").replace(/\.{2,}/g,"."):e.target.value).replace(/[^0-9.]/g,"");if(raw.length<masterForm.ip.length){setMasterForm({...masterForm,ip:raw});return;}const parts=raw.split(".");if(parts.length>4)return;const last=parts[parts.length-1];if(last.length>3){if(parts.length===4)return;parts[parts.length-1]=last.slice(0,3);parts.push(last.slice(3));}if(parts.length<4&&parts[parts.length-1].length===3)parts.push("");if(parts.some(p=>p.length>3||Number(p)>255))return;setMasterForm({...masterForm,ip:parts.join(".")});}} placeholder="___.___.___.___"/></label><label>Observações <span>(opcional)</span><textarea autoComplete="off" spellCheck={false} value={masterForm.note} onChange={e=>setMasterForm({...masterForm,note:e.target.value})}/></label><div className="modal-actions"><button type="button" className="secondary" disabled={busy} onClick={newMasterPage?cancelNewMaster:()=>void closeModal()}>Cancelar</button><button className="primary" disabled={busy||!auth||(masterEditing&&!canEdit)}>Guardar Master</button></div>{formError}{mobileLayout && masterEditing && current && !portraitLayout && <MasterHistory key={current.id} masterId={current.id} history={history}/>}</form>;
