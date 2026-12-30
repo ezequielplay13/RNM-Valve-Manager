@@ -15,6 +15,7 @@ const confirmDiscard=()=>window.confirm("Descartar as alterações não guardada
 const id=()=>crypto.randomUUID();
 
 export default function NetworkMapPage({data,busy,commit,onDirty,company}:Props & {company:string}){
+  const useFreeMap=mobileLayout||company.trim().toLocaleLowerCase("pt-PT")==="indulatex";
   const masters=data.masters.filter(m=>m.active&&(m.company||"Sem empresa")===company).sort((a,b)=>a.name.localeCompare(b.name));
   const [masterChoice,setMaster]=useState("");
   const master=masters.find(m=>m.id===masterChoice)??masters[0];
@@ -27,9 +28,9 @@ export default function NetworkMapPage({data,busy,commit,onDirty,company}:Props 
   return <section className={"panel asi-map-page"+(fullScreen?" asi-map-fullscreen":"")}>
     <div className="asi-map-selectors">
       <label>Master ASi<select disabled={busy} value={master?.id??""} onChange={e=>change(()=>setMaster(e.target.value))}>{!master&&<option value="">Sem Masters</option>}{masters.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
-      {mobileLayout&&<div className="asi-map-line" aria-label="Linha ASi">{([1,2] as const).map(b=><button type="button" key={b} disabled={busy} className={bus===b?"primary":"secondary"} aria-pressed={bus===b} onClick={()=>{if(b!==bus)change(()=>setBus(b));}}>L{b}</button>)}</div>}
+      {useFreeMap&&<div className="asi-map-line" aria-label="Linha ASi">{([1,2] as const).map(b=><button type="button" key={b} disabled={busy} className={bus===b?"primary":"secondary"} aria-pressed={bus===b} onClick={()=>{if(b!==bus)change(()=>setBus(b));}}>L{b}</button>)}</div>}
     </div>
-    {master?(!mobileLayout?<TreeEditor key={master.id} data={data} busy={busy} commit={commit} onDirty={markDirty} masterId={master.id} masterName={master.name} fullScreen={fullScreen} toggleFullScreen={()=>setFullScreen(v=>!v)}/>:<Editor key={master.id+":"+bus} data={data} busy={busy} commit={commit} onDirty={markDirty} masterId={master.id} masterName={master.name} bus={bus} fullScreen={fullScreen} toggleFullScreen={()=>setFullScreen(v=>!v)}/>):<div className="asi-map-empty">Esta empresa ainda não tem Masters ASi registados. {fullScreen&&<button type="button" className="secondary" onClick={()=>setFullScreen(false)}>Sair do ecrã inteiro</button>}</div>}
+    {master?(!useFreeMap?<TreeEditor key={master.id} data={data} busy={busy} commit={commit} onDirty={markDirty} masterId={master.id} masterName={master.name} fullScreen={fullScreen} toggleFullScreen={()=>setFullScreen(v=>!v)}/>:<Editor key={master.id+":"+bus} data={data} busy={busy} commit={commit} onDirty={markDirty} masterId={master.id} masterName={master.name} bus={bus} fullScreen={fullScreen} toggleFullScreen={()=>setFullScreen(v=>!v)}/>):<div className="asi-map-empty">Esta empresa ainda não tem Masters ASi registados. {fullScreen&&<button type="button" className="secondary" onClick={()=>setFullScreen(false)}>Sair do ecrã inteiro</button>}</div>}
   </section>;
 }
 function Editor({data,busy,commit,onDirty,masterId,masterName,bus,fullScreen,toggleFullScreen}:Props & {masterId:string;masterName:string;bus:Bus;fullScreen:boolean;toggleFullScreen:()=>void}){
