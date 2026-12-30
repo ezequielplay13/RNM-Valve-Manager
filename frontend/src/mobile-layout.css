@@ -526,3 +526,13 @@ html[data-device-layout="mobile"] .app-shell > .main > #history > .history-table
   html[data-device-layout="mobile"] #history .master-search-control > .search { grid-area: field; width: 100%; }
   html[data-device-layout="mobile"] #history select[aria-label="Ordenar histórico"] { grid-area: sort; justify-self: end; }
 }
+
+/* Keep complete column labels and equipment names on one line. The table
+   can expand within its own scroll container instead of clipping the names. */
+html[data-device-layout="mobile"] .app-shell > .main > #history > .history-table-wrap > .history-table {
+  table-layout: auto;
+}
+html[data-device-layout="mobile"] .app-shell > .main > #history > .history-table-wrap > .history-table thead th,
+html[data-device-layout="mobile"] .app-shell > .main > #history > .history-table-wrap > .history-table tbody td:is(:nth-child(2),:nth-child(3)):not(.empty-history) {
+  white-space: nowrap; overflow-wrap: normal; word-break: normal; hyphens: none;
+}
