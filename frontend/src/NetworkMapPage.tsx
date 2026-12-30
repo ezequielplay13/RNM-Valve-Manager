@@ -4,6 +4,7 @@ import {GitBranch,Undo2,Redo2,ZoomIn,ZoomOut,Maximize,Minimize2,Expand,Save,Tras
 import type {SharedState,Edit} from "./githubStorage";
 import {addBranch,attachValve,describePoint,findMap,initialMap,movePoint,removePoint,removeValveFromMap,saveNetworkMap,signature,snap,splitEdge,zoomCamera,pinchCamera,GRID,type Bus,type Camera,type NetworkMap,type Point} from "./networkModel";
 import "./networkMap.css";
+import {mobileLayout} from "./deviceLayout";
 type Props={data:SharedState;busy:boolean;commit:(edit:Edit,adminOnly?:boolean)=>Promise<SharedState>;onDirty:(dirty:boolean)=>void};
 type CablePoint={map:NetworkMap;nodeId:string;existing:boolean};
 type Gesture={pointerId:number;kind:"pan"|"node";start:Point;camera:Camera;nodeId?:string;edgeId?:string;clickable:boolean;moved:boolean;original:NetworkMap;origin?:Point;latest?:NetworkMap;started:number;touch:boolean;holdTimer?:number};
@@ -26,9 +27,9 @@ export default function NetworkMapPage({data,busy,commit,onDirty,company}:Props 
   return <section className={"panel asi-map-page"+(fullScreen?" asi-map-fullscreen":"")}>
     <div className="asi-map-selectors">
       <label>Master ASi<select disabled={busy} value={master?.id??""} onChange={e=>change(()=>setMaster(e.target.value))}>{!master&&<option value="">Sem Masters</option>}{masters.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label>
-      <div className="asi-map-line" aria-label="Linha ASi">{([1,2] as const).map(b=><button type="button" key={b} disabled={busy} className={bus===b?"primary":"secondary"} aria-pressed={bus===b} onClick={()=>{if(b!==bus)change(()=>setBus(b));}}>L{b}</button>)}</div>
+      {mobileLayout&&<div className="asi-map-line" aria-label="Linha ASi">{([1,2] as const).map(b=><button type="button" key={b} disabled={busy} className={bus===b?"primary":"secondary"} aria-pressed={bus===b} onClick={()=>{if(b!==bus)change(()=>setBus(b));}}>L{b}</button>)}</div>}
     </div>
-    {master?<Editor key={master.id+":"+bus} data={data} busy={busy} commit={commit} onDirty={markDirty} masterId={master.id} masterName={master.name} bus={bus} fullScreen={fullScreen} toggleFullScreen={()=>setFullScreen(v=>!v)}/>:<div className="asi-map-empty">Esta empresa ainda não tem Masters ASi registados. {fullScreen&&<button type="button" className="secondary" onClick={()=>setFullScreen(false)}>Sair do ecrã inteiro</button>}</div>}
+    {master?(!mobileLayout?<TreeEditor key={master.id} data={data} busy={busy} commit={commit} onDirty={markDirty} masterId={master.id} masterName={master.name} fullScreen={fullScreen} toggleFullScreen={()=>setFullScreen(v=>!v)}/>:<Editor key={master.id+":"+bus} data={data} busy={busy} commit={commit} onDirty={markDirty} masterId={master.id} masterName={master.name} bus={bus} fullScreen={fullScreen} toggleFullScreen={()=>setFullScreen(v=>!v)}/>):<div className="asi-map-empty">Esta empresa ainda não tem Masters ASi registados. {fullScreen&&<button type="button" className="secondary" onClick={()=>setFullScreen(false)}>Sair do ecrã inteiro</button>}</div>}
   </section>;
 }
 function Editor({data,busy,commit,onDirty,masterId,masterName,bus,fullScreen,toggleFullScreen}:Props & {masterId:string;masterName:string;bus:Bus;fullScreen:boolean;toggleFullScreen:()=>void}){
@@ -264,5 +265,72 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus,fullScreen,tog
       </div>
     </dialog>}
     <div className="asi-map-footer"><span>{masterName} · L{bus}</span><span>{dirty?"Alterações por guardar":remoteSig?"Mapa guardado":"Novo mapa"} · Esquema sem escala real</span></div>
+  </>;
+}
+
+type TreePair=[NetworkMap,NetworkMap];
+function TreeEditor({data,busy,commit,onDirty,masterId,masterName,fullScreen,toggleFullScreen}:Props & {masterId:string;masterName:string;fullScreen:boolean;toggleFullScreen:()=>void}){
+  const read=():TreePair=>[findMap(data,masterId,1)??initialMap(masterId,1),findMap(data,masterId,2)??initialMap(masterId,2)];
+  const remote=[signature(findMap(data,masterId,1)),signature(findMap(data,masterId,2))];
+  const [expected,setExpected]=useState(remote);
+  const [draft,setDraft]=useState<TreePair>(read);
+  const [base,setBase]=useState(()=>JSON.stringify(read()));
+  const [past,setPast]=useState<TreePair[]>([]),[future,setFuture]=useState<TreePair[]>([]);
+  const [popup,setPopup]=useState<{bus:Bus;id:string}|null>(null);
+  const [description,setDescription]=useState(""),[query,setQuery]=useState(""),[problem,setProblem]=useState(""),[notice,setNotice]=useState("");
+  const [collapsed,setCollapsed]=useState<string[]>([]);
+  const [camera,setCamera]=useState<Camera>({x:0,y:30,scale:1});
+  const [grid,setGrid]=useState(true);
+  const svg=useRef<SVGSVGElement>(null),dialog=useRef<HTMLDialogElement>(null);
+  const pan=useRef<{x:number;y:number;camera:Camera;moved:boolean}|null>(null);
+  const dirty=JSON.stringify(draft)!==base;
+  const changed=remote.some((v,i)=>v!==expected[i]);
+  const node=popup?draft[popup.bus-1].nodes.find(n=>n.id===popup.id):undefined;
+  const unsaved=dirty||!!(node&&description.trim()!==(node.description??""));
+  useEffect(()=>{onDirty(unsaved);},[unsaved]);
+  function reload(){const next=read();setDraft(next);setBase(JSON.stringify(next));setExpected(remote);setPast([]);setFuture([]);setPopup(null);setProblem("");setNotice("");}
+  useEffect(()=>{if(changed&&!unsaved&&!busy)reload();},[remote[0],remote[1],unsaved,busy]);
+  useEffect(()=>{if(popup&&dialog.current&&!dialog.current.open)dialog.current.showModal();},[popup]);
+  const layout=useMemo(()=>{
+    const points:{bus:Bus;node:NetworkMap["nodes"][number];x:number;y:number}[]=[];
+    let cursor=0;
+    for(const map of draft){
+      const visit=(n:NetworkMap["nodes"][number],depth:number):number=>{
+        const children=collapsed.includes(map.bus+":"+n.id)?[]:map.nodes.filter(c=>c.parentId===n.id);
+        const xs=children.map(c=>visit(c,depth+1));
+        const x=xs.length?(xs[0]+xs[xs.length-1])/2:(cursor+=220)-110;
+        points.push({bus:map.bus,node:n,x,y:100+depth*112});return x;
+      };
+      visit(map.nodes.find(n=>n.id==="root")!,0);cursor+=60;
+    }
+    return points;
+  },[draft,collapsed]);
+  const roots=layout.filter(p=>p.node.id==="root"),center=(roots[0].x+roots[1].x)/2;
+  function fit(){const r=svg.current?.getBoundingClientRect();if(!r)return;const w=Math.max(...layout.map(p=>p.x))+115,h=Math.max(...layout.map(p=>p.y))+65;const scale=Math.max(.15,Math.min(1.2,(r.width-40)/w,(r.height-40)/h));setCamera({x:(r.width-w*scale)/2,y:20,scale});}
+  useEffect(()=>{fit();},[]);
+  useEffect(()=>{const el=svg.current;if(!el)return;const wheel=(e:WheelEvent)=>{e.preventDefault();const r=el.getBoundingClientRect();setCamera(c=>zoomCamera(c,{x:e.clientX-r.left,y:e.clientY-r.top},Math.exp(-e.deltaY*.0015)));};el.addEventListener("wheel",wheel,{passive:false});return()=>el.removeEventListener("wheel",wheel);},[]);
+  const valves=(bus:Bus)=>data.assignments.filter(a=>a.masterId===masterId&&(a.bus??1)===bus).flatMap(a=>{const v=data.valves.find(v=>v.active&&v.id===a.valveId);return v?[{id:v.id,name:v.name,address:a.position,note:v.observation}]:[];});
+  const stale=draft.some(m=>m.nodes.some(n=>n.valveId&&!valves(m.bus).some(v=>v.id===n.valveId)));
+  function apply(map:NetworkMap){const next=[...draft] as TreePair;next[map.bus-1]=map;setPast(p=>[...p.slice(-99),draft]);setFuture([]);setDraft(next);setPopup(null);setProblem("");setNotice("");}
+  function edit(fn:(map:NetworkMap,n:NetworkMap["nodes"][number])=>NetworkMap){if(!popup||!node||busy)return;try{apply(fn(draft[popup.bus-1],node));}catch(e){setProblem(msg(e));}}
+  function add(map:NetworkMap,n:NetworkMap["nodes"][number],valveId?:string){const newId=id();const siblings=map.nodes.filter(c=>c.parentId===n.id);const p={x:n.x+120,y:n.y+120*(siblings.length+1)};let next=addBranch(map,n.id,p,newId);if(valveId)next=attachValve(next,newId,valveId);return next;}
+  function remove(map:NetworkMap,n:NetworkMap["nodes"][number]){if(!n.parentId)throw Error("Não é possível eliminar a linha.");const ids=new Set([n.id]);let grew=true;while(grew){grew=false;for(const c of map.nodes)if(c.parentId&&ids.has(c.parentId)&&!ids.has(c.id)){ids.add(c.id);grew=true;}}if(map.nodes.some(c=>ids.has(c.id)&&c.valveId))throw Error("Retira primeiro as válvulas desta ramificação.");const nodes=map.nodes.filter(c=>!ids.has(c.id));if(nodes.length<2)throw Error("Mantém pelo menos um ponto na linha.");return {...map,nodes};}
+  async function save(){if(busy||changed||stale||!dirty)return;try{const original=JSON.parse(base) as TreePair;const state=await commit((s,actor)=>draft.reduce((acc,m,i)=>signature(m)===signature(original[i])?acc:saveNetworkMap(acc,actor,m,expected[i]),s),true);setExpected([signature(findMap(state,masterId,1)),signature(findMap(state,masterId,2))]);setBase(JSON.stringify(draft));setNotice("Mapa guardado no GitHub.");}catch(e){setProblem(msg(e));}}
+  const pv=popup&&node?.valveId?valves(popup.bus).find(v=>v.id===node.valveId):undefined;
+  return <>
+    <div className="asi-map-toolbar"><div className="asi-map-actions"><button className="asi-tool" title="Desfazer" disabled={busy||!past.length} onClick={()=>{setFuture(f=>[draft,...f]);setDraft(past[past.length-1]);setPast(p=>p.slice(0,-1));}}><Undo2 size={18}/></button><button className="asi-tool" title="Refazer" disabled={busy||!future.length} onClick={()=>{setPast(p=>[...p,draft]);setDraft(future[0]);setFuture(f=>f.slice(1));}}><Redo2 size={18}/></button><button className="asi-tool" title="Grelha" onClick={()=>setGrid(v=>!v)}><Grid3X3 size={18}/></button></div><button className="asi-tool" title="Ecrã inteiro" onClick={toggleFullScreen}>{fullScreen?<Minimize2 size={18}/>:<Expand size={18}/>}</button><button className="primary asi-map-save" disabled={busy||!dirty||changed||stale} onClick={()=>void save()}><Save size={17}/>Guardar mapa</button></div>
+    {(changed||stale||notice||(!popup&&problem))&&<div className="asi-map-notices">{changed&&<div>O mapa remoto foi alterado. <button onClick={()=>{if(!unsaved||confirmDiscard())reload();}}>Atualizar</button></div>}{stale&&<div>Retira as válvulas deslocadas antes de guardar.</div>}{notice}{!popup&&problem}</div>}
+    <div className="asi-map-workspace"><div className="asi-map-canvas"><svg ref={svg} className="asi-map-svg" aria-label="Árvore da rede ASi" onPointerDown={e=>{if(e.button!==0)return;pan.current={x:e.clientX,y:e.clientY,camera,moved:false};}} onPointerMove={e=>{const p=pan.current;if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.hypot(dx,dy)>5){p.moved=true;setCamera({...p.camera,x:p.camera.x+dx,y:p.camera.y+dy});}}} onPointerUp={()=>{if(pan.current?.moved)window.setTimeout(()=>{pan.current=null;},0);else pan.current=null;}} onPointerLeave={()=>{pan.current=null;}}>
+    <defs><pattern id="tree-grid" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#a5b4c3"/></pattern></defs><rect width="100%" height="100%" fill={grid?"url(#tree-grid)":"transparent"}/><g transform={`translate(${camera.x} ${camera.y}) scale(${camera.scale})`}>
+    {roots.map(p=><path key={p.bus} d={`M${center} 48 V70 H${p.x} V80`} fill="none" stroke="#e8b44b" strokeWidth="3"/>)}
+    <rect x={center-110} y="4" width="220" height="44" rx="7" fill="#102a43"/><text x={center} y="31" textAnchor="middle" fill="white" fontSize="14">{masterName}</text>
+    {layout.filter(p=>p.node.parentId).map(p=>{const parent=layout.find(q=>q.bus===p.bus&&q.node.id===p.node.parentId)!;return <path key={p.bus+":"+p.node.id} d={`M${parent.x} ${parent.y+20} V${p.y-56} H${p.x} V${p.y-20}`} fill="none" stroke="#e8b44b" strokeWidth="3"/>;})}
+    {layout.map(p=>{const v=valves(p.bus).find(v=>v.id===p.node.valveId),root=p.node.id==="root",key=p.bus+":"+p.node.id,has=draft[p.bus-1].nodes.some(n=>n.parentId===p.node.id);return <g key={key} transform={`translate(${p.x} ${p.y})`} style={{cursor:"pointer"}} onClick={()=>{if(busy||pan.current?.moved)return;setPopup({bus:p.bus,id:p.node.id});setDescription(p.node.description??"");setQuery("");setProblem("");}}><rect x="-100" y="-20" width="200" height="40" rx="6" fill={root?"#102a43":"white"} stroke={p.node.valveId&&!v?"#be443b":"#aab8c3"}/><text textAnchor="middle" y="4" fill={root?"white":"#102a43"} fontSize="12">{root?"Linha "+p.bus:v?v.address+" · "+v.name.slice(0,22):p.node.valveId?"Válvula deslocada":(p.node.description??"Ramificação").slice(0,28)}</text><title>{v?v.name:p.node.description??"Adicionar elementos"}</title>{has&&<g onClick={e=>{e.stopPropagation();setCollapsed(c=>c.includes(key)?c.filter(k=>k!==key):[...c,key]);}}><circle cy="32" r="10" fill="#102a43"/><text y="36" textAnchor="middle" fill="white">{collapsed.includes(key)?"+":"−"}</text></g>}</g>;})}</g></svg><div className="asi-map-hint">Arrasta para navegar · Clica num elemento para editar · Organização automática</div><div className="asi-map-zoom"><button className="asi-tool" onClick={()=>setCamera(c=>zoomCamera(c,{x:300,y:200},1/1.2))}><ZoomOut size={18}/></button><span>{Math.round(camera.scale*100)}%</span><button className="asi-tool" onClick={()=>setCamera(c=>zoomCamera(c,{x:300,y:200},1.2))}><ZoomIn size={18}/></button><button className="asi-tool" onClick={fit}><Maximize size={18}/></button></div></div></div>
+    {popup&&node&&<dialog ref={dialog} className="asi-point-dialog" onCancel={e=>{e.preventDefault();setPopup(null);}} onClick={e=>{if(e.target===e.currentTarget)setPopup(null);}}><div className="asi-point-content"><header className="asi-point-header"><div><h2>{pv?pv.name:node.id==="root"?"Linha "+popup.bus:"Ramificação"}</h2><p>{masterName} · L{popup.bus}</p></div><button className="icon-button" onClick={()=>setPopup(null)}><X size={19}/></button></header>
+    {node.parentId&&<><label>Descrição</label><input maxLength={80} value={description} onChange={e=>setDescription(e.target.value)}/><button className="secondary" onClick={()=>edit((m,n)=>describePoint(m,n.id,description))}>Aplicar descrição</button></>}
+    {node.valveId&&<><p>{pv?.address} · {pv?.note}</p><button className="secondary" onClick={()=>edit((m,n)=>removeValveFromMap(m,n.id))}>Retirar válvula do mapa</button><details><summary>Histórico da válvula</summary>{data.history.filter(h=>h.valveId===node.valveId).sort((a,b)=>b.date.localeCompare(a.date)).map(h=><p key={h.id}>{new Date(h.date).toLocaleString("pt-PT")} · {h.operation} · {h.observation}</p>)}</details></>}
+    <h3>Adicionar válvula</h3><input aria-label="Pesquisar válvulas" autoComplete="off" value={query} onChange={e=>setQuery(e.target.value)}/><div className="asi-point-valves">{valves(popup.bus).filter(v=>(v.address+" "+v.name).toLowerCase().includes(query.toLowerCase())).map(v=><button className="asi-point-valve" key={v.id} disabled={busy||draft[popup.bus-1].nodes.some(n=>n.valveId===v.id)} onClick={()=>edit((m,n)=>n.parentId&&!n.valveId?attachValve(describePoint(m,n.id,description),n.id,v.id):add(m,n,v.id))}>{v.address} · {v.name}</button>)}</div>
+    {problem&&<p role="alert">{problem}</p>}<footer className="asi-point-footer"><button className="secondary" onClick={()=>edit((m,n)=>add(n.parentId?describePoint(m,n.id,description):m,n))}><GitBranch size={16}/>Criar ramificação</button>{node.parentId&&!node.valveId&&<button className="secondary" onClick={()=>edit(remove)}><Trash2 size={16}/>Eliminar ramificação</button>}</footer></div></dialog>}
+    <div className="asi-map-footer"><span>{masterName} · L1 / L2</span><span>{dirty?"Alterações por guardar":"Esquema sem escala real"}</span></div>
   </>;
 }
