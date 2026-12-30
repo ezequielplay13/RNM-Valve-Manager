@@ -455,3 +455,37 @@ button:disabled{cursor:not-allowed;opacity:.5}
        (orientation: portrait) and (any-pointer: coarse) and (min-width: 400px) and (max-width: 1100px) {
   .portrait-master-facts div { grid-column: auto; }
 }
+
+/* Portrait refinements: even navigation rhythm and two independent panels. */
+@media (orientation: portrait) and (max-width: 760px),
+       (orientation: portrait) and (any-pointer: coarse) and (max-width: 1100px) {
+  .app-shell > .sidebar {
+    padding: 8px max(10px, env(safe-area-inset-right)) 8px max(10px, env(safe-area-inset-left));
+    gap: 8px;
+  }
+  .app-shell > .sidebar .sidebar-identity,
+  .app-shell > .sidebar .sidebar-pages,
+  .app-shell > .sidebar .sidebar-bottom { min-height: 44px; width: 100%; max-width: 520px; align-self: center; }
+  .app-shell > .sidebar .sidebar-pages { align-items: stretch; gap: 6px; }
+  .app-shell > .sidebar .sidebar-pages .nav { min-height: 44px; margin: 0; gap: 5px; }
+  .app-shell > .sidebar .sidebar-pages .nav > svg { width: 20px !important; height: 20px !important; flex-shrink: 0; }
+  .app-shell > .sidebar .sidebar-bottom { gap: 10px; }
+  .app-shell > .sidebar .sidebar-bottom .nav { margin: 0; min-height: 44px; }
+  .app-shell > .main > .master-list-panel {
+    padding: 0 !important; border: 0; border-radius: 0; background: transparent; gap: 12px;
+  }
+  .portrait-master-selector {
+    background: #fff; border: 1px solid #e1e5e8; border-radius: 11px;
+    padding: 14px; margin: 0; gap: 6px;
+  }
+  .portrait-master-info { border-radius: 11px; }
+  .portrait-master-empty { background: #fff; border: 1px solid #e1e5e8; border-radius: 11px; padding: 14px; }
+}
+/* A tap should not leave a second tab looking selected on a touch screen. */
+@media (orientation: portrait) and (hover: none) and (max-width: 1100px) {
+  .app-shell > .sidebar .sidebar-pages .nav:not(.active):hover { background: transparent; }
+}
+@media (orientation: portrait) and (min-width: 370px) and (max-width: 760px),
+       (orientation: portrait) and (any-pointer: coarse) and (min-width: 370px) and (max-width: 1100px) {
+  .app-shell > .sidebar .sidebar-pages .nav { white-space: nowrap; padding-inline: 2px; gap: 4px; }
+}
