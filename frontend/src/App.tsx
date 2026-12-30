@@ -128,7 +128,7 @@ export default function App() {
   const [removeText,setRemoveText]=useState("");
   const [slot, setSlot] = useState("");
   const [masterForm, setMasterForm] = useState({ name: "", location: "", ip: "", company: newMasterPage?company:"", note: "" });
-  const [createdMasterCompany,setCreatedMasterCompany]=useState<string|null>(null);
+  const [returnMasterCompany,setReturnMasterCompany]=useState<string|null>(null);
   const [valveForm, setValveForm] = useState({ name: "", note: "" });
   const [masterEditing, setMasterEditing] = useState(false);
   const [moveTargetMaster, setMoveTargetMaster] = useState("");
@@ -242,13 +242,20 @@ export default function App() {
     if(!mobileLayout&&route.page==="new-master")navigate({page:"masters",company:route.company},true);
   },[route]);
   const returnToMasters=()=>navigation.current?.returnTo({page:"masters",company});
-  // Wait until save clears the draft and busy flag, so the existing navigation guard
-  // does not ask to discard a form that has already been saved.
+  // Explicit Cancel discards the draft, unlike browser Back which still protects it.
+  function cancelNewMaster(){
+    if(!newMasterPage||busy)return;
+    setMasterForm({name:"",location:"",ip:"",company,note:""});
+    setEditError("");setMasterEditing(false);
+    setReturnMasterCompany(company);
+  }
+  // Wait until save or Cancel has cleared the draft and the busy flag, then return
+  // to the previous master list without triggering an unsaved-changes prompt.
   useEffect(()=>{
-    if(!createdMasterCompany||busy)return;
-    if(newMasterPage&&company===createdMasterCompany)navigation.current?.returnTo({page:"masters",company:createdMasterCompany});
-    setCreatedMasterCompany(null);
-  },[createdMasterCompany,busy,newMasterPage,company]);
+    if(!returnMasterCompany||busy)return;
+    if(newMasterPage&&company===returnMasterCompany)navigation.current?.returnTo({page:"masters",company:returnMasterCompany});
+    setReturnMasterCompany(null);
+  },[returnMasterCompany,busy,newMasterPage,company]);
   const free = (m: Master, line: number) => 62 - Object.keys(m.positions).filter(p => line === 2 ? p.startsWith("2:") : !p.includes(":")).length;
   const address = (p: string) => p.replace(/^2:/, "");
   const busName = (p: string) => p.startsWith("2:") ? "2" : "1";
@@ -279,7 +286,7 @@ export default function App() {
         const id=crypto.randomUUID(),event=stamp();
         await commit((s,actor)=>domain.createMaster(s,input,id,actor,event));
         setSelected(id);
-        if(newMasterPage){setMasterForm({name:"",location:"",ip:"",company,note:""});setCreatedMasterCompany(company);}
+        if(newMasterPage){setMasterForm({name:"",location:"",ip:"",company,note:""});setReturnMasterCompany(company);}
       }
       setMasterEditing(false);finishEdit();
     }catch(e){showError(e);}
@@ -336,7 +343,7 @@ export default function App() {
   const lockedByOther=!!lock&&lock.editId!==session?.editId;
   const syncInfo=<div className="sync-status" role="status"><span>{busy?"A sincronizar…":status}</span>{!mobileLayout&&<button type="button" className="secondary" disabled={busy} onClick={()=>void refresh()}>Atualizar</button>}{error&&<span className="sync-error">{error}</span>}</div>;
   const formError=editError&&<p className="sync-error" role="alert">{editError}</p>;
-  const masterFormContent=<form autoComplete="off" onSubmit={saveMaster}><label>Nome do Master<input autoComplete="off" spellCheck={false} required value={masterForm.name} onChange={e=>setMasterForm({...masterForm,name:e.target.value})} placeholder="Ex.: Master ASi 02"/></label><label>Localização<input autoComplete="off" spellCheck={false} required value={masterForm.location} onChange={e=>setMasterForm({...masterForm,location:e.target.value})} placeholder="Ex.: Linha de enchimento"/></label><label>Endereço IP<input autoComplete="off" spellCheck={false} inputMode="decimal" maxLength={15} value={masterForm.ip} onChange={e=>{const raw=e.target.value.replace(/[^0-9.]/g,"");if(raw.length<masterForm.ip.length){setMasterForm({...masterForm,ip:raw});return;}const parts=raw.split(".");if(parts.length>4)return;const last=parts[parts.length-1];if(last.length>3){if(parts.length===4)return;parts[parts.length-1]=last.slice(0,3);parts.push(last.slice(3));}if(parts.length<4&&parts[parts.length-1].length===3)parts.push("");if(parts.some(p=>p.length>3||Number(p)>255))return;setMasterForm({...masterForm,ip:parts.join(".")});}} placeholder="___.___.___.___"/></label><label>Observações <span>(opcional)</span><textarea autoComplete="off" spellCheck={false} value={masterForm.note} onChange={e=>setMasterForm({...masterForm,note:e.target.value})}/></label><div className="modal-actions"><button type="button" className="secondary" disabled={busy} onClick={newMasterPage?returnToMasters:()=>void closeModal()}>Cancelar</button><button className="primary" disabled={busy||!auth||(masterEditing&&!canEdit)}>Guardar Master</button></div>{formError}{masterEditing && current && <MasterHistory key={current.id} masterId={current.id} history={history}/>}</form>;
+  const masterFormContent=<form autoComplete="off" onSubmit={saveMaster}><label>Nome do Master<input autoComplete="off" spellCheck={false} required value={masterForm.name} onChange={e=>setMasterForm({...masterForm,name:e.target.value})} placeholder="Ex.: Master ASi 02"/></label><label>Localização<input autoComplete="off" spellCheck={false} required value={masterForm.location} onChange={e=>setMasterForm({...masterForm,location:e.target.value})} placeholder="Ex.: Linha de enchimento"/></label><label>Endereço IP<input autoComplete="off" spellCheck={false} inputMode="decimal" maxLength={15} value={masterForm.ip} onChange={e=>{const raw=(mobileLayout?e.target.value.replace(/,/g,".").replace(/\.{2,}/g,"."):e.target.value).replace(/[^0-9.]/g,"");if(raw.length<masterForm.ip.length){setMasterForm({...masterForm,ip:raw});return;}const parts=raw.split(".");if(parts.length>4)return;const last=parts[parts.length-1];if(last.length>3){if(parts.length===4)return;parts[parts.length-1]=last.slice(0,3);parts.push(last.slice(3));}if(parts.length<4&&parts[parts.length-1].length===3)parts.push("");if(parts.some(p=>p.length>3||Number(p)>255))return;setMasterForm({...masterForm,ip:parts.join(".")});}} placeholder="___.___.___.___"/></label><label>Observações <span>(opcional)</span><textarea autoComplete="off" spellCheck={false} value={masterForm.note} onChange={e=>setMasterForm({...masterForm,note:e.target.value})}/></label><div className="modal-actions"><button type="button" className="secondary" disabled={busy} onClick={newMasterPage?cancelNewMaster:()=>void closeModal()}>Cancelar</button><button className="primary" disabled={busy||!auth||(masterEditing&&!canEdit)}>Guardar Master</button></div>{formError}{masterEditing && current && <MasterHistory key={current.id} masterId={current.id} history={history}/>}</form>;
   if("company" in route&&(!shared||companyUnavailable))return <div className={mobileLayout?"route-fallback":undefined} style={mobileLayout?undefined:{maxWidth:1280,margin:"60px auto",padding:24}}><div className="panel" style={{padding:24}}><h1>{company}</h1>{syncInfo}<p>{companyUnavailable?"Esta empresa já não está disponível.": "A carregar os dados da empresa…"}</p><button className="secondary" disabled={busy} onClick={()=>navigate(mainRoute)}>Voltar à página principal</button></div></div>;
   if(page==="main"&&!mobileLayout)return <div style={{maxWidth:1280,margin:"60px auto",padding:24}}><div className="panel" style={{padding:32,textAlign:"center",background:"#003049",color:"white"}}><h1>Gestão Masters ASi</h1></div><div className="session-bar">{syncInfo}{auth?<button className="secondary" disabled={busy} onClick={logout}>{auth.login} · Terminar sessão</button>:<button className="secondary" disabled={busy} onClick={()=>openLogin("editor")}>Iniciar sessão para editar</button>}</div><h2>Selecionar empresa</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(250px,100%),1fr))",gap:20}}>{companies.filter(c=>c!=="Sem empresa").map(name=><button key={name} className="secondary" style={{minHeight:200,fontSize:20,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24}} disabled={busy} onClick={()=>navigate({page:"masters",company:name})}><Building2 size={48}/>{name}</button>)}<button className="secondary" style={{minHeight:200,fontSize:20,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24}} disabled={busy} onClick={()=>openLogin("admin")}><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="7" rx="1"/><path d="M12 9v3M9 12h6M2 13h20M4 13v9M20 13v9M4 16h16M15 16v6M15 19h5"/></svg>Administrador</button></div>{loginDialog}</div>;
   if(page==="main")return <div className="home-shell">
