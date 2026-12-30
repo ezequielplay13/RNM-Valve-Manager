@@ -112,3 +112,17 @@ test("return to master list protects an unsaved address edit and supports a dire
   const direct=browser(routeHash(a));const d=createNavigation(direct,()=>{},()=>true);
   assert.ok(d.returnTo(master));assert.equal(direct.entries.length,1);assert.equal(direct.location.hash,routeHash(master));d.dispose();
 });
+
+test("new master route preserves company and guards returning with a draft",()=>{
+  for(const company of ["RNM - Landim","Empresa / Açores #1","A&B + C"]){
+    const r={page:"new-master",company};assert.deepEqual(parseRoute(routeHash(r)),r);
+  }
+  for(const hash of ["#/empresa//novo-master","#/empresa/Sem%20empresa/novo-master","#/empresa/%E0%A4%A/novo-master"])assert.deepEqual(parseRoute(hash),mainRoute);
+  const a={page:"new-master",company:master.company},b=browser(),seen=[];
+  let allow=true;const nav=createNavigation(b,r=>seen.push(r),()=>allow);
+  nav.navigate(master);nav.navigate(a);allow=false;nav.returnTo(master);
+  assert.equal(b.location.hash,routeHash(a));
+  allow=true;nav.returnTo(master);assert.deepEqual(seen.at(-1),master);
+  b.history.go(1);assert.deepEqual(seen.at(-1),a);
+  nav.dispose();
+});

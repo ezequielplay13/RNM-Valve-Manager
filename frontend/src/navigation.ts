@@ -1,12 +1,13 @@
 /** Hash URLs work on GitHub Pages without server-side routing. No credentials in the URL or history. */
 export type CompanyPage = "masters" | "history" | "network";
-export type AppRoute = {page:"main"|"companies"} | {page:CompanyPage;company:string} | {page:"addresses";company:string;masterId:string;bus:1|2};
+export type AppRoute = {page:"main"|"companies"} | {page:CompanyPage;company:string} | {page:"addresses";company:string;masterId:string;bus:1|2} | {page:"new-master";company:string};
 const sections:Record<CompanyPage,string>={masters:"masters",history:"historico",network:"mapa"};
 export const mainRoute:AppRoute={page:"main"};
 
 export function routeHash(route:AppRoute):string {
   if(route.page==="main")return "#/";
   if(route.page==="companies")return "#/administracao";
+  if(route.page==="new-master")return "#/empresa/"+encodeURIComponent(route.company)+"/novo-master";
   if(route.page==="addresses")return "#/empresa/"+encodeURIComponent(route.company)+"/enderecos/"+encodeURIComponent(route.masterId)+"/"+route.bus;
   if("company" in route)return "#/empresa/"+encodeURIComponent(route.company)+"/"+sections[route.page];
   return "#/";
@@ -19,11 +20,12 @@ export function parseRoute(hash:string):AppRoute {
     if(company.trim()&&company!=="Sem empresa"&&masterId.trim())return {page:"addresses",company,masterId,bus:addressMatch[3]==="2"?2:1};
     return mainRoute;
   }catch{return mainRoute;}
-  const match=/^#\/empresa\/([^/]+)\/(masters|historico|mapa)$/.exec(hash);
+  const match=/^#\/empresa\/([^/]+)\/(masters|historico|mapa|novo-master)$/.exec(hash);
   if(!match)return mainRoute;
   try {
     const company=decodeURIComponent(match[1]);
     if(!company.trim()||company==="Sem empresa")return mainRoute;
+    if(match[2]==="novo-master")return {page:"new-master",company};
     const page:CompanyPage=match[2]==="masters"?"masters":match[2]==="historico"?"history":"network";
     return {page,company};
   }catch{return mainRoute;}

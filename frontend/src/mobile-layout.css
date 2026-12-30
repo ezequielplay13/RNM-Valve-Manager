@@ -345,3 +345,56 @@ html[data-device-layout="mobile"] .app-shell > .sidebar .sidebar-bottom small {
   display: grid; grid-template-columns: minmax(0,1fr) auto; flex: 0 1 auto;
   font-size: 11px; line-height: 1.2;
 }
+
+/* Portrait masters: keep only the action row above the two existing cards. */
+html[data-device-layout="mobile"] .app-shell.portrait-master-list > .main {
+  padding-top: 16px !important;
+}
+html[data-device-layout="mobile"] .app-shell.portrait-master-list > .main > .portrait-master-toolbar {
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 44px !important;
+  margin-bottom: 16px !important;
+}
+html[data-device-layout="mobile"] .portrait-master-toolbar .master-toolbar-heading h1,
+html[data-device-layout="mobile"] .portrait-master-toolbar .master-toolbar-heading:not(:has([role="status"])) { display: none !important; }
+html[data-device-layout="mobile"] .portrait-master-toolbar > .primary { order: -1; min-height: 44px; }
+
+/* New Master is a normal company page when opened in portrait; the route
+   survives rotation, with the same draft and the same masthead. */
+html[data-device-layout="mobile"] .mobile-add-master-title {
+  grid-area: navigation;
+  color: #fff; margin: 0; text-align: center;
+  font-family: "Montserrat","Segoe UI",sans-serif;
+  font-size: 19px; line-height: 1.2;
+}
+html[data-device-layout="mobile"] .app-shell.mobile-new-master-shell {
+  height: auto; min-height: 100dvh; overflow: visible;
+}
+html[data-device-layout="mobile"] .app-shell.mobile-new-master-shell > .main {
+  flex: 1 1 auto; overflow: visible; padding-top: 16px !important;
+}
+html[data-device-layout="mobile"] .mobile-new-master-panel {
+  width: 100%; max-width: 640px; margin: 0 auto; padding: 16px;
+  min-width: 0;
+}
+html[data-device-layout="mobile"] .mobile-new-master-panel form label {
+  display: block; margin: 0 0 16px;
+  color: #142e40; font-size: 13px; font-weight: 700;
+}
+html[data-device-layout="mobile"] .mobile-new-master-panel form label span { font-weight: 400; }
+html[data-device-layout="mobile"] .mobile-new-master-panel form input,
+html[data-device-layout="mobile"] .mobile-new-master-panel form textarea {
+  display: block; width: 100%; min-width: 0; min-height: 44px; margin-top: 7px; padding: 10px 11px;
+  border: 1px solid #d5dadd; border-radius: 6px; background: #fff;
+  color: #142e40; font: inherit; font-size: 16px; font-weight: 400;
+  box-sizing: border-box;
+}
+html[data-device-layout="mobile"] .mobile-new-master-panel form textarea {
+  min-height: 96px; resize: vertical;
+}
+html[data-device-layout="mobile"] .mobile-new-master-panel .modal-actions { margin-top: 20px; }
+html[data-device-layout="mobile"] .mobile-new-master-panel .modal-actions button,
+html[data-device-layout="mobile"] .mobile-new-master-guest button { min-height: 44px; }
+html[data-device-layout="mobile"] .mobile-new-master-guest { display: flex; flex-wrap: wrap; gap: 8px; }
+html[data-device-layout="mobile"] .mobile-new-master-guest p { flex: 1 0 100%; }
