@@ -495,3 +495,34 @@ html[data-device-layout="mobile"] .mobile-editor-loading > div {
   background: #fff; color: #102a43; padding: 12px 18px; border-radius: 8px;
   box-shadow: 0 4px 20px #102a4326; font-size: 13px;
 }
+
+/* The history uses the desktop's unified columns and sort selector on mobile.
+   Leave vertical scrolling on the page and horizontal scrolling inside the table. */
+html[data-device-layout="mobile"] .app-shell > .main > #history > .company-controls {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  align-items: center; gap: 6px; min-height: 44px;
+}
+html[data-device-layout="mobile"] #history .master-search-control { display: flex; align-items: center; min-width: 0; gap: 6px; }
+html[data-device-layout="mobile"] #history .master-search-control > button { flex-shrink: 0; width: 44px; height: 44px; }
+html[data-device-layout="mobile"] #history .master-search-control .search { flex: 1 1 auto; min-width: 0; }
+html[data-device-layout="mobile"] #history select[aria-label="Ordenar histórico"] {
+  font-size: 13px !important; height: 44px; max-width: 100%; padding: 6px 8px !important;
+}
+html[data-device-layout="mobile"] .app-shell > .main > #history > .history-table-wrap > .history-table {
+  min-width: 760px;
+}
+html[data-device-layout="mobile"] .app-shell > .main > #history > .history-table-wrap > .history-table thead th {
+  height: 45px; font-size: 13px;
+}
+@media (max-width: 420px) {
+  html[data-device-layout="mobile"] #history > .company-controls {
+    grid-template-areas: "search sort";
+  }
+  html[data-device-layout="mobile"] #history > .company-controls:has(.search) {
+    grid-template-areas: "search sort" "field field";
+  }
+  html[data-device-layout="mobile"] #history .master-search-control { display: contents; }
+  html[data-device-layout="mobile"] #history .master-search-control > button { grid-area: search; justify-self: start; }
+  html[data-device-layout="mobile"] #history .master-search-control > .search { grid-area: field; width: 100%; }
+  html[data-device-layout="mobile"] #history select[aria-label="Ordenar histórico"] { grid-area: sort; justify-self: end; }
+}
