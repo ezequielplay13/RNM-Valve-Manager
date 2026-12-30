@@ -600,6 +600,11 @@ button:disabled{cursor:not-allowed;opacity:.5}
   .address-page-view button { padding-inline: 8px; font-size: 12px; }
 }
 
+/* Keep the pre-mobile-adjustment dimensions on desktop. */
+.home-company-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(250px,100%),1fr)); gap: 20px; }
+.route-fallback { max-width: 1280px; margin: 60px auto; padding: 24px; }
+
+@media (hover: none) and (pointer: coarse) {
 /* Use the complete viewport, including the visual space beside mobile safe areas.
    Keep names, controls, and table text clear of the display cutout. */
 :root {
@@ -701,4 +706,8 @@ button:disabled{cursor:not-allowed;opacity:.5}
   .app-shell > .main > .company-masters > .history-table-wrap > .master-table thead th:nth-child(5) {
     width: calc(15% + max(0px,calc(var(--rn-safe-right) - 19px)));
   }
+}
+
+.route-fallback > .panel { padding: 16px !important; }
+
 }
