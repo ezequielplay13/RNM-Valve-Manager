@@ -75,9 +75,9 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus,fullScreen,tog
   const popupValve=valves.find(v=>v.id===popupNode?.valveId);
   const filteredValves=valves.filter(v=>!valveQuery.trim()||[v.address,v.name,v.note].some(t=>t.toLocaleLowerCase().includes(valveQuery.trim().toLocaleLowerCase())));
   useEffect(()=>{if(popup&&dialog.current&&!dialog.current.open){dialog.current.showModal();if(!touchUI)search.current?.focus();}},[popup]);
-  useEffect(()=>{onDirty(dirty);},[dirty]); // parent callback only updates dirty flags
-  useEffect(()=>{if(!dirty&&changed&&!busy){const next=remote??initialMap(masterId,bus);setDraft(next);setBase(signature(next));setExpected(remoteSig);setPast([]);setFuture([]);setPopup(null);setSelected("");}},[dirty,changed,busy,remoteSig,masterId,bus]);
-  useEffect(()=>{if(!dirty)return;const handler=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue="";};window.addEventListener("beforeunload",handler);return()=>window.removeEventListener("beforeunload",handler);},[dirty]);
+  const unsaved=dirty||!!(popupNode&&description.trim()!==(popupNode.description??""));
+  useEffect(()=>{onDirty(unsaved);},[unsaved]); // parent callback only updates dirty flags
+  useEffect(()=>{if(!unsaved&&changed&&!busy){const next=remote??initialMap(masterId,bus);setDraft(next);setBase(signature(next));setExpected(remoteSig);setPast([]);setFuture([]);setPopup(null);setSelected("");}},[unsaved,changed,busy,remoteSig,masterId,bus]);
   function apply(next:NetworkMap){
     if(signature(next)===signature(draft))return;
     setPast(p=>[...p.slice(-99),draft]);setFuture([]);setDraft(next);setPopup(null);setProblem("");setNotice("");
@@ -219,7 +219,7 @@ function Editor({data,busy,commit,onDirty,masterId,masterName,bus,fullScreen,tog
     try{const state=await commit((s,actor)=>saveNetworkMap(s,actor,draft,expected),true);const saved=findMap(state,masterId,bus);setExpected(signature(saved));setBase(signature(draft));setNotice("Mapa guardado no GitHub.");onDirty(false);}
     catch(e){setProblem(msg(e));}
   }
-  function reload(){if(dirty&&!confirmDiscard())return;const next=remote??initialMap(masterId,bus);setDraft(next);setBase(signature(next));setExpected(remoteSig);setPast([]);setFuture([]);setPopup(null);setSelected("");setProblem("");setNotice("");}
+  function reload(){if(unsaved&&!confirmDiscard())return;const next=remote??initialMap(masterId,bus);setDraft(next);setBase(signature(next));setExpected(remoteSig);setPast([]);setFuture([]);setPopup(null);setSelected("");setProblem("");setNotice("");}
   function zoom(factor:number){const r=svg.current?.getBoundingClientRect();if(r)updateCamera(zoomCamera(cameraRef.current,{x:r.width/2,y:r.height/2},factor));}
   return <>
     <div className="asi-map-toolbar">

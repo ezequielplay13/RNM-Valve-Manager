@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Plus, Search, Building2, History, X, Network, ShieldCheck } from "lucide-react";
 
 import NetworkMapPage from "./NetworkMapPage";
+import {createNavigation,mainRoute,parseRoute,type AppRoute} from "./navigation";
 import {useSharedState,message} from "./useSharedState";
 import * as domain from "./sharedDomain";
 import type {SharedState} from "./githubStorage";
@@ -65,7 +66,11 @@ export default function App() {
     const location=h.to??h.from;
     return {id:h.id,valveId:h.valveId,valveName:h.valveName,date:new Date(h.date).toLocaleString("pt-PT",{timeZone:"Europe/Lisbon"}),master:location?.masterName??h.masterName??"—",masterId:location?.masterId??h.masterId??"",company:h.company??location?.company,line:location?String(location.bus??1):"—",position:location?(location.bus===2?"2:":"")+location.position:"",operation:h.valveName?`${h.valveName} · ${h.operation}`:h.operation,observation:h.observation};
   }),[data]);
-  const [page, setPage] = useState<"main" | "masters" | "history" | "companies" | "network">("main");
+  const [route,setRoute]=useState<AppRoute>(()=>parseRoute(window.location.hash));
+  const navigation=useRef<ReturnType<typeof createNavigation>|null>(null);
+  const adminRequired=route.page==="companies"&&auth?.admin!==true;
+  const page=adminRequired?"main":route.page;
+  const company="company" in route?route.company:"";
   const [expandedCompanies,setExpandedCompanies]=useState<string[]>([]);
   const [companyDraft,setCompanyDraft] = useState("");
   const [companyModal,setCompanyModal] = useState(false);
@@ -75,7 +80,7 @@ export default function App() {
   const [adminError,setAdminError]=useState("");
   const adminVerified=page==="companies"&&auth?.admin===true;
   const [mapDirty,setMapDirty]=useState(false);
-  function leaveMap(){return !mapDirty||window.confirm("Descartar as alterações não guardadas do mapa?");}
+  const effectiveLoginMode=adminRequired?"admin":loginMode;
 
   const [session,setSession]=useState<domain.EditSession|null>(null);
   const sessionRef=useRef<domain.EditSession|null>(null);
@@ -84,17 +89,16 @@ export default function App() {
   function setEditSession(value:domain.EditSession|null){sessionRef.current=value;setSession(value);}
   async function loginAdmin(e:React.FormEvent){
     e.preventDefault();setAdminError("");
-    try{await store.login(adminToken,loginMode==="admin");setAdminOpen(false);if(loginMode==="admin")setPage("companies");}
+    try{await store.login(adminToken,effectiveLoginMode==="admin");setAdminOpen(false);}
     catch(e){setAdminError(message(e));}
     finally{setAdminToken("");}
   }
   function openLogin(mode:"admin"|"editor"){
-    if(mode==="admin"&&auth?.admin){setPage("companies");return;}
+    if(mode==="admin"){navigate({page:"companies"});return;}
     setLoginMode(mode);setAdminError("");setAdminToken("");setAdminOpen(true);
   }
-  function closeLogin(){if(!busy){setAdminOpen(false);setAdminToken("");setAdminError("");}}
-  const loginDialog=adminOpen&&<div className="overlay login-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)closeLogin()}}><div className="modal"><div className="modal-head"><h2>{loginMode==="admin"?"Administrador":"Iniciar sessão para editar"}</h2><button className="icon-button" disabled={busy} onClick={closeLogin} aria-label="Fechar"><X size={18}/></button></div><form autoComplete="off" onSubmit={loginAdmin}><label>Token pessoal GitHub<input type="password" autoComplete="off" required value={adminToken} onChange={e=>setAdminToken(e.target.value)}/></label><p>Utiliza o token pessoal da tua conta GitHub, com acesso de escrita a RNM-Valve-Manager. {loginMode==="admin"?"É necessária a permissão de administrador.":""} O token fica apenas nesta sessão.</p>{adminError&&<p role="alert" className="sync-error">{adminError}</p>}<button disabled={busy} className="primary">{busy?"A validar…":"Entrar"}</button></form></div></div>;
-  const [company, setCompany] = useState("RNM");
+  function closeLogin(){if(!busy){if(adminRequired){navigate(mainRoute,true);return;}setAdminOpen(false);setAdminToken("");setAdminError("");}}
+  const loginDialog=(adminOpen||adminRequired)&&<div className="overlay login-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)closeLogin()}}><div className="modal"><div className="modal-head"><h2>{effectiveLoginMode==="admin"?"Administrador":"Iniciar sessão para editar"}</h2><button className="icon-button" disabled={busy} onClick={closeLogin} aria-label="Fechar"><X size={18}/></button></div><form autoComplete="off" onSubmit={loginAdmin}><label>Token pessoal GitHub<input type="password" autoComplete="off" required value={adminToken} onChange={e=>setAdminToken(e.target.value)}/></label><p>Utiliza o token pessoal da tua conta GitHub, com acesso de escrita a RNM-Valve-Manager. {effectiveLoginMode==="admin"?"É necessária a permissão de administrador.":""} O token fica apenas nesta sessão.</p>{adminError&&<p role="alert" className="sync-error">{adminError}</p>}<button disabled={busy} className="primary">{busy?"A validar…":"Entrar"}</button></form></div></div>;
   const [bus, setBus] = useState(1);
   const [detailOpen, setDetailOpen] = useState(false);
   const [selected, setSelected] = useState("demo-1");
@@ -164,9 +168,42 @@ export default function App() {
   const visibleHistory = history.filter(h => (!historyQuery.trim() || `${h.date} ${h.master} ${h.line} ${h.operation} ${h.observation} ${h.valveName} ${h.position}`.toLocaleLowerCase().includes(historyQuery.trim().toLocaleLowerCase())) && (h.company ? h.company===company : masters.some(m=>m.id===h.masterId&&m.company===company)) && (!historyValveId || h.valveId === historyValveId));
   const count = (m: Master) => Object.keys(m.positions).length;
   const companies = domain.companiesOf(data).sort((a,b)=>a.localeCompare(b,"pt"));
-  async function addCompany(e: React.FormEvent){e.preventDefault();if(!adminVerified||busy)return;const name=companyDraft.trim();try{await commit(s=>domain.addCompany(s,name),true);setCompany(name);setCompanyDraft("");setCompanyModal(false);}catch(e){showError(e);}}
-  async function removeCompany(name:string){if(!adminVerified||busy||!window.confirm("Eliminar a empresa "+name+"?"))return;try{await commit(s=>domain.removeCompany(s,name),true);if(company===name)setCompany("");}catch(e){showError(e);}}
-  const activeCompany = companies.includes(company) ? company : companies[0] ?? "";
+  async function addCompany(e: React.FormEvent){e.preventDefault();if(!adminVerified||busy)return;const name=companyDraft.trim();try{await commit(s=>domain.addCompany(s,name),true);setCompanyDraft("");setCompanyModal(false);}catch(e){showError(e);}}
+  async function removeCompany(name:string){if(!adminVerified||busy||!window.confirm("Eliminar a empresa "+name+"?"))return;try{await commit(s=>domain.removeCompany(s,name),true);}catch(e){showError(e);}}
+  const activeCompany=company;
+  // A URL never falls back to another company's records, even during loading.
+  const companyUnavailable="company" in route&&!!shared&&!companies.includes(company);
+  const formDirty=!!auth&&(
+    (companyModal&&companyDraft.length>0)||
+    (modal==="master"&&(masterEditing?
+      masterForm.name!==current?.name||masterForm.location!==current?.location||masterForm.ip!==current?.ip||masterForm.note!==(current?.note??""):
+      !!(masterForm.name||masterForm.location||masterForm.ip||masterForm.note)))||
+    (modal==="valve"&&!!session&&(valveForm.name!==(current?.positions[slot]?.name??"")||valveForm.note!==(current?.positions[slot]?.note??"")||transferOpen||removeOpen))
+  );
+  const unsaved=mapDirty||formDirty;
+  const callbacks=useRef<{canLeave:()=>boolean;onChange:(next:AppRoute)=>void}>({canLeave:()=>true,onChange:()=>{}});
+  callbacks.current={
+    canLeave:()=>!busy&&(!unsaved||window.confirm("Descartar as alterações não guardadas?")),
+    onChange:next=>{
+      closeDetail();setMapDirty(false);setCompanyModal(false);
+      setAdminOpen(false);setAdminToken("");setAdminError("");
+      setQuery("");setSearchOpen(false);setHistoryQuery("");setHistorySearchOpen(false);
+      setHistoryValveId(null);setHistoryDetailId(null);setExpandedCompanies([]);
+      setRoute(next);
+    }
+  };
+  useEffect(()=>{
+    const controller=createNavigation(window,next=>callbacks.current.onChange(next),()=>callbacks.current.canLeave());
+    navigation.current=controller;
+    return()=>{controller.dispose();navigation.current=null;};
+  },[]);
+  useEffect(()=>{
+    if(!unsaved&&!busy)return;
+    const protect=(event:BeforeUnloadEvent)=>{event.preventDefault();event.returnValue="";};
+    window.addEventListener("beforeunload",protect);
+    return()=>window.removeEventListener("beforeunload",protect);
+  },[unsaved,busy]);
+  function navigate(next:AppRoute,replace=false){return navigation.current?.navigate(next,replace)??false;}
   const free = (m: Master, line: number) => 62 - Object.keys(m.positions).filter(p => line === 2 ? p.startsWith("2:") : !p.includes(":")).length;
   const address = (p: string) => p.replace(/^2:/, "");
   const busName = (p: string) => p.startsWith("2:") ? "2" : "1";
@@ -187,7 +224,7 @@ export default function App() {
         await commit((s,actor)=>domain.createMaster(s,input,id,actor,event));
         setSelected(id);
       }
-      setCompany(input.company);setMasterEditing(false);finishEdit();
+      setMasterEditing(false);finishEdit();
     }catch(e){showError(e);}
   }
   async function openValve(position: string, master: Master|undefined=current) {
@@ -217,7 +254,7 @@ export default function App() {
     const event=stamp();
     try{
       await commit((s,actor)=>domain.transferValve(s,session,slot,expectedValveId,destination.id,moveTargetPosition,actor,event));
-      setSelected(destination.id);setCompany(destination.company);setBus(Number(busName(moveTargetPosition)));finishEdit();
+      setSelected(destination.id);setBus(Number(busName(moveTargetPosition)));finishEdit();
     }catch(e){showError(e);}
   }
   async function saveValve(e: React.FormEvent) {
@@ -242,18 +279,19 @@ export default function App() {
   const lockedByOther=!!lock&&lock.editId!==session?.editId;
   const syncInfo=<div className="sync-status" role="status"><span>{busy?"A sincronizar…":status}</span><button type="button" className="secondary" disabled={busy} onClick={()=>void refresh()}>Atualizar</button>{error&&<span className="sync-error">{error}</span>}</div>;
   const formError=editError&&<p className="sync-error" role="alert">{editError}</p>;
-  if(page==="main")return <div style={{maxWidth:1280,margin:"60px auto",padding:24}}><div className="panel" style={{padding:32,textAlign:"center",background:"#003049",color:"white"}}><h1>Gestão Masters ASi</h1></div><div className="session-bar">{syncInfo}{auth?<button className="secondary" disabled={busy} onClick={logout}>{auth.login} · Terminar sessão</button>:<button className="secondary" disabled={busy} onClick={()=>openLogin("editor")}>Iniciar sessão para editar</button>}</div><h2>Selecionar empresa</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(250px,100%),1fr))",gap:20}}>{companies.filter(c=>c!=="Sem empresa").map(name=><button key={name} className="secondary" style={{minHeight:200,fontSize:20,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24}} onClick={()=>{setCompany(name);setQuery("");setSearchOpen(false);setHistoryValveId(null);setHistoryQuery("");setHistorySearchOpen(false);setPage("masters");}}><Building2 size={48}/>{name}</button>)}<button className="secondary" style={{minHeight:200,fontSize:20,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24}} disabled={busy} onClick={()=>openLogin("admin")}><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="7" rx="1"/><path d="M12 9v3M9 12h6M2 13h20M4 13v9M20 13v9M4 16h16M15 16v6M15 19h5"/></svg>Administrador</button></div>{loginDialog}</div>;
+  if("company" in route&&(!shared||companyUnavailable))return <div style={{maxWidth:1280,margin:"60px auto",padding:24}}><div className="panel" style={{padding:24}}><h1>{company}</h1>{syncInfo}<p>{companyUnavailable?"Esta empresa já não está disponível.": "A carregar os dados da empresa…"}</p><button className="secondary" disabled={busy} onClick={()=>navigate(mainRoute)}>Voltar à página principal</button></div></div>;
+  if(page==="main")return <div style={{maxWidth:1280,margin:"60px auto",padding:24}}><div className="panel" style={{padding:32,textAlign:"center",background:"#003049",color:"white"}}><h1>Gestão Masters ASi</h1></div><div className="session-bar">{syncInfo}{auth?<button className="secondary" disabled={busy} onClick={logout}>{auth.login} · Terminar sessão</button>:<button className="secondary" disabled={busy} onClick={()=>openLogin("editor")}>Iniciar sessão para editar</button>}</div><h2>Selecionar empresa</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(250px,100%),1fr))",gap:20}}>{companies.filter(c=>c!=="Sem empresa").map(name=><button key={name} className="secondary" style={{minHeight:200,fontSize:20,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24}} disabled={busy} onClick={()=>navigate({page:"masters",company:name})}><Building2 size={48}/>{name}</button>)}<button className="secondary" style={{minHeight:200,fontSize:20,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24}} disabled={busy} onClick={()=>openLogin("admin")}><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="7" rx="1"/><path d="M12 9v3M9 12h6M2 13h20M4 13v9M20 13v9M4 16h16M15 16v6M15 19h5"/></svg>Administrador</button></div>{loginDialog}</div>;
   return <div className="app-shell">
-    <aside className="sidebar"><button type="button" className="brand" title="Voltar à Main" aria-label="Voltar à página principal" style={{background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer",font:"inherit",width:"100%"}} disabled={busy} onClick={()=>{if(busy||!leaveMap())return;setMapDirty(false);closeDetail();setPage("main");setCompanyModal(false);setAdminOpen(false);}}>{!adminVerified && ["RNM - Landim","Indulatex","Urteaga"].includes(activeCompany) ? <img src={import.meta.env.BASE_URL + encodeURIComponent(activeCompany==="RNM - Landim"?"GRUPO RNM Leaf Logo.png":activeCompany==="Indulatex"?"Indulatex Green Leaf Emblem Logo.png":"Urteaga Water Drop Logo.png")} alt={activeCompany} style={{height:44,width:"auto",objectFit:"contain",flexShrink:0,background:"transparent"}} /> : adminVerified ? <ShieldCheck size={44} strokeWidth={1.7} aria-label="Administrador" style={{color:"white",flexShrink:0}}/> : <div className="brand-mark">RNM</div>}</button>{!adminVerified&&<span className="active-company-name" style={{borderLeft:"1px solid #ffffff40",paddingLeft:16,marginRight:12,fontSize:20,fontWeight:700,color:"#fff"}}>{activeCompany}</span>}
-      <div className="nav-label">GESTÃO</div>{!adminVerified&&<button className={`nav ${page==="masters"?"active":""}`} disabled={busy} onClick={()=>{if(!leaveMap())return;setMapDirty(false);closeDetail();setPage("masters");}}><img src={import.meta.env.BASE_URL + encodeURIComponent("Bihl+Wiedemann AS-i Master Icon.png")} alt="" aria-hidden="true" style={{width:28,height:28,objectFit:"contain",flexShrink:0}}/> Master ASi</button>}{adminVerified&&<><button className={`nav ${page==="companies"?"active":""}`} disabled={busy} onClick={()=>{if(!leaveMap())return;setMapDirty(false);setPage("companies");}}><Building2 size={18}/> Empresas</button></>}{!adminVerified&&<button className={`nav ${page==="network"?"active":""}`} disabled={busy} onClick={()=>{if(page==="network")return;closeDetail();setPage("network");}}><Network size={20}/> Mapa de Rede</button>}{!adminVerified&&<button className={`nav ${page==="history"?"active":""}`} disabled={busy} onClick={()=>{if(!leaveMap())return;setMapDirty(false);closeDetail();setHistoryValveId(null);setPage("history");}}><History size={18}/> Histórico</button>}
-      <div className="sidebar-bottom"><div className="connection"><span/> {busy?"A sincronizar…":status}</div>{auth?<small>{auth.login} · {adminVerified?"Administrador":"Editor"} <button type="button" className="nav" disabled={busy||!!session} onClick={()=>{if(!leaveMap())return;setMapDirty(false);logout();setCompanyModal(false);setPage("main");}}>Terminar sessão</button></small>:<button type="button" className="nav" disabled={busy} onClick={()=>openLogin("editor")}>Iniciar sessão para editar</button>}</div>
+    <aside className="sidebar"><button type="button" className="brand" title="Voltar à Main" aria-label="Voltar à página principal" style={{background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer",font:"inherit",width:"100%"}} disabled={busy} onClick={()=>navigate(mainRoute)}>{!adminVerified && ["RNM - Landim","Indulatex","Urteaga"].includes(activeCompany) ? <img src={import.meta.env.BASE_URL + encodeURIComponent(activeCompany==="RNM - Landim"?"GRUPO RNM Leaf Logo.png":activeCompany==="Indulatex"?"Indulatex Green Leaf Emblem Logo.png":"Urteaga Water Drop Logo.png")} alt={activeCompany} style={{height:44,width:"auto",objectFit:"contain",flexShrink:0,background:"transparent"}} /> : adminVerified ? <ShieldCheck size={44} strokeWidth={1.7} aria-label="Administrador" style={{color:"white",flexShrink:0}}/> : <div className="brand-mark">RNM</div>}</button>{!adminVerified&&<span className="active-company-name" style={{borderLeft:"1px solid #ffffff40",paddingLeft:16,marginRight:12,fontSize:20,fontWeight:700,color:"#fff"}}>{activeCompany}</span>}
+      <div className="nav-label">GESTÃO</div>{!adminVerified&&<button className={`nav ${page==="masters"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"masters",company})}><img src={import.meta.env.BASE_URL + encodeURIComponent("Bihl+Wiedemann AS-i Master Icon.png")} alt="" aria-hidden="true" style={{width:28,height:28,objectFit:"contain",flexShrink:0}}/> Master ASi</button>}{adminVerified&&<><button className={`nav ${page==="companies"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"companies"})}><Building2 size={18}/> Empresas</button></>}{!adminVerified&&<button className={`nav ${page==="network"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"network",company})}><Network size={20}/> Mapa de Rede</button>}{!adminVerified&&<button className={`nav ${page==="history"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"history",company})}><History size={18}/> Histórico</button>}
+      <div className="sidebar-bottom"><div className="connection"><span/> {busy?"A sincronizar…":status}</div>{auth?<small>{auth.login} · {adminVerified?"Administrador":"Editor"} <button type="button" className="nav" disabled={busy||!!session} onClick={()=>{if(navigate(mainRoute))logout();}}>Terminar sessão</button></small>:<button type="button" className="nav" disabled={busy} onClick={()=>openLogin("editor")}>Iniciar sessão para editar</button>}</div>
     </aside>
     <main className="main" style={{paddingTop:20}}><header className="topbar" style={{minHeight:44,marginBottom:16,gap:12,flexWrap:"wrap"}}><div style={{display:"flex",flexDirection:"column",alignItems:"flex-start",gap:6,minWidth:0}}><h1 style={{margin:0}}>{page==="masters"?"Master ASi":page==="companies"?"Empresas":page==="network"?"Mapa de Rede ASi":"Histórico"}</h1><div className="session-bar" style={{margin:0,justifyContent:"flex-start",gap:12}}>{syncInfo}{!auth&&<span>{page==="network"?"Edição local · Gravação requer administrador":"Modo de consulta"}</span>}</div></div>{page==="masters" && <button disabled={!auth || !shared || busy || !activeCompany || activeCompany==="Sem empresa"} className="primary" onClick={() => { setEditError(""); setMasterEditing(false); setMasterForm({ name: "", location: "", ip: "", company: activeCompany === "Sem empresa" ? "" : activeCompany, note: "" }); setModal("master"); }}><Plus size={17}/> Novo Master</button>}{page==="companies"&&adminVerified&&<button className="primary" disabled={busy||!shared} onClick={()=>{setEditError("");setCompanyDraft("");setCompanyModal(true)}}><Plus size={17}/> Nova Empresa</button>}</header>
       {!modal&&!companyModal&&formError}
       {page==="network"&&shared&&<NetworkMapPage key={activeCompany} company={activeCompany} data={data} busy={busy} commit={commit} onDirty={setMapDirty}/>}
       {page==="masters" && <section className="panel company-masters">
         <div className="company-controls"><div className="master-search-control"><button className="icon-button" aria-label="Pesquisar" title="Pesquisar" onClick={()=>{setSearchOpen(!searchOpen);if(searchOpen)setQuery("");}}><Search size={20}/></button>{searchOpen&&<div className="search"><input autoComplete="off" spellCheck={false} autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Pesquisar Master, localização ou IP" onKeyDown={e=>{if(e.key==="Escape"){setSearchOpen(false);setQuery("");}}}/></div>}</div></div>
-        <div className="history-table-wrap"><table className="history-table master-table"><thead><tr><th>Nome</th><th>Localização</th><th>IP</th><th>Endereços livres L1</th><th>Endereços livres L2</th></tr></thead><tbody>{filtered.filter(m=>(m.company || "Sem empresa")===(companies.includes(company)?company:companies[0])).map(m=><tr key={m.id} tabIndex={0} onKeyDown={e=>{if(e.key==="Enter")openDetail(m)}} onPointerDown={rowActivation.onPointerDown} onPointerCancel={rowActivation.onPointerCancel} onClick={e=>{if(rowActivation.allow(e))openDetail(m)}}><td><b>{m.name}</b>{domain.activeLease(data,m.id)&&<small className="lock-info">Em edição: {domain.activeLease(data,m.id)?.holder}</small>}</td><td>{m.location}</td><td>{masterIpLink(m.ip)}</td><td>{free(m,1)}</td><td>{free(m,2)}</td></tr>)}</tbody></table></div>
+        <div className="history-table-wrap"><table className="history-table master-table"><thead><tr><th>Nome</th><th>Localização</th><th>IP</th><th>Endereços livres L1</th><th>Endereços livres L2</th></tr></thead><tbody>{filtered.filter(m=>m.company===company).map(m=><tr key={m.id} tabIndex={0} onKeyDown={e=>{if(e.key==="Enter")openDetail(m)}} onPointerDown={rowActivation.onPointerDown} onPointerCancel={rowActivation.onPointerCancel} onClick={e=>{if(rowActivation.allow(e))openDetail(m)}}><td><b>{m.name}</b>{domain.activeLease(data,m.id)&&<small className="lock-info">Em edição: {domain.activeLease(data,m.id)?.holder}</small>}</td><td>{m.location}</td><td>{masterIpLink(m.ip)}</td><td>{free(m,1)}</td><td>{free(m,2)}</td></tr>)}</tbody></table></div>
         {normalizedQuery && <div className="global-search-results">{valveSearchResults.map(({master,position,valve})=><button key={valve.id} className="search-valve-result" disabled={busy} onClick={()=>{openDetail(master);setBus(Number(busName(position)));void openValve(position,master);}}><b>{valve.name}</b><small>{master.name} · L{busName(position)} · {address(position)}</small></button>)}</div>}
       </section>}
       {detailOpen && current && <div className="overlay master-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)closeDetail()}}><div className="modal master-popup" role="dialog" aria-modal="true" aria-label={current.name}>
