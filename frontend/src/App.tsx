@@ -81,11 +81,13 @@ export default function App() {
   const adminRequired=route.page==="companies"&&auth?.admin!==true;
   const newMasterPage=mobileLayout&&route.page==="new-master";
   const masterHistoryRoute=mobileLayout&&route.page==="master-history"?route:null;
-  const page=adminRequired?"main":!mobileLayout&&(route.page==="new-master"||route.page==="master-history")?"masters":route.page;
+  const positionRoute=mobileLayout&&(route.page==="position"||route.page==="address-history"||route.page==="valve-history")?route:null;
+  const valvePageRoute=positionRoute?.page==="position"?positionRoute:null;
+  const page=adminRequired?"main":!mobileLayout&&(route.page==="new-master"||route.page==="master-history"||route.page==="position"||route.page==="address-history"||route.page==="valve-history")?"masters":route.page;
   const company="company" in route?route.company:"";
   useEffect(()=>{
     // A company selected after scrolling the home screen should open at its header in portrait.
-    if(page==="addresses"||page==="new-master"||page==="master-history"||(page==="masters"&&window.matchMedia("(orientation: portrait) and (max-width: 760px), (orientation: portrait) and (any-pointer: coarse) and (max-width: 1100px)").matches))window.scrollTo(0,0);
+    if(page==="addresses"||page==="new-master"||page==="master-history"||page==="position"||page==="address-history"||page==="valve-history"||(page==="masters"&&window.matchMedia("(orientation: portrait) and (max-width: 760px), (orientation: portrait) and (any-pointer: coarse) and (max-width: 1100px)").matches))window.scrollTo(0,0);
   },[page,company,route.page==="addresses"||route.page==="master-history"?route.masterId:""]);
   const [expandedCompanies,setExpandedCompanies]=useState<string[]>([]);
   const [companyDraft,setCompanyDraft] = useState("");
@@ -155,9 +157,14 @@ export default function App() {
   const historyDetailEntries=history.filter(h=>h.valveId===historyDetailId);
 
   const addressRoute=route.page==="addresses"?route:null;
-  const current = addressRoute?masters.find(m=>m.id===addressRoute.masterId&&m.company===addressRoute.company):masters.find(m => m.id === selected);
+  const selectedMasterRoute=addressRoute??positionRoute;
+  const current = selectedMasterRoute?masters.find(m=>m.id===selectedMasterRoute.masterId&&m.company===selectedMasterRoute.company):masters.find(m => m.id === selected);
+  const routeSlot=positionRoute?(positionRoute.bus===2?"2:":"")+positionRoute.position:"";
+  const routeValve=current&&positionRoute?current.positions[routeSlot]:undefined;
+  const [returnValveRoute,setReturnValveRoute]=useState<AppRoute|null>(null);
+  const preparedValve=useRef<string|null>(null);
   const historyMaster=masterHistoryRoute?masters.find(m=>m.id===masterHistoryRoute.masterId&&m.company===masterHistoryRoute.company):undefined;
-  useEffect(()=>{const target=addressRoute??masterHistoryRoute;if(target)setSelected(target.masterId);},[addressRoute?.masterId,masterHistoryRoute?.masterId]);
+  useEffect(()=>{const target=addressRoute??masterHistoryRoute??positionRoute;if(target)setSelected(target.masterId);},[addressRoute?.masterId,masterHistoryRoute?.masterId,positionRoute?.masterId]);
   const individualMasterHistory=historyMaster?history.filter(h=>h.masterId===historyMaster.id&&!h.valveId):[];
   const addressBus=addressRoute?.bus??1;
   const companyMasters = useMemo(() => masters.filter(m => m.company === company).sort((a,b) => a.name.localeCompare(b.name,"pt",{numeric:true})), [masters,company]);
@@ -224,14 +231,14 @@ export default function App() {
     ((modal==="master"||newMasterPage)&&(masterEditing?
       masterForm.name!==current?.name||masterForm.location!==current?.location||masterForm.ip!==current?.ip||masterForm.note!==(current?.note??""):
       !!(masterForm.name||masterForm.location||masterForm.ip||masterForm.note)))||
-    (modal==="valve"&&!!session&&(valveForm.name!==(current?.positions[slot]?.name??"")||valveForm.note!==(current?.positions[slot]?.note??"")||transferOpen||removeOpen))
+    ((modal==="valve"||valvePageRoute)&&!!session&&(valveForm.name!==(current?.positions[slot]?.name??"")||valveForm.note!==(current?.positions[slot]?.note??"")||transferOpen||removeOpen))
   );
   const unsaved=mapDirty||formDirty;
   const callbacks=useRef<{canLeave:()=>boolean;onChange:(next:AppRoute)=>void}>({canLeave:()=>true,onChange:()=>{}});
   callbacks.current={
     canLeave:()=>!busy&&(!unsaved||window.confirm("Descartar as alterações não guardadas?")),
     onChange:next=>{
-      closeDetail();setMapDirty(false);setCompanyModal(false);
+      closeDetail();preparedValve.current=null;setMapDirty(false);setCompanyModal(false);
       if(next.page==="new-master"&&mobileLayout){setMasterEditing(false);setMasterForm({name:"",location:"",ip:"",company:next.company,note:""});}
       if(next.page==="addresses"&&(route.page!=="addresses"||next.masterId!==route.masterId))setValveView("table");
       setAdminOpen(false);setAdminToken("");setAdminError("");
@@ -254,7 +261,7 @@ export default function App() {
   function navigate(next:AppRoute,replace=false){return navigation.current?.navigate(next,replace)??false;}
   // A desktop opening a shared mobile creation link gets the normal master list.
   useEffect(()=>{
-    if(!mobileLayout&&(route.page==="new-master"||route.page==="master-history"))navigate({page:"masters",company:route.company},true);
+    if(!mobileLayout&&(route.page==="new-master"||route.page==="master-history"||route.page==="position"||route.page==="address-history"||route.page==="valve-history"))navigate({page:"masters",company:route.company},true);
   },[route]);
   const returnToMasters=()=>navigation.current?.returnTo({page:"masters",company});
   // Explicit Cancel discards the draft, unlike browser Back which still protects it.
@@ -306,8 +313,12 @@ export default function App() {
       setMasterEditing(false);finishEdit();
     }catch(e){showError(e);}
   }
-  async function openValve(position: string, master: Master|undefined=current) {
+  async function openValve(position: string, master: Master|undefined=current,forPage=false) {
     if(!master||busy)return;
+    if(mobileLayout&&portraitLayout&&!forPage){
+      navigate({page:"position",company:master.company,masterId:master.id,bus:busName(position)==="2"?2:1,position:address(position)});
+      return;
+    }
     setEditError("");setValveHistoryOpen(false);setTransferOpen(false);setRemoveOpen(false);setRemoveText("");
     setSelected(master.id);setSlot(position);
     let value:Valve|undefined=master.positions[position];
@@ -317,8 +328,32 @@ export default function App() {
     }
     setExpectedValveId(value?.id);setValveForm({name:value?.name??"",note:value?.note??""});
     setMoveTargetMaster(master.id);setMoveTargetLine(busName(available(master)[0]??""));setMoveTargetPosition(available(master)[0]??"");
-    setModal("valve");
+    if(!forPage)setModal("valve");
   }
+  // Acquire the same edit lease as the former popup, once per page and session.
+  // Guest consultation and either history page never acquire a lease.
+  useEffect(()=>{
+    if(!valvePageRoute||!current||!shared||busy||returnValveRoute)return;
+    const key=valvePageRoute.company+"|"+valvePageRoute.masterId+"|"+routeSlot+"|"+(auth?.login??"guest");
+    if(preparedValve.current===key)return;
+    preparedValve.current=key;
+    void openValve(routeSlot,current,true);
+  },[valvePageRoute?.company,valvePageRoute?.masterId,routeSlot,auth?.login,current?.id,shared,busy,returnValveRoute]);
+  const valveAddressRoute=valvePageRoute?{page:"addresses",company:valvePageRoute.company,masterId:valvePageRoute.masterId,bus:valvePageRoute.bus} as const:null;
+  function finishValveEdit(){
+    finishEdit();
+    if(valveAddressRoute)setReturnValveRoute(valveAddressRoute);
+  }
+  async function cancelValvePage(){
+    if(!valveAddressRoute||busy)return;
+    await closeModal();
+    setReturnValveRoute(valveAddressRoute);
+  }
+  useEffect(()=>{
+    if(!returnValveRoute||busy)return;
+    navigation.current?.returnTo(returnValveRoute);
+    setReturnValveRoute(null);
+  },[returnValveRoute,busy]);
   async function editMaster() {
     if(!current||!auth||busy)return;setEditError("");
     const updated=await acquire(current.id);if(!updated)return;
@@ -333,13 +368,13 @@ export default function App() {
     const event=stamp();
     try{
       await commit((s,actor)=>domain.transferValve(s,session,slot,expectedValveId,destination.id,moveTargetPosition,actor,event));
-      if(!addressRoute){setSelected(destination.id);setBus(Number(busName(moveTargetPosition)));}finishEdit();
+      if(!addressRoute&&!valvePageRoute){setSelected(destination.id);setBus(Number(busName(moveTargetPosition)));}finishValveEdit();
     }catch(e){showError(e);}
   }
   async function saveValve(e: React.FormEvent) {
     e.preventDefault();if(!session||!canEdit)return;
     const event=stamp(),id=crypto.randomUUID();
-    try{await commit((s,actor)=>domain.saveValve(s,session,slot,expectedValveId,valveForm,id,actor,event));finishEdit();}
+    try{await commit((s,actor)=>domain.saveValve(s,session,slot,expectedValveId,valveForm,id,actor,event));finishValveEdit();}
     catch(e){showError(e);}
   }
   async function deleteMaster(target:Master) {
@@ -351,8 +386,21 @@ export default function App() {
   async function removeValve(){
     if(!session||!canEdit||!expectedValveId||removeText.trim().toLowerCase()!=="remover")return;
     const event=stamp();
-    try{await commit((s,actor)=>domain.removeValve(s,session,slot,expectedValveId,actor,event));finishEdit();}
+    try{await commit((s,actor)=>domain.removeValve(s,session,slot,expectedValveId,actor,event));finishValveEdit();}
     catch(e){showError(e);}
+  }
+  const atPosition=(p:typeof data.history[number]["from"])=>!!positionRoute&&!!current&&p?.masterId===current.id&&(p.bus??1)===positionRoute.bus&&p.position===positionRoute.position;
+  const addressEvents=positionRoute&&current?data.history.filter(h=>h.valveId&&(atPosition(h.from)||atPosition(h.to))).sort((a,b)=>b.date.localeCompare(a.date)):[];
+  const routeHistoryValveId=positionRoute?.page==="valve-history"?positionRoute.valveId:routeValve?.id;
+  const validHistoryValve=!!routeHistoryValveId&&(routeValve?.id===routeHistoryValveId||addressEvents.some(h=>h.valveId===routeHistoryValveId));
+  const valveEvents=validHistoryValve?data.history.filter(h=>h.valveId===routeHistoryValveId).sort((a,b)=>b.date.localeCompare(a.date)):[];
+  const historyEvents=positionRoute?.page==="address-history"?addressEvents:valveEvents;
+  const editingValvePage=!!valvePageRoute&&!!current&&!!auth&&held&&session?.masterId===current.id&&slot===routeSlot;
+  function openPositionHistory(kind:"address-history"|"valve-history"){
+    if(!valvePageRoute||!current||busy)return;
+    const target={company:valvePageRoute.company,masterId:valvePageRoute.masterId,bus:valvePageRoute.bus,position:valvePageRoute.position};
+    if(kind==="address-history")navigate({...target,page:kind});
+    else if(routeValve)navigate({...target,page:kind,valveId:routeValve.id});
   }
   const lock= current?domain.activeLease(data,current.id):undefined;
   const lockedByOther=!!lock&&lock.editId!==session?.editId;
@@ -364,16 +412,16 @@ export default function App() {
   if(page==="main")return <div className="home-shell">
     <header className="home-header"><h1>Gestão Masters ASi</h1><div className="session-bar">{syncInfo}{auth?<button className="secondary" disabled={busy} onClick={logout}>{auth.login} · Terminar sessão</button>:<button className="secondary" disabled={busy} onClick={()=>openLogin("editor")}>Iniciar sessão para editar</button>}</div></header>
     <main className="home-content"><h2>Selecionar empresa</h2><div className="home-company-grid">{companies.filter(c=>c!=="Sem empresa").map(name=><button key={name} className="secondary" style={{minHeight:200,fontSize:20,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24}} disabled={busy} onClick={()=>navigate({page:"masters",company:name})}><Building2 size={48}/>{name}</button>)}<button className="secondary" style={{minHeight:200,fontSize:20,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24}} disabled={busy} onClick={()=>openLogin("admin")}><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="7" rx="1"/><path d="M12 9v3M9 12h6M2 13h20M4 13v9M20 13v9M4 16h16M15 16v6M15 19h5"/></svg>Administrador</button></div></main>{loginDialog}</div>;
-  return <div className={"app-shell"+(addressRoute?" address-page-shell":"")+(portraitMasterList?" portrait-master-list":"")+(newMasterPage?" mobile-new-master-shell":"")+(masterHistoryRoute?" mobile-master-history-shell":"")}>
+  return <div className={"app-shell"+(addressRoute?" address-page-shell":"")+(portraitMasterList?" portrait-master-list":"")+(newMasterPage?" mobile-new-master-shell":"")+(masterHistoryRoute?" mobile-master-history-shell":"")+(positionRoute?" mobile-position-shell":"")}>
     <aside className="sidebar"><div className="sidebar-identity"><button type="button" className="brand" title="Voltar à Main" aria-label="Voltar à página principal" style={{background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer",font:"inherit",width:"100%"}} disabled={busy} onClick={()=>navigate(mainRoute)}>{!adminVerified && ["RNM - Landim","Indulatex","Urteaga"].includes(activeCompany) ? <img src={import.meta.env.BASE_URL + encodeURIComponent(activeCompany==="RNM - Landim"?"GRUPO RNM Leaf Logo.png":activeCompany==="Indulatex"?"Indulatex Green Leaf Emblem Logo.png":"Urteaga Water Drop Logo.png")} alt={activeCompany} style={{height:44,width:"auto",objectFit:"contain",flexShrink:0,background:"transparent"}} /> : adminVerified ? <ShieldCheck size={44} strokeWidth={1.7} aria-label="Administrador" style={{color:"white",flexShrink:0}}/> : <div className="brand-mark">RNM</div>}</button>{!adminVerified&&<span className="active-company-name" style={{borderLeft:"1px solid #ffffff40",paddingLeft:16,marginRight:12,fontSize:20,fontWeight:700,color:"#fff"}}>{activeCompany}</span>}</div>
       {addressRoute?<div className="address-master-header">
         <div className="address-master-title"><button type="button" className="address-back" aria-label="Voltar aos masters" title="Voltar aos masters" disabled={busy} onClick={()=>navigation.current?.returnTo({page:"masters",company})}><ArrowLeft size={22}/></button><h1>{current?.name??"Master ASi"}</h1></div>
         {current&&<dl className="address-master-facts"><div><dt>Localização</dt><dd>{current.location||"—"}</dd></div><div><dt>IP</dt><dd>{masterIpLink(current.ip)}</dd></div></dl>}
-      </div>:masterHistoryRoute?<div className="mobile-master-history-title"><span>Histórico do Master</span><h1>{historyMaster?.name??"Master ASi"}</h1></div>:newMasterPage?<h1 className="mobile-add-master-title">Adicionar Master</h1>:<div className="sidebar-pages"><div className="nav-label">GESTÃO</div>{!adminVerified&&<button className={`nav ${page==="masters"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"masters",company})}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{flexShrink:0}}><rect x="5" y="2" width="14" height="20" rx="2"/><rect x="8" y="5" width="8" height="5" rx="1"/><path d="M8 14h2m4 0h2M8 17h2m4 0h2"/></svg> Master ASi</button>}{adminVerified&&<><button className={`nav ${page==="companies"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"companies"})}><Building2 size={18}/> Empresas</button></>}{!adminVerified&&<button className={`nav ${page==="network"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"network",company})}><Network size={20}/> Mapa de Rede</button>}{!adminVerified&&<button className={`nav ${page==="history"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"history",company})}><History size={20}/> Histórico</button>}</div>}
+      </div>:positionRoute?<div className="mobile-position-title"><span>{current?.name??"Master ASi"} · Linha {positionRoute.bus}</span><h1>{positionRoute.page==="position"?"Posição "+positionRoute.position:positionRoute.page==="address-history"?"Histórico do endereço "+positionRoute.position:"Histórico da válvula"}</h1></div>:masterHistoryRoute?<div className="mobile-master-history-title"><span>Histórico do Master</span><h1>{historyMaster?.name??"Master ASi"}</h1></div>:newMasterPage?<h1 className="mobile-add-master-title">Adicionar Master</h1>:<div className="sidebar-pages"><div className="nav-label">GESTÃO</div>{!adminVerified&&<button className={`nav ${page==="masters"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"masters",company})}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{flexShrink:0}}><rect x="5" y="2" width="14" height="20" rx="2"/><rect x="8" y="5" width="8" height="5" rx="1"/><path d="M8 14h2m4 0h2M8 17h2m4 0h2"/></svg> Master ASi</button>}{adminVerified&&<><button className={`nav ${page==="companies"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"companies"})}><Building2 size={18}/> Empresas</button></>}{!adminVerified&&<button className={`nav ${page==="network"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"network",company})}><Network size={20}/> Mapa de Rede</button>}{!adminVerified&&<button className={`nav ${page==="history"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"history",company})}><History size={20}/> Histórico</button>}</div>}
       <div className="sidebar-bottom"><div className="connection"><span/> {busy?"A sincronizar…":status}</div>{auth?<small>{auth.login} · {adminVerified?"Administrador":"Editor"} <button type="button" className="nav" disabled={busy||!!session} onClick={()=>{if(navigate(mainRoute))logout();}}>Terminar sessão</button></small>:<button type="button" className="nav" disabled={busy} onClick={()=>openLogin("editor")}>Iniciar sessão para editar</button>}</div>
     </aside>
-    <main className="main" style={{paddingTop:20}}>{!addressRoute&&!newMasterPage&&!masterHistoryRoute&&<header className={"topbar"+(portraitMasterList?" portrait-master-toolbar":"")} style={{minHeight:44,marginBottom:16,gap:12,flexWrap:"wrap"}}><div className="master-toolbar-heading" style={{display:"flex",flexDirection:"column",alignItems:"flex-start",gap:6,minWidth:0}}><h1 style={{margin:0}}>{page==="masters"?"Master ASi":page==="companies"?"Empresas":page==="network"?"Mapa de Rede ASi":"Histórico"}</h1><div className="session-bar" style={{margin:0,justifyContent:"flex-start",gap:12}}>{(busy||error)&&<span role="status">{busy?"A sincronizar…":error}</span>}{!auth&&!portraitMasterList&&<span>{page==="network"?"Edição local · Gravação requer administrador":"Modo de consulta"}</span>}</div></div>{page==="masters" && <button disabled={!auth || !shared || busy || !activeCompany || activeCompany==="Sem empresa"} className="primary" onClick={beginCreateMaster}><Plus size={17}/> Novo Master</button>}{page==="companies"&&adminVerified&&<button className="primary" disabled={busy||!shared} onClick={()=>{setEditError("");setCompanyDraft("");setCompanyModal(true)}}><Plus size={17}/> Nova Empresa</button>}</header>}
-      {!modal&&!companyModal&&!newMasterPage&&formError}
+    <main className="main" style={{paddingTop:20}}>{!addressRoute&&!newMasterPage&&!masterHistoryRoute&&!positionRoute&&<header className={"topbar"+(portraitMasterList?" portrait-master-toolbar":"")} style={{minHeight:44,marginBottom:16,gap:12,flexWrap:"wrap"}}><div className="master-toolbar-heading" style={{display:"flex",flexDirection:"column",alignItems:"flex-start",gap:6,minWidth:0}}><h1 style={{margin:0}}>{page==="masters"?"Master ASi":page==="companies"?"Empresas":page==="network"?"Mapa de Rede ASi":"Histórico"}</h1><div className="session-bar" style={{margin:0,justifyContent:"flex-start",gap:12}}>{(busy||error)&&<span role="status">{busy?"A sincronizar…":error}</span>}{!auth&&!portraitMasterList&&<span>{page==="network"?"Edição local · Gravação requer administrador":"Modo de consulta"}</span>}</div></div>{page==="masters" && <button disabled={!auth || !shared || busy || !activeCompany || activeCompany==="Sem empresa"} className="primary" onClick={beginCreateMaster}><Plus size={17}/> Novo Master</button>}{page==="companies"&&adminVerified&&<button className="primary" disabled={busy||!shared} onClick={()=>{setEditError("");setCompanyDraft("");setCompanyModal(true)}}><Plus size={17}/> Nova Empresa</button>}</header>}
+      {!modal&&!companyModal&&!newMasterPage&&!positionRoute&&formError}
       {newMasterPage&&<section className="panel mobile-new-master-panel" aria-label="Adicionar Master">
         {auth?masterFormContent:<div className="mobile-new-master-guest"><p>Inicia sessão para adicionar um Master à empresa.</p><button className="secondary" disabled={busy} onClick={returnToMasters}>Voltar aos masters</button><button className="primary" disabled={busy} onClick={()=>openLogin("editor")}>Iniciar sessão</button></div>}
       </section>}
@@ -404,6 +452,26 @@ export default function App() {
         <div className="company-controls desktop-master-control"><div className="master-search-control"><button className="icon-button" aria-label="Pesquisar" title="Pesquisar" onClick={()=>{setSearchOpen(!searchOpen);if(searchOpen)setQuery("");}}><Search size={20}/></button>{searchOpen&&<div className="search"><input autoComplete="off" spellCheck={false} autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Pesquisar Master, localização ou IP" onKeyDown={e=>{if(e.key==="Escape"){setSearchOpen(false);setQuery("");}}}/></div>}</div></div>
         <div className="history-table-wrap"><table className="history-table master-table"><thead><tr><th>Nome</th><th>Localização</th><th>IP</th><th>Endereços livres L1</th><th>Endereços livres L2</th></tr></thead><tbody>{filtered.filter(m=>m.company===company).map(m=><tr key={m.id} tabIndex={0} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDetail(m)}}} onPointerDown={rowActivation.onPointerDown} onPointerCancel={rowActivation.onPointerCancel} onClick={e=>{if(rowActivation.allow(e))openDetail(m)}}><td><b>{m.name}</b>{domain.activeLease(data,m.id)&&<small className="lock-info">Em edição: {domain.activeLease(data,m.id)?.holder}</small>}</td><td>{m.location}</td><td>{masterIpLink(m.ip)}</td><td>{free(m,1)}</td><td>{free(m,2)}</td></tr>)}</tbody></table></div>
         {normalizedQuery && <div className="global-search-results">{valveSearchResults.map(({master,position,valve})=><button key={valve.id} className="search-valve-result" disabled={busy} onClick={()=>{if(openDetail(master,busName(position)==="2"?2:1))void openValve(position,master);}}><b>{valve.name}</b><small>{master.name} · L{busName(position)} · {address(position)}</small></button>)}</div>}
+      </section>}
+      {valvePageRoute&&<section className="mobile-valve-page" aria-label="Informação da válvula">
+        {current?<>{lockedByOther&&<p className="lock-info">Em edição por {lock?.holder} · consulta disponível</p>}{formError}{error&&<p className="sync-error" role="status">{error}</p>}
+          {editingValvePage?<div className="panel mobile-new-master-panel"><form autoComplete="off" onSubmit={saveValve}>
+            <label>Nome da Válvula<input autoComplete="off" spellCheck={false} required disabled={busy} value={valveForm.name} onChange={e=>setValveForm({...valveForm,name:e.target.value})} placeholder="Identificação da válvula"/></label>
+            <label>Observações <span>(opcional)</span><textarea autoComplete="off" spellCheck={false} disabled={busy} value={valveForm.note} onChange={e=>setValveForm({...valveForm,note:e.target.value})} placeholder="Informação adicional"/></label>
+            <div className="mobile-valve-actions">{routeValve&&<><button type="button" className="danger" disabled={busy} onClick={()=>{setRemoveText("");setRemoveOpen(true);}}>Remover</button><button type="button" className="secondary" disabled={busy} onClick={()=>setTransferOpen(true)}>Transferir válvula</button></>}<button type="button" className="secondary" disabled={busy} onClick={()=>void cancelValvePage()}>Cancelar</button><button type="submit" className="primary" disabled={!canEdit}>Guardar válvula</button></div>
+          </form></div>:<div className="mobile-valve-facts">
+            <article className="panel"><span>Posição da válvula</span><strong>Linha {valvePageRoute.bus} · {valvePageRoute.position}</strong></article>
+            <article className="panel"><span>Nome da Válvula</span><strong>{routeValve?.name??"Livre"}</strong></article>
+            <article className="panel"><span>Observações</span><strong>{routeValve?.note||"—"}</strong></article>
+          </div>}
+          <div className="mobile-valve-history-actions"><button type="button" className="secondary" disabled={busy} onClick={()=>openPositionHistory("address-history")}><History size={17}/> Histórico do endereço ({addressEvents.length})</button>{routeValve&&<button type="button" className="secondary" disabled={busy} onClick={()=>openPositionHistory("valve-history")}><History size={17}/> Histórico da válvula ({valveEvents.length})</button>}</div>
+        </>:<p className="address-page-unavailable">Este Master já não está disponível nesta empresa.</p>}
+      </section>}
+      {positionRoute&&!valvePageRoute&&<section className="mobile-position-history" aria-label={positionRoute.page==="address-history"?"Histórico do endereço":"Histórico da válvula"}>
+        {!current||(positionRoute.page==="valve-history"&&!validHistoryValve)?<p className="address-page-unavailable">Este histórico não está disponível nesta posição.</p>:<>
+          {positionRoute.page==="valve-history"&&<article className="panel mobile-history-valve-name"><span>Válvula</span><strong>{data.valves.find(v=>v.id===routeHistoryValveId)?.name??valveEvents[0]?.valveName??"—"}</strong></article>}
+          {historyEvents.length?historyEvents.map(h=><article className="panel mobile-history-event" key={h.id}><time>{new Date(h.date).toLocaleString("pt-PT",{timeZone:"Europe/Lisbon"})}</time><h2>{h.valveName} · {positionRoute.page==="address-history"?atPosition(h.from)&&!atPosition(h.to)?"Saída":atPosition(h.to)&&!atPosition(h.from)?"Entrada":h.operation:h.operation}</h2><p>{h.operation}</p>{h.from&&<p>Origem: {h.from.masterName} · L{h.from.bus??1} · {h.from.position}</p>}{h.to&&<p>Destino: {h.to.masterName} · L{h.to.bus??1} · {h.to.position}</p>}{h.observation&&<p className="mobile-history-observation">{h.observation}</p>}</article>):<div className="panel mobile-history-empty">Sem histórico registado.</div>}
+        </>}
       </section>}
       {masterHistoryRoute&&<section className="panel mobile-master-history-panel" aria-label="Histórico do Master">
         {error&&<p className="sync-error" role="status">{error}</p>}
@@ -453,7 +521,7 @@ export default function App() {
     {modal && (modal==="master"||current) && <div className="overlay edit-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)void closeModal()}}><div className="modal"><div className="modal-head"><div>{(mobileLayout||modal==="master")&&<span className="eyebrow">{modal==="master"?"INFRAESTRUTURA":"POSIÇÃO "+slot}</span>}<h2>{modal==="master"?(masterEditing?"Editar Master":"Adicionar Master"):mobileLayout?"Válvula "+(current!.positions[slot]?"— editar":"— novo registo"):canEdit?`Posição ${address(slot)}`:"Informação da válvula"}</h2></div><button className="icon-button" disabled={busy} onClick={()=>void closeModal()}><X size={18}/></button></div>
       {modal==="master"?masterFormContent:<form autoComplete="off" onSubmit={saveValve}>{mobileLayout||canEdit?<> <label>Nome da válvula<input autoComplete="off" spellCheck={false} readOnly={!canEdit} required value={session?valveForm.name:current?.positions[slot]?.name??""} onChange={e=>setValveForm({...valveForm,name:e.target.value})} placeholder="Identificação da válvula"/></label><label>Observações <span>(opcional)</span><textarea autoComplete="off" spellCheck={false} readOnly={!canEdit} value={session?valveForm.note:current?.positions[slot]?.note??""} onChange={e=>setValveForm({...valveForm,note:e.target.value})} placeholder="Informação adicional"/></label></>:<div style={{display:"grid",gap:8}}><div style={{background:"#f4f6f7",border:"1px solid #e1e4e6",borderRadius:6,padding:"10px 12px",display:"grid",gap:4}}><small style={{color:"#60727c",fontSize:12}}>Posição da válvula</small><b style={{color:"#142b3b",fontSize:14,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{`L${busName(slot)} · ${address(slot)}`}</b></div><div style={{background:"#f4f6f7",border:"1px solid #e1e4e6",borderRadius:6,padding:"10px 12px",display:"grid",gap:4}}><small style={{color:"#60727c",fontSize:12}}>Nome da válvula</small><b style={{color:"#142b3b",fontSize:14,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{current?.positions[slot]?.name??"—"}</b></div><div style={{background:"#f4f6f7",border:"1px solid #e1e4e6",borderRadius:6,padding:"10px 12px",display:"grid",gap:4}}><small style={{color:"#60727c",fontSize:12}}>Observações</small><b style={{color:"#142b3b",fontSize:14,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{current?.positions[slot]?.note||"—"}</b></div></div>}<div className="modal-actions" style={!mobileLayout&&!canEdit?{display:"none"}:undefined}>{canEdit&&current!.positions[slot]&&<button type="button" className="danger" onClick={()=>{setRemoveText("");setRemoveOpen(true);}}>Remover</button>}{canEdit&&current!.positions[slot]&&<button type="button" className="secondary" onClick={()=>setTransferOpen(true)}>Transferir válvula</button>}{auth&&session&&<button disabled={!canEdit} className="primary">Guardar válvula</button>}</div><details key={current!.id+":"+slot} style={{marginTop:14}}><summary style={{color:"#007b80",fontWeight:700,cursor:"pointer",fontSize:mobileLayout?undefined:14}}>Histórico do endereço ({data.history.filter(h=>h.valveId&&[h.from,h.to].some(p=>p?.masterId===current!.id&&((p.bus===2?"2:":"")+p.position)===slot)).length})</summary><div style={{maxHeight:280,overflowY:"auto",marginTop:8}}>{(()=>{const matches=(p:typeof data.history[number]["from"])=>p?.masterId===current!.id&&((p.bus===2?"2:":"")+p.position)===slot;const events=data.history.filter(h=>h.valveId&&(matches(h.from)||matches(h.to))).sort((a,b)=>b.date.localeCompare(a.date));return events.length?events.map(h=><article key={h.id} style={{padding:"12px 0",borderBottom:"1px solid #e1e4e6",display:"grid",gap:4,fontSize:13}}><b>{h.valveName} · {matches(h.from)&&!matches(h.to)?"Saída":matches(h.to)&&!matches(h.from)?"Entrada":h.operation}</b><time style={{color:"#718391"}}>{new Date(h.date).toLocaleString("pt-PT",{timeZone:"Europe/Lisbon"})}</time><div>{h.operation}</div>{h.from&&<div>Origem: {h.from.masterName} · L{h.from.bus??1} · {h.from.position}</div>}{h.to&&<div>Destino: {h.to.masterName} · L{h.to.bus??1} · {h.to.position}</div>}{h.observation&&<div style={{whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{h.observation}</div>}</article>):<p style={{color:"#718391"}}>Sem histórico registado para este endereço.</p>;})()}</div></details>{mobileLayout?<> {current!.positions[slot]&&<section style={{marginTop:14}}><button type="button" aria-expanded={valveHistoryOpen} onClick={()=>setValveHistoryOpen(!valveHistoryOpen)} style={{display:"block",border:0,background:"transparent",padding:"0 0 9px",color:"#007b80",font:"inherit",fontWeight:700,cursor:"pointer"}}>{valveHistoryOpen?"▼":"▶"} Histórico da válvula ({history.filter(h=>h.valveId===current!.positions[slot]?.id).length})</button>{valveHistoryOpen&&<div style={{maxHeight:280,overflowY:"auto",borderTop:"1px solid #e1e4e6"}}>{history.filter(h=>h.valveId===current!.positions[slot]?.id).map(h=><article key={h.id} style={{padding:"12px 0",borderBottom:"1px solid #e1e4e6",display:"grid",gap:4,fontSize:13}}><b style={{color:"#142b3b",fontSize:14}}>{h.operation}</b><time style={{color:"#718391"}}>{h.date}</time><div>{h.master} · Linha {h.line} · {address(h.position)}</div>{h.observation&&<div style={{color:"#60727c",whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{h.observation}</div>}</article>)}{!history.some(h=>h.valveId===current!.positions[slot]?.id)&&<p style={{color:"#718391",fontSize:13}}>Sem histórico.</p>}</div>}</section>}</>:<> {current!.positions[slot]&&<details style={{marginTop:14}}><summary style={{color:"#007b80",fontWeight:700,fontSize:14,cursor:"pointer"}}>Histórico da válvula ({history.filter(h=>h.valveId===current!.positions[slot]?.id).length})</summary><div style={{maxHeight:280,overflowY:"auto",marginTop:8}}>{history.filter(h=>h.valveId===current!.positions[slot]?.id).map(h=><article key={h.id} style={{padding:"12px 0",borderBottom:"1px solid #e1e4e6",display:"grid",gap:4,fontSize:13}}><b style={{color:"#142b3b",fontSize:14}}>{h.operation}</b><time style={{color:"#718391"}}>{h.date}</time><div>{h.master} · Linha {h.line} · {address(h.position)}</div>{h.observation&&<div style={{color:"#60727c",whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{h.observation}</div>}</article>)}{!history.some(h=>h.valveId===current!.positions[slot]?.id)&&<p style={{color:"#718391",fontSize:13}}>Sem histórico.</p>}</div></details>}</>}{!canEdit&&(mobileLayout||auth)&&<p className="lock-info">{auth?"Consulta apenas. Fecha e volta a abrir para editar se o Master estiver livre.":"Consulta pública. Inicia sessão para editar."}</p>}{formError}</form>}
     </div></div>}
-{modal==="valve" && transferOpen && current?.positions[slot] && <div className="overlay" style={{zIndex:60}} onMouseDown={e=>{if(e.target===e.currentTarget&&!busy)setTransferOpen(false);}}><div className="modal"><div className="modal-head"><h2>Transferir válvula</h2><button className="icon-button" disabled={busy} onClick={()=>setTransferOpen(false)}><X size={18}/></button></div><div className="move-box"><b>Transferir válvula</b><label>Master de destino<select value={moveTargetMaster} onChange={e=>{setMoveTargetMaster(e.target.value);const dest=masters.find(m=>m.id===e.target.value)!;const first=available(dest).find(p=>busName(p)===moveTargetLine)??available(dest)[0]??"";setMoveTargetLine(busName(first));setMoveTargetPosition(first);}}>{masters.filter(m=>m.company===current!.company).map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}><label>Linha<select value={moveTargetLine} onChange={e=>{const line=e.target.value;setMoveTargetLine(line);setMoveTargetPosition(available(masters.find(m=>m.id===moveTargetMaster)??current!).find(p=>busName(p)===line)??"");}}><option value="1">Linha 1</option><option value="2">Linha 2</option></select></label><label>Endereço<select value={moveTargetPosition} onChange={e=>setMoveTargetPosition(e.target.value)}>{!moveTargetPosition&&<option value="">Sem endereços livres</option>}{available(masters.find(m=>m.id===moveTargetMaster)??current!).filter(p=>busName(p)===moveTargetLine).map(p=><option key={p} value={p}>{address(p)}</option>)}</select></label></div><button type="button" className="secondary" disabled={!canEdit||!moveTargetPosition} onClick={moveValve}>Transferir válvula</button>{formError}</div></div></div>}{modal==="valve"&&removeOpen&&current&&<div className="overlay" style={{zIndex:61}} onMouseDown={e=>{if(e.target===e.currentTarget&&!busy){setRemoveOpen(false);setRemoveText("");}}}><div className="modal"><div className="modal-head"><h2>Remover válvula</h2><button className="icon-button" disabled={busy} onClick={()=>setRemoveOpen(false)}><X size={18}/></button></div><p>Escreve remover para confirmar.</p><input autoFocus autoComplete="off" spellCheck={false} value={removeText} onChange={e=>setRemoveText(e.target.value)}/><div className="modal-actions"><button className="danger" disabled={!canEdit||removeText.trim().toLowerCase()!=="remover"} onClick={removeValve}>Remover</button></div>{formError}</div></div>}
+{(modal==="valve"||valvePageRoute) && transferOpen && current?.positions[slot] && <div className="overlay" style={{zIndex:60}} onMouseDown={e=>{if(e.target===e.currentTarget&&!busy)setTransferOpen(false);}}><div className="modal"><div className="modal-head"><h2>Transferir válvula</h2><button className="icon-button" disabled={busy} onClick={()=>setTransferOpen(false)}><X size={18}/></button></div><div className="move-box"><b>Transferir válvula</b><label>Master de destino<select value={moveTargetMaster} onChange={e=>{setMoveTargetMaster(e.target.value);const dest=masters.find(m=>m.id===e.target.value)!;const first=available(dest).find(p=>busName(p)===moveTargetLine)??available(dest)[0]??"";setMoveTargetLine(busName(first));setMoveTargetPosition(first);}}>{masters.filter(m=>m.company===current!.company).map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select></label><div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12}}><label>Linha<select value={moveTargetLine} onChange={e=>{const line=e.target.value;setMoveTargetLine(line);setMoveTargetPosition(available(masters.find(m=>m.id===moveTargetMaster)??current!).find(p=>busName(p)===line)??"");}}><option value="1">Linha 1</option><option value="2">Linha 2</option></select></label><label>Endereço<select value={moveTargetPosition} onChange={e=>setMoveTargetPosition(e.target.value)}>{!moveTargetPosition&&<option value="">Sem endereços livres</option>}{available(masters.find(m=>m.id===moveTargetMaster)??current!).filter(p=>busName(p)===moveTargetLine).map(p=><option key={p} value={p}>{address(p)}</option>)}</select></label></div><button type="button" className="secondary" disabled={!canEdit||!moveTargetPosition} onClick={moveValve}>Transferir válvula</button>{formError}</div></div></div>}{(modal==="valve"||valvePageRoute)&&removeOpen&&current&&<div className="overlay" style={{zIndex:61}} onMouseDown={e=>{if(e.target===e.currentTarget&&!busy){setRemoveOpen(false);setRemoveText("");}}}><div className="modal"><div className="modal-head"><h2>Remover válvula</h2><button className="icon-button" disabled={busy} onClick={()=>setRemoveOpen(false)}><X size={18}/></button></div><p>Escreve remover para confirmar.</p><input autoFocus autoComplete="off" spellCheck={false} value={removeText} onChange={e=>setRemoveText(e.target.value)}/><div className="modal-actions"><button className="danger" disabled={!canEdit||removeText.trim().toLowerCase()!=="remover"} onClick={removeValve}>Remover</button></div>{formError}</div></div>}
     {loginDialog}
   </div>;
 }

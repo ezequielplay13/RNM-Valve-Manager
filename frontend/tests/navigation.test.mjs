@@ -136,3 +136,14 @@ test("individual master history routes encode exact company/master and preserve 
   assert.deepEqual(seen.at(-1),master);b.history.go(1);
   assert.equal(seen.at(-1).masterId,a.masterId);nav.dispose();
 });
+
+test("mobile position and history links identify the physical bus and exact address",()=>{
+  const base={company:"Empresa / Açores #1",masterId:"master / # 1",bus:2,position:"31B"};
+  for(const page of ["position","address-history","valve-history"]){
+    const r={...base,page,...(page==="valve-history"?{valveId:"valve / id"}:{})};assert.deepEqual(parseRoute(routeHash(r)),r);
+  }
+  for(const hash of ["#/empresa/RNM/valvula/m/1/32A","#/empresa/RNM/valvula/m/3/1A","#/empresa/RNM/historico-valvula/m/1/1A","#/empresa/RNM/historico-endereco/m/1/1A/v","#/empresa/Sem%20empresa/valvula/m/1/1A"])assert.deepEqual(parseRoute(hash),mainRoute);
+  const a={page:"addresses",company:master.company,masterId:"m1",bus:2},v={page:"position",company:master.company,masterId:"m1",bus:2,position:"1A"},h={...v,page:"address-history"};
+  const b=browser(),seen=[],nav=createNavigation(b,r=>seen.push(r),()=>true);
+  nav.navigate(a);nav.navigate(v);nav.navigate(h);b.history.go(-1);assert.deepEqual(seen.at(-1),v);nav.returnTo(a);assert.deepEqual(seen.at(-1),a);nav.dispose();
+});

@@ -452,3 +452,35 @@ html[data-device-layout="mobile"] .mobile-master-history-table :is(th,td):last-c
   html[data-device-layout="mobile"] .mobile-master-history-table col:nth-child(1) { width: 24%; }
   html[data-device-layout="mobile"] .mobile-master-history-table col:nth-child(2) { width: 26%; }
 }
+
+/* Portrait valve consultation, editing and permanent histories use full pages. */
+html[data-device-layout="mobile"] .mobile-position-shell { height: auto; min-height: 100dvh; overflow: visible; }
+html[data-device-layout="mobile"] .app-shell.mobile-position-shell > .main { flex: 1 1 auto; overflow: visible; padding-top: 16px !important; }
+html[data-device-layout="mobile"] .mobile-position-title {
+  grid-area: navigation; display: grid; gap: 4px; min-width: 0; text-align: center;
+}
+html[data-device-layout="mobile"] .mobile-position-title > span { font-size: 13px; font-weight: 600; color: #c4d2dc; overflow-wrap: anywhere; }
+html[data-device-layout="mobile"] .mobile-position-title h1 { font-size: 18px; line-height: 1.2; margin: 0; color: white; overflow-wrap: anywhere; }
+html[data-device-layout="mobile"] .mobile-valve-page,
+html[data-device-layout="mobile"] .mobile-position-history,
+html[data-device-layout="mobile"] .mobile-valve-facts,
+html[data-device-layout="mobile"] .mobile-valve-history-actions { display: grid; gap: 12px; min-width: 0; width: 100%; }
+html[data-device-layout="mobile"] .mobile-valve-page,
+html[data-device-layout="mobile"] .mobile-position-history { max-width: 640px; margin: 0 auto; padding-inline: var(--rn-content-left) var(--rn-content-right); }
+html[data-device-layout="mobile"] .mobile-valve-facts article,
+html[data-device-layout="mobile"] .mobile-history-valve-name {
+  display: grid; gap: 6px; background: #fff; padding: 14px; min-width: 0;
+}
+html[data-device-layout="mobile"] .mobile-valve-facts article > span,
+html[data-device-layout="mobile"] .mobile-history-valve-name > span { color: #506675; font-size: 12px; font-weight: 600; }
+html[data-device-layout="mobile"] .mobile-valve-facts article > strong,
+html[data-device-layout="mobile"] .mobile-history-valve-name > strong { color: #142b3b; font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+html[data-device-layout="mobile"] .mobile-valve-history-actions > button { width: 100%; min-height: 44px; }
+html[data-device-layout="mobile"] .mobile-valve-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+html[data-device-layout="mobile"] .mobile-valve-actions > button { min-height: 44px; min-width: 0; padding: 8px; }
+html[data-device-layout="mobile"] .mobile-history-event { padding: 14px; display: grid; gap: 6px; min-width: 0; }
+html[data-device-layout="mobile"] .mobile-history-event > time { font-size: 12px; color: #718391; }
+html[data-device-layout="mobile"] .mobile-history-event h2 { font-size: 15px; color: #142b3b; margin: 0; overflow-wrap: anywhere; }
+html[data-device-layout="mobile"] .mobile-history-event p { margin: 0; font-size: 13px; line-height: 1.45; color: #506675; white-space: pre-wrap; overflow-wrap: anywhere; }
+html[data-device-layout="mobile"] .mobile-history-observation { border-top: 1px solid #e1e4e6; padding-top: 6px; }
+html[data-device-layout="mobile"] .mobile-history-empty { padding: 16px; color: #718391; text-align: center; }

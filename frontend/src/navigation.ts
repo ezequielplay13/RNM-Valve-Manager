@@ -1,6 +1,7 @@
 /** Hash URLs work on GitHub Pages without server-side routing. No credentials in the URL or history. */
 export type CompanyPage = "masters" | "history" | "network";
-export type AppRoute = {page:"main"|"companies"} | {page:CompanyPage;company:string} | {page:"addresses";company:string;masterId:string;bus:1|2} | {page:"new-master";company:string} | {page:"master-history";company:string;masterId:string};
+export type PositionRoute = {page:"position"|"address-history";company:string;masterId:string;bus:1|2;position:string} | {page:"valve-history";company:string;masterId:string;bus:1|2;position:string;valveId:string};
+export type AppRoute = {page:"main"|"companies"} | {page:CompanyPage;company:string} | {page:"addresses";company:string;masterId:string;bus:1|2} | {page:"new-master";company:string} | {page:"master-history";company:string;masterId:string} | PositionRoute;
 const sections:Record<CompanyPage,string>={masters:"masters",history:"historico",network:"mapa"};
 export const mainRoute:AppRoute={page:"main"};
 
@@ -9,6 +10,7 @@ export function routeHash(route:AppRoute):string {
   if(route.page==="companies")return "#/administracao";
   if(route.page==="new-master")return "#/empresa/"+encodeURIComponent(route.company)+"/novo-master";
   if(route.page==="master-history")return "#/empresa/"+encodeURIComponent(route.company)+"/historico-master/"+encodeURIComponent(route.masterId);
+  if(route.page==="position"||route.page==="address-history"||route.page==="valve-history"){const path=route.page==="position"?"valvula":route.page==="address-history"?"historico-endereco":"historico-valvula";return "#/empresa/"+encodeURIComponent(route.company)+"/"+path+"/"+encodeURIComponent(route.masterId)+"/"+route.bus+"/"+encodeURIComponent(route.position)+(route.page==="valve-history"?"/"+encodeURIComponent(route.valveId):"");}
   if(route.page==="addresses")return "#/empresa/"+encodeURIComponent(route.company)+"/enderecos/"+encodeURIComponent(route.masterId)+"/"+route.bus;
   if("company" in route)return "#/empresa/"+encodeURIComponent(route.company)+"/"+sections[route.page];
   return "#/";
@@ -20,6 +22,14 @@ export function parseRoute(hash:string):AppRoute {
     const company=decodeURIComponent(addressMatch[1]),masterId=decodeURIComponent(addressMatch[2]);
     if(company.trim()&&company!=="Sem empresa"&&masterId.trim())return {page:"addresses",company,masterId,bus:addressMatch[3]==="2"?2:1};
     return mainRoute;
+  }catch{return mainRoute;}
+  const positionMatch=/^#\/empresa\/([^/]+)\/(valvula|historico-endereco|historico-valvula)\/([^/]+)\/([12])\/([^/]+)(?:\/([^/]+))?$/.exec(hash);
+  if(positionMatch)try{
+    const company=decodeURIComponent(positionMatch[1]),masterId=decodeURIComponent(positionMatch[3]),position=decodeURIComponent(positionMatch[5]),bus=positionMatch[4]==="2"?2:1;
+    if(!company.trim()||company==="Sem empresa"||!masterId.trim()||!/^(?:[1-9]|[12][0-9]|3[01])[AB]$/.test(position))return mainRoute;
+    if(positionMatch[2]==="historico-valvula"){const valveId=decodeURIComponent(positionMatch[6]??"");return valveId.trim()?{page:"valve-history",company,masterId,bus,position,valveId}:mainRoute;}
+    if(positionMatch[6])return mainRoute;
+    return {page:positionMatch[2]==="valvula"?"position":"address-history",company,masterId,bus,position};
   }catch{return mainRoute;}
   const masterHistoryMatch=/^#\/empresa\/([^/]+)\/historico-master\/([^/]+)$/.exec(hash);
   if(masterHistoryMatch)try{
