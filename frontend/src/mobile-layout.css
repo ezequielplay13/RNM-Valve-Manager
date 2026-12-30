@@ -484,3 +484,14 @@ html[data-device-layout="mobile"] .mobile-history-event h2 { font-size: 15px; co
 html[data-device-layout="mobile"] .mobile-history-event p { margin: 0; font-size: 13px; line-height: 1.45; color: #506675; white-space: pre-wrap; overflow-wrap: anywhere; }
 html[data-device-layout="mobile"] .mobile-history-observation { border-top: 1px solid #e1e4e6; padding-top: 6px; }
 html[data-device-layout="mobile"] .mobile-history-empty { padding: 16px; color: #718391; text-align: center; }
+
+/* Use the desktop's yellow spinner while an editor obtains its lease.
+   Render the loading panel instead of flashing consultation cards. */
+html[data-device-layout="mobile"] .mobile-editor-loading {
+  min-height: 120px; display: grid; place-items: center; cursor: wait;
+}
+html[data-device-layout="mobile"] .mobile-editor-loading > div {
+  display: flex; align-items: center; gap: 10px;
+  background: #fff; color: #102a43; padding: 12px 18px; border-radius: 8px;
+  box-shadow: 0 4px 20px #102a4326; font-size: 13px;
+}

@@ -147,3 +147,12 @@ test("mobile position and history links identify the physical bus and exact addr
   const b=browser(),seen=[],nav=createNavigation(b,r=>seen.push(r),()=>true);
   nav.navigate(a);nav.navigate(v);nav.navigate(h);b.history.go(-1);assert.deepEqual(seen.at(-1),v);nav.returnTo(a);assert.deepEqual(seen.at(-1),a);nav.dispose();
 });
+
+test("mobile edit-master route retains exact company and master across back navigation",()=>{
+  const a={page:"edit-master",company:"Empresa / Açores #1",masterId:"master / # 1"};
+  assert.deepEqual(parseRoute(routeHash(a)),a);
+  for(const hash of ["#/empresa/RNM/editar-master/","#/empresa/Sem%20empresa/editar-master/m1","#/empresa/RNM/editar-master/%E0%A4%A"])assert.deepEqual(parseRoute(hash),mainRoute);
+  const b=browser(),seen=[],nav=createNavigation(b,r=>seen.push(r),()=>true);
+  nav.navigate(master);nav.navigate({...a,company:master.company});nav.returnTo(master);
+  assert.deepEqual(seen.at(-1),master);b.history.go(1);assert.equal(seen.at(-1).masterId,a.masterId);nav.dispose();
+});
