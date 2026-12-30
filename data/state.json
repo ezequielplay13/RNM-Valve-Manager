@@ -56193,12 +56193,6 @@
   ],
   "leases": [
     {
-      "masterId": "master-bacia0-1-landim",
-      "holder": "ezequielplay13",
-      "editId": "d4235f29-f8bc-4588-85ae-cfac42330028",
-      "expiresAt": "2026-12-30T15:48:47.146Z"
-    },
-    {
       "masterId": "master-ze-as1-landim",
       "holder": "ezequielplay13",
       "editId": "d7d95a21-3bb9-41c4-ba8a-0a7e222f1736",
