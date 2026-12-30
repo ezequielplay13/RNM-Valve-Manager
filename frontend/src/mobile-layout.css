@@ -1,0 +1,201 @@
+/* Mobile-only layout overrides. Desktop keeps the v126 styles. */
+
+/* Home uses the same edge-to-edge blue masthead as the company views. */
+html[data-device-layout="mobile"] .home-shell { min-height: 100dvh; }
+html[data-device-layout="mobile"] .home-header {
+  width: 100%; min-height: 76px; display: flex; align-items: center; justify-content: center;
+  padding: 16px max(14px,env(safe-area-inset-right)) 16px max(14px,env(safe-area-inset-left));
+  background: #102A43; color: #fff; border-bottom: 3px solid #e8b44b;
+  box-shadow: 0 2px 6px #102a431a; text-align: center;
+}
+html[data-device-layout="mobile"] .home-header h1 { margin: 0; font-family: "Montserrat", "Segoe UI", sans-serif; font-size: clamp(22px, 4.5vw, 30px); line-height: 1.2; font-weight: 700; }
+html[data-device-layout="mobile"] .home-content { max-width: 1280px; margin: 0 auto; padding: 16px 24px 24px; }
+html[data-device-layout="mobile"] .home-content > .session-bar { margin: 0 0 16px; }
+@media (max-width: 760px) {
+  html[data-device-layout="mobile"] .home-header { min-height: 68px; }
+  html[data-device-layout="mobile"] .home-content { padding: 14px max(14px,env(safe-area-inset-right)) 20px max(14px,env(safe-area-inset-left)); }
+}
+
+/* The dedicated master page keeps the portrait table and reuses the wide screen. */
+html[data-device-layout="mobile"] .address-page-view { display: flex; gap: 4px; flex-shrink: 0; }
+html[data-device-layout="mobile"] .address-page-view button { min-height: 44px; padding: 6px 12px; }
+html[data-device-layout="mobile"] .address-page-grid { padding: 4px; min-width: 0; }
+html[data-device-layout="mobile"] .address-page-grid .address-scroll { width: 100%; }
+html[data-device-layout="mobile"] .address-page-grid .address-grid { margin: 10px 0; }
+html[data-device-layout="mobile"] .address-page-table tbody tr:hover { background: #edf4f7; }
+@media (orientation: landscape) {
+  /* All master information remains in the blue masthead, arranged compactly. */
+  html[data-device-layout="mobile"] .app-shell.address-page-shell > .sidebar {
+    display: grid; grid-template-columns: minmax(0,auto) minmax(0,1fr) minmax(0,auto);
+    grid-template-areas: "company master session"; align-items: center;
+    padding: 6px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left)); gap: 10px;
+  }
+  html[data-device-layout="mobile"] .app-shell.address-page-shell > .sidebar .sidebar-identity {
+    grid-area: company; width: auto; min-width: 0; justify-content: flex-start; gap: 8px;
+  }
+  html[data-device-layout="mobile"] .app-shell.address-page-shell > .sidebar .active-company-name { font-size: 15px !important; }
+  html[data-device-layout="mobile"] .address-master-header { grid-area: master; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; align-items: center; max-width: none; }
+  html[data-device-layout="mobile"] .address-master-title { grid-template-columns: 44px minmax(0,1fr); }
+  html[data-device-layout="mobile"] .address-master-title h1 { text-align: left; font-size: 18px; }
+  html[data-device-layout="mobile"] .address-master-facts { margin: 0; padding: 0; }
+  html[data-device-layout="mobile"] .app-shell.address-page-shell > .sidebar .sidebar-bottom { grid-area: session; width: auto; max-width: none; justify-content: flex-end; justify-self: end; gap: 6px; }
+  html[data-device-layout="mobile"] .app-shell.address-page-shell > .main { max-width: 1800px; padding: 10px clamp(8px,2.4vw,38px) 16px !important; }
+  html[data-device-layout="mobile"] .address-page-controls .bus-tabs { flex: 0 1 270px; }
+  html[data-device-layout="mobile"] .address-page-count { margin-right: auto; }
+}
+@media (orientation: landscape) and (max-width: 1100px) {
+  html[data-device-layout="mobile"] .app-shell.address-page-shell > .sidebar {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas: "company session" "master master"; gap: 4px 8px;
+  }
+  html[data-device-layout="mobile"] .address-master-header { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  html[data-device-layout="mobile"] .app-shell.address-page-shell > .main { padding: 8px max(8px,env(safe-area-inset-right)) 12px max(8px,env(safe-area-inset-left)) !important; }
+}
+@media (orientation: landscape) and (max-width: 700px) {
+  html[data-device-layout="mobile"] .address-page-controls .bus-tabs { flex: 1 1 140px; min-width: 140px; }
+  html[data-device-layout="mobile"] .address-page-count { font-size: 11px; white-space: nowrap; }
+  html[data-device-layout="mobile"] .address-page-view button { padding-inline: 8px; font-size: 12px; }
+}
+
+/* Keep the pre-mobile-adjustment dimensions on desktop. */
+html[data-device-layout="mobile"] .home-company-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(250px,100%),1fr)); gap: 20px; }
+html[data-device-layout="mobile"] .route-fallback { max-width: 1280px; margin: 60px auto; padding: 24px; }
+
+/* Use the complete viewport, including the visual space beside mobile safe areas.
+   Keep names, controls, and table text clear of the display cutout. */
+
+html[data-device-layout="mobile"] {
+  --rn-edge: 6px;
+  --rn-safe-left: env(safe-area-inset-left, 0px);
+  --rn-safe-right: env(safe-area-inset-right, 0px);
+  --rn-safe-top: env(safe-area-inset-top, 0px);
+  --rn-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --rn-content-left: max(0px,calc(var(--rn-safe-left) - var(--rn-edge)));
+  --rn-content-right: max(0px,calc(var(--rn-safe-right) - var(--rn-edge)));
+}
+
+html[data-device-layout="mobile"] .app-shell > .sidebar, html[data-device-layout="mobile"] .app-shell.address-page-shell > .sidebar {
+  padding-left: max(8px,var(--rn-safe-left)); padding-right: max(8px,var(--rn-safe-right));
+  padding-top: max(8px,var(--rn-safe-top));
+}
+
+html[data-device-layout="mobile"] .home-header {
+  padding-left: max(8px,var(--rn-safe-left)); padding-right: max(8px,var(--rn-safe-right));
+  padding-top: max(16px,var(--rn-safe-top));
+}
+
+html[data-device-layout="mobile"] .home-content, html[data-device-layout="mobile"] .route-fallback {
+  width: 100%; max-width: none; margin: 0;
+  padding: 10px max(8px,var(--rn-safe-right)) max(8px,var(--rn-safe-bottom)) max(8px,var(--rn-safe-left));
+}
+
+html[data-device-layout="mobile"] .home-company-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(250px,100%),1fr)); gap: 12px; }
+
+html[data-device-layout="mobile"] .home-content > h2 { margin: 8px 0 12px; }
+
+html[data-device-layout="mobile"] .app-shell > .main, html[data-device-layout="mobile"] .app-shell.address-page-shell > .main {
+  width: 100%; max-width: none; margin: 0;
+  padding: 8px var(--rn-edge) max(8px,var(--rn-safe-bottom)) var(--rn-edge) !important;
+}
+
+html[data-device-layout="mobile"] .app-shell > .main > .topbar {
+  min-height: 38px !important; margin-bottom: 8px !important;
+  padding-left: var(--rn-content-left); padding-right: var(--rn-content-right);
+}
+
+html[data-device-layout="mobile"] .app-shell > .main > .company-masters, html[data-device-layout="mobile"] .app-shell > .main > #history {
+  padding: 4px 4px 6px !important;
+}
+
+html[data-device-layout="mobile"] .app-shell > .main > .admin-company-panel { padding-top: 45px !important; }
+
+html[data-device-layout="mobile"] .address-page-panel { padding: 4px; }
+
+html[data-device-layout="mobile"] .app-shell > .main > .company-masters > .company-controls,
+html[data-device-layout="mobile"] .app-shell > .main > #history > .company-controls,
+html[data-device-layout="mobile"] .app-shell > .main > #history > .history-tools,
+html[data-device-layout="mobile"] .app-shell > .main > .company-masters > .global-search-results,
+html[data-device-layout="mobile"] .address-page-controls,
+html[data-device-layout="mobile"] .address-page-footer,
+html[data-device-layout="mobile"] .address-page-panel > section,
+html[data-device-layout="mobile"] .address-page-panel > .lock-info,
+html[data-device-layout="mobile"] .address-page-panel > .sync-error {
+  padding-left: max(0px,calc(var(--rn-content-left) - 5px));
+  padding-right: max(0px,calc(var(--rn-content-right) - 5px));
+}
+
+html[data-device-layout="mobile"] .app-shell > .main > .company-masters > .history-table-wrap > .history-table thead th,
+html[data-device-layout="mobile"] .app-shell > .main > .company-masters > .history-table-wrap > .history-table tbody td,
+html[data-device-layout="mobile"] .app-shell > .main > #history > .history-table-wrap > .history-table thead th,
+html[data-device-layout="mobile"] .app-shell > .main > #history > .history-table-wrap > .history-table tbody td { padding-inline: 8px; }
+
+/* The table surface may extend to the screen edge; the first/last fields remain safe. */
+
+html[data-device-layout="mobile"] .app-shell > .main > .company-masters > .history-table-wrap > .history-table thead th:first-child,
+html[data-device-layout="mobile"] .app-shell > .main > .company-masters > .history-table-wrap > .history-table tbody td:first-child,
+html[data-device-layout="mobile"] .app-shell > .main > #history > .history-table-wrap > .history-table thead th:first-child,
+html[data-device-layout="mobile"] .app-shell > .main > #history > .history-table-wrap > .history-table tbody td:first-child,
+html[data-device-layout="mobile"] .address-page-table.history-table thead th:first-child,
+html[data-device-layout="mobile"] .address-page-table.history-table tbody td:first-child { padding-left: max(8px,calc(var(--rn-safe-left) - 11px)); }
+
+html[data-device-layout="mobile"] .app-shell > .main > .company-masters > .history-table-wrap > .history-table thead th:last-child,
+html[data-device-layout="mobile"] .app-shell > .main > .company-masters > .history-table-wrap > .history-table tbody td:last-child,
+html[data-device-layout="mobile"] .app-shell > .main > #history > .history-table-wrap > .history-table thead th:last-child,
+html[data-device-layout="mobile"] .app-shell > .main > #history > .history-table-wrap > .history-table tbody td:last-child,
+html[data-device-layout="mobile"] .address-page-table.history-table thead th:last-child,
+html[data-device-layout="mobile"] .address-page-table.history-table tbody td:last-child { padding-right: max(8px,calc(var(--rn-safe-right) - 11px)); }
+
+html[data-device-layout="mobile"] .app-shell > .main > .admin-company-panel .admin-master-row td:first-child,
+html[data-device-layout="mobile"] .app-shell > .main > .admin-company-panel .admin-master-heading th:first-child { padding-left: max(50px,calc(var(--rn-safe-left) + 15px)); }
+
+html[data-device-layout="mobile"] .address-page-grid {
+  padding-left: max(4px,calc(var(--rn-content-left) - 5px));
+  padding-right: max(4px,calc(var(--rn-content-right) - 5px));
+}
+
+/* Keep map gestures and controls away from the notch; the panel itself fills the width. */
+
+html[data-device-layout="mobile"] .app-shell > .main > .asi-map-page:not(.asi-map-fullscreen) {
+  padding-left: var(--rn-content-left); padding-right: var(--rn-content-right);
+}
+
+html[data-device-layout="mobile"] .overlay {
+  padding: max(8px,var(--rn-safe-top)) max(8px,var(--rn-safe-right)) max(8px,var(--rn-safe-bottom)) max(8px,var(--rn-safe-left)); overflow: auto;
+}
+
+html[data-device-layout="mobile"] .overlay > .modal {
+  max-height: calc(100dvh - max(8px,var(--rn-safe-top)) - max(8px,var(--rn-safe-bottom))); overflow-y: auto;
+}
+
+@media (orientation: portrait) and (max-width: 760px),
+       (orientation: portrait) and (any-pointer: coarse) and (max-width: 1100px) {
+  html[data-device-layout="mobile"] .app-shell > .main > .master-list-panel {
+    padding: 0 var(--rn-content-right) 0 var(--rn-content-left) !important;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+  html[data-device-layout="mobile"] .app-shell > .sidebar, html[data-device-layout="mobile"] .app-shell.address-page-shell > .sidebar { padding-top: max(4px,var(--rn-safe-top)); }
+  html[data-device-layout="mobile"] .home-company-grid { grid-template-columns: repeat(auto-fit,minmax(min(160px,100%),1fr)); gap: 10px; }
+  html[data-device-layout="mobile"] .home-company-grid > button { min-height: 132px !important; padding: 12px !important; gap: 8px !important; }
+  html[data-device-layout="mobile"] .home-company-grid > button > svg { width: 40px; height: 40px; }
+  html[data-device-layout="mobile"] .overlay > .modal { width: min(680px,100%); }
+}
+
+@media (orientation: landscape) and (any-pointer: coarse) and (max-width: 1600px),
+       (orientation: landscape) and (max-width: 900px) and (max-height: 600px) {
+  html[data-device-layout="mobile"] .app-shell > .main > .company-masters > .history-table-wrap > .master-table thead th:nth-child(2) {
+    width: calc(20% - max(0px,calc(var(--rn-safe-right) - 19px)));
+  }
+  html[data-device-layout="mobile"] .app-shell > .main > .company-masters > .history-table-wrap > .master-table thead th:nth-child(5) {
+    width: calc(15% + max(0px,calc(var(--rn-safe-right) - 19px)));
+  }
+}
+
+html[data-device-layout="mobile"] .route-fallback > .panel { padding: 16px !important; }
+
+html[data-device-layout="desktop"] .portrait-master-selector,
+html[data-device-layout="desktop"] .portrait-master-card { display: none; }
+html[data-device-layout="desktop"] .app-shell > .main > .master-list-panel > .desktop-master-control { display: flex; }
+html[data-device-layout="desktop"] .app-shell > .main > .master-list-panel > .history-table-wrap,
+html[data-device-layout="desktop"] .app-shell > .main > .master-list-panel > .global-search-results { display: block; }
