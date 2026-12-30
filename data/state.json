@@ -56191,14 +56191,7 @@
       "observation": "Hora original não indicada"
     }
   ],
-  "leases": [
-    {
-      "masterId": "master-ze-as1-landim",
-      "holder": "ezequielplay13",
-      "editId": "e69c267e-bcdf-4552-9513-cc530f3e3340",
-      "expiresAt": "2026-12-30T16:58:03.617Z"
-    }
-  ],
+  "leases": [],
   "companies": [
     "RNM - Landim",
     "Urteaga",
