@@ -1,17 +1,24 @@
 /** Hash URLs work on GitHub Pages without server-side routing. No credentials in the URL or history. */
 export type CompanyPage = "masters" | "history" | "network";
-export type AppRoute = {page:"main"|"companies"} | {page:CompanyPage;company:string};
+export type AppRoute = {page:"main"|"companies"} | {page:CompanyPage;company:string} | {page:"addresses";company:string;masterId:string;bus:1|2};
 const sections:Record<CompanyPage,string>={masters:"masters",history:"historico",network:"mapa"};
 export const mainRoute:AppRoute={page:"main"};
 
 export function routeHash(route:AppRoute):string {
   if(route.page==="main")return "#/";
   if(route.page==="companies")return "#/administracao";
+  if(route.page==="addresses")return "#/empresa/"+encodeURIComponent(route.company)+"/enderecos/"+encodeURIComponent(route.masterId)+"/"+route.bus;
   if("company" in route)return "#/empresa/"+encodeURIComponent(route.company)+"/"+sections[route.page];
   return "#/";
 }
 export function parseRoute(hash:string):AppRoute {
   if(hash==="#/administracao")return {page:"companies"};
+  const addressMatch=/^#\/empresa\/([^/]+)\/enderecos\/([^/]+)\/([12])$/.exec(hash);
+  if(addressMatch)try{
+    const company=decodeURIComponent(addressMatch[1]),masterId=decodeURIComponent(addressMatch[2]);
+    if(company.trim()&&company!=="Sem empresa"&&masterId.trim())return {page:"addresses",company,masterId,bus:addressMatch[3]==="2"?2:1};
+    return mainRoute;
+  }catch{return mainRoute;}
   const match=/^#\/empresa\/([^/]+)\/(masters|historico|mapa)$/.exec(hash);
   if(!match)return mainRoute;
   try {
@@ -38,6 +45,7 @@ export function createNavigation(browser:Browser,onChange:(route:AppRoute)=>void
   let route=parseRoute(browser.location.hash);
   let current=entry(browser.history.state)??{rnmNavigation:crypto.randomUUID(),index:0};
   let restoring=false;
+  const knownRoutes=new Map<number,string>([[current.index,routeHash(route)]]);
   const write=(mode:"pushState"|"replaceState",next:AppRoute,state:Entry)=>{
     browser.history[mode](state,"",routeHash(next));
   };
@@ -45,7 +53,8 @@ export function createNavigation(browser:Browser,onChange:(route:AppRoute)=>void
 
   function accept(next:AppRoute,nextEntry:Entry) {
     const different=routeHash(route)!==routeHash(next);
-    current=nextEntry;route=next;
+    if(current.rnmNavigation!==nextEntry.rnmNavigation)knownRoutes.clear();
+    current=nextEntry;route=next;knownRoutes.set(current.index,routeHash(route));
     if(different)onChange(next);
   }
 
@@ -66,6 +75,7 @@ export function createNavigation(browser:Browser,onChange:(route:AppRoute)=>void
         // and repair the address on that entry rather than leaving mismatched UI.
         restoring=false;
         current={rnmNavigation:crypto.randomUUID(),index:0};
+        knownRoutes.clear();knownRoutes.set(current.index,routeHash(route));
         write("replaceState",route,current);
       }
       return;
@@ -81,9 +91,15 @@ export function createNavigation(browser:Browser,onChange:(route:AppRoute)=>void
       if(routeHash(route)===routeHash(next))return true;
       if(!canLeave())return false;
       const nextEntry=replace?current:{...current,index:current.index+1};
+      if(!replace)for(const index of knownRoutes.keys())if(index>current.index)knownRoutes.delete(index);
       write(replace?"replaceState":"pushState",next,nextEntry);
       accept(next,nextEntry);
       return true;
+    },
+    returnTo(next:AppRoute):boolean {
+      if(restoring)return false;
+      if(knownRoutes.get(current.index-1)===routeHash(next)){browser.history.go(-1);return true;}
+      return this.navigate(next,true);
     },
     dispose(){browser.removeEventListener("popstate",pop);}
   };

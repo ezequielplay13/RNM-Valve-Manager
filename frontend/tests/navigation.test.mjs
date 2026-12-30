@@ -88,3 +88,27 @@ test("unknown fragment does not discard unsaved data",()=>{
   assert.deepEqual(seen,[]);
   nav.dispose();
 });
+
+test("address links encode the exact company, master and physical line",()=>{
+  for(const bus of [1,2]){
+    const r={page:"addresses",company:"Empresa / Açores #1",masterId:"master / # 1",bus};
+    assert.deepEqual(parseRoute(routeHash(r)),r);
+  }
+  for(const hash of ["#/empresa/RNM/enderecos//1","#/empresa/RNM/enderecos/m/3","#/empresa/RNM/enderecos/%E0%A4%A/2","#/empresa/Sem%20empresa/enderecos/m/1"])assert.deepEqual(parseRoute(hash),mainRoute);
+});
+test("address screen uses one history entry; line change replaces it and return restores the master list",()=>{
+  const b=browser(),seen=[],nav=createNavigation(b,r=>seen.push(r),()=>true);
+  const a={page:"addresses",company:master.company,masterId:"m1",bus:1};
+  nav.navigate(master);nav.navigate(a);nav.navigate({...a,bus:2},true);
+  assert.equal(b.entries.length,3); assert.ok(nav.returnTo(master));assert.deepEqual(seen.at(-1),master);
+  b.history.go(1);assert.deepEqual(seen.at(-1),{...a,bus:2});nav.dispose();
+});
+test("return to master list protects an unsaved address edit and supports a directly opened link",()=>{
+  const a={page:"addresses",company:master.company,masterId:"m1",bus:1};
+  const b=browser(),seen=[];let allow=true;const nav=createNavigation(b,r=>seen.push(r),()=>allow);
+  nav.navigate(master);nav.navigate(a);allow=false;nav.returnTo(master);
+  assert.equal(b.location.hash,routeHash(a));assert.deepEqual(seen.at(-1),a);
+  allow=true;nav.returnTo(master);assert.deepEqual(seen.at(-1),master);nav.dispose();
+  const direct=browser(routeHash(a));const d=createNavigation(direct,()=>{},()=>true);
+  assert.ok(d.returnTo(master));assert.equal(direct.entries.length,1);assert.equal(direct.location.hash,routeHash(master));d.dispose();
+});

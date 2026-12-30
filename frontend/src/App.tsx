@@ -2,7 +2,7 @@
 import * as React from "react";
 import "./masters.css";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Plus, Search, Building2, History, X, Network, ShieldCheck } from "lucide-react";
+import { Plus, Search, Building2, History, X, Network, ShieldCheck, ArrowLeft } from "lucide-react";
 
 import NetworkMapPage from "./NetworkMapPage";
 import {createNavigation,mainRoute,parseRoute,type AppRoute} from "./navigation";
@@ -73,8 +73,8 @@ export default function App() {
   const company="company" in route?route.company:"";
   useEffect(()=>{
     // A company selected after scrolling the home screen should open at its header in portrait.
-    if(page==="masters"&&window.matchMedia("(orientation: portrait) and (max-width: 760px), (orientation: portrait) and (any-pointer: coarse) and (max-width: 1100px)").matches)window.scrollTo(0,0);
-  },[page,company]);
+    if(page==="addresses"||(page==="masters"&&window.matchMedia("(orientation: portrait) and (max-width: 760px), (orientation: portrait) and (any-pointer: coarse) and (max-width: 1100px)").matches))window.scrollTo(0,0);
+  },[page,company,route.page==="addresses"?route.masterId:""]);
   const [expandedCompanies,setExpandedCompanies]=useState<string[]>([]);
   const [companyDraft,setCompanyDraft] = useState("");
   const [companyModal,setCompanyModal] = useState(false);
@@ -128,7 +128,10 @@ export default function App() {
   const historyDetailMaster=data.masters.find(m=>m.id===historyDetailAssignment?.masterId);
   const historyDetailEntries=history.filter(h=>h.valveId===historyDetailId);
 
-  const current = masters.find(m => m.id === selected);
+  const addressRoute=route.page==="addresses"?route:null;
+  const current = addressRoute?masters.find(m=>m.id===addressRoute.masterId&&m.company===addressRoute.company):masters.find(m => m.id === selected);
+  useEffect(()=>{if(addressRoute)setSelected(addressRoute.masterId);},[addressRoute?.masterId]);
+  const addressBus=addressRoute?.bus??1;
   const companyMasters = useMemo(() => masters.filter(m => m.company === company).sort((a,b) => a.name.localeCompare(b.name,"pt",{numeric:true})), [masters,company]);
   const portraitMaster = companyMasters.find(m => m.id === selected) ?? companyMasters[0];
   const held=!!session&&domain.activeLease(data,session.masterId)?.editId===session.editId&&domain.activeLease(data,session.masterId)?.holder===session.holder;
@@ -269,7 +272,7 @@ export default function App() {
     const event=stamp();
     try{
       await commit((s,actor)=>domain.transferValve(s,session,slot,expectedValveId,destination.id,moveTargetPosition,actor,event));
-      setSelected(destination.id);setBus(Number(busName(moveTargetPosition)));finishEdit();
+      if(!addressRoute){setSelected(destination.id);setBus(Number(busName(moveTargetPosition)));}finishEdit();
     }catch(e){showError(e);}
   }
   async function saveValve(e: React.FormEvent) {
@@ -296,12 +299,15 @@ export default function App() {
   const formError=editError&&<p className="sync-error" role="alert">{editError}</p>;
   if("company" in route&&(!shared||companyUnavailable))return <div style={{maxWidth:1280,margin:"60px auto",padding:24}}><div className="panel" style={{padding:24}}><h1>{company}</h1>{syncInfo}<p>{companyUnavailable?"Esta empresa já não está disponível.": "A carregar os dados da empresa…"}</p><button className="secondary" disabled={busy} onClick={()=>navigate(mainRoute)}>Voltar à página principal</button></div></div>;
   if(page==="main")return <div style={{maxWidth:1280,margin:"60px auto",padding:24}}><div className="panel" style={{padding:32,textAlign:"center",background:"#003049",color:"white"}}><h1>Gestão Masters ASi</h1></div><div className="session-bar">{syncInfo}{auth?<button className="secondary" disabled={busy} onClick={logout}>{auth.login} · Terminar sessão</button>:<button className="secondary" disabled={busy} onClick={()=>openLogin("editor")}>Iniciar sessão para editar</button>}</div><h2>Selecionar empresa</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(250px,100%),1fr))",gap:20}}>{companies.filter(c=>c!=="Sem empresa").map(name=><button key={name} className="secondary" style={{minHeight:200,fontSize:20,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24}} disabled={busy} onClick={()=>navigate({page:"masters",company:name})}><Building2 size={48}/>{name}</button>)}<button className="secondary" style={{minHeight:200,fontSize:20,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",gap:16,padding:24}} disabled={busy} onClick={()=>openLogin("admin")}><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="7" rx="1"/><path d="M12 9v3M9 12h6M2 13h20M4 13v9M20 13v9M4 16h16M15 16v6M15 19h5"/></svg>Administrador</button></div>{loginDialog}</div>;
-  return <div className="app-shell">
+  return <div className={"app-shell"+(addressRoute?" address-page-shell":"")}>
     <aside className="sidebar"><div className="sidebar-identity"><button type="button" className="brand" title="Voltar à Main" aria-label="Voltar à página principal" style={{background:"transparent",border:0,color:"inherit",textAlign:"left",cursor:"pointer",font:"inherit",width:"100%"}} disabled={busy} onClick={()=>navigate(mainRoute)}>{!adminVerified && ["RNM - Landim","Indulatex","Urteaga"].includes(activeCompany) ? <img src={import.meta.env.BASE_URL + encodeURIComponent(activeCompany==="RNM - Landim"?"GRUPO RNM Leaf Logo.png":activeCompany==="Indulatex"?"Indulatex Green Leaf Emblem Logo.png":"Urteaga Water Drop Logo.png")} alt={activeCompany} style={{height:44,width:"auto",objectFit:"contain",flexShrink:0,background:"transparent"}} /> : adminVerified ? <ShieldCheck size={44} strokeWidth={1.7} aria-label="Administrador" style={{color:"white",flexShrink:0}}/> : <div className="brand-mark">RNM</div>}</button>{!adminVerified&&<span className="active-company-name" style={{borderLeft:"1px solid #ffffff40",paddingLeft:16,marginRight:12,fontSize:20,fontWeight:700,color:"#fff"}}>{activeCompany}</span>}</div>
-      <div className="sidebar-pages"><div className="nav-label">GESTÃO</div>{!adminVerified&&<button className={`nav ${page==="masters"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"masters",company})}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{flexShrink:0}}><rect x="5" y="2" width="14" height="20" rx="2"/><rect x="8" y="5" width="8" height="5" rx="1"/><path d="M8 14h2m4 0h2M8 17h2m4 0h2"/></svg> Master ASi</button>}{adminVerified&&<><button className={`nav ${page==="companies"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"companies"})}><Building2 size={18}/> Empresas</button></>}{!adminVerified&&<button className={`nav ${page==="network"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"network",company})}><Network size={20}/> Mapa de Rede</button>}{!adminVerified&&<button className={`nav ${page==="history"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"history",company})}><History size={20}/> Histórico</button>}</div>
+      {addressRoute?<div className="address-master-header">
+        <div className="address-master-title"><button type="button" className="address-back" aria-label="Voltar aos masters" title="Voltar aos masters" disabled={busy} onClick={()=>navigation.current?.returnTo({page:"masters",company})}><ArrowLeft size={22}/></button><h1>{current?.name??"Master ASi"}</h1></div>
+        {current&&<dl className="address-master-facts"><div><dt>Localização</dt><dd>{current.location||"—"}</dd></div><div><dt>IP</dt><dd>{masterIpLink(current.ip)}</dd></div></dl>}
+      </div>:<div className="sidebar-pages"><div className="nav-label">GESTÃO</div>{!adminVerified&&<button className={`nav ${page==="masters"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"masters",company})}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{flexShrink:0}}><rect x="5" y="2" width="14" height="20" rx="2"/><rect x="8" y="5" width="8" height="5" rx="1"/><path d="M8 14h2m4 0h2M8 17h2m4 0h2"/></svg> Master ASi</button>}{adminVerified&&<><button className={`nav ${page==="companies"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"companies"})}><Building2 size={18}/> Empresas</button></>}{!adminVerified&&<button className={`nav ${page==="network"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"network",company})}><Network size={20}/> Mapa de Rede</button>}{!adminVerified&&<button className={`nav ${page==="history"?"active":""}`} disabled={busy} onClick={()=>navigate({page:"history",company})}><History size={20}/> Histórico</button>}</div>}
       <div className="sidebar-bottom"><div className="connection"><span/> {busy?"A sincronizar…":status}</div>{auth?<small>{auth.login} · {adminVerified?"Administrador":"Editor"} <button type="button" className="nav" disabled={busy||!!session} onClick={()=>{if(navigate(mainRoute))logout();}}>Terminar sessão</button></small>:<button type="button" className="nav" disabled={busy} onClick={()=>openLogin("editor")}>Iniciar sessão para editar</button>}</div>
     </aside>
-    <main className="main" style={{paddingTop:20}}><header className="topbar" style={{minHeight:44,marginBottom:16,gap:12,flexWrap:"wrap"}}><div style={{display:"flex",flexDirection:"column",alignItems:"flex-start",gap:6,minWidth:0}}><h1 style={{margin:0}}>{page==="masters"?"Master ASi":page==="companies"?"Empresas":page==="network"?"Mapa de Rede ASi":"Histórico"}</h1><div className="session-bar" style={{margin:0,justifyContent:"flex-start",gap:12}}>{(busy||error)&&<span role="status">{busy?"A sincronizar…":error}</span>}{!auth&&<span>{page==="network"?"Edição local · Gravação requer administrador":"Modo de consulta"}</span>}</div></div>{page==="masters" && <button disabled={!auth || !shared || busy || !activeCompany || activeCompany==="Sem empresa"} className="primary" onClick={() => { setEditError(""); setMasterEditing(false); setMasterForm({ name: "", location: "", ip: "", company: activeCompany === "Sem empresa" ? "" : activeCompany, note: "" }); setModal("master"); }}><Plus size={17}/> Novo Master</button>}{page==="companies"&&adminVerified&&<button className="primary" disabled={busy||!shared} onClick={()=>{setEditError("");setCompanyDraft("");setCompanyModal(true)}}><Plus size={17}/> Nova Empresa</button>}</header>
+    <main className="main" style={{paddingTop:20}}>{!addressRoute&&<header className="topbar" style={{minHeight:44,marginBottom:16,gap:12,flexWrap:"wrap"}}><div style={{display:"flex",flexDirection:"column",alignItems:"flex-start",gap:6,minWidth:0}}><h1 style={{margin:0}}>{page==="masters"?"Master ASi":page==="companies"?"Empresas":page==="network"?"Mapa de Rede ASi":"Histórico"}</h1><div className="session-bar" style={{margin:0,justifyContent:"flex-start",gap:12}}>{(busy||error)&&<span role="status">{busy?"A sincronizar…":error}</span>}{!auth&&<span>{page==="network"?"Edição local · Gravação requer administrador":"Modo de consulta"}</span>}</div></div>{page==="masters" && <button disabled={!auth || !shared || busy || !activeCompany || activeCompany==="Sem empresa"} className="primary" onClick={() => { setEditError(""); setMasterEditing(false); setMasterForm({ name: "", location: "", ip: "", company: activeCompany === "Sem empresa" ? "" : activeCompany, note: "" }); setModal("master"); }}><Plus size={17}/> Novo Master</button>}{page==="companies"&&adminVerified&&<button className="primary" disabled={busy||!shared} onClick={()=>{setEditError("");setCompanyDraft("");setCompanyModal(true)}}><Plus size={17}/> Nova Empresa</button>}</header>}
       {!modal&&!companyModal&&formError}
       {page==="network"&&shared&&<NetworkMapPage key={activeCompany} company={activeCompany} data={data} busy={busy} commit={commit} onDirty={setMapDirty}/>}
       {page==="masters" && <section className="panel company-masters master-list-panel">
@@ -324,14 +330,32 @@ export default function App() {
               {([1,2] as const).map(line=><div key={line}><span>Endereços livres L{line}</span><strong>{free(portraitMaster,line)} <small>/ 62</small></strong></div>)}
             </div>
             {portraitMaster.note&&<div className="portrait-master-note"><span>Observações</span><p>{portraitMaster.note}</p></div>}
-            <button type="button" className="primary portrait-master-open" disabled={busy} onClick={()=>openDetail(portraitMaster)}>Ver endereços e válvulas</button>
+            <button type="button" className="primary portrait-master-open" disabled={busy} onClick={()=>navigate({page:"addresses",company,masterId:portraitMaster.id,bus:1})}>Visualizar endereços</button>
           </article>:<p className="portrait-master-empty">Esta empresa ainda não tem Masters ASi registados.</p>}
         </div>
         <div className="company-controls desktop-master-control"><div className="master-search-control"><button className="icon-button" aria-label="Pesquisar" title="Pesquisar" onClick={()=>{setSearchOpen(!searchOpen);if(searchOpen)setQuery("");}}><Search size={20}/></button>{searchOpen&&<div className="search"><input autoComplete="off" spellCheck={false} autoFocus value={query} onChange={e=>setQuery(e.target.value)} placeholder="Pesquisar Master, localização ou IP" onKeyDown={e=>{if(e.key==="Escape"){setSearchOpen(false);setQuery("");}}}/></div>}</div></div>
         <div className="history-table-wrap"><table className="history-table master-table"><thead><tr><th>Nome</th><th>Localização</th><th>IP</th><th>Endereços livres L1</th><th>Endereços livres L2</th></tr></thead><tbody>{filtered.filter(m=>m.company===company).map(m=><tr key={m.id} tabIndex={0} onKeyDown={e=>{if(e.key==="Enter")openDetail(m)}} onPointerDown={rowActivation.onPointerDown} onPointerCancel={rowActivation.onPointerCancel} onClick={e=>{if(rowActivation.allow(e))openDetail(m)}}><td><b>{m.name}</b>{domain.activeLease(data,m.id)&&<small className="lock-info">Em edição: {domain.activeLease(data,m.id)?.holder}</small>}</td><td>{m.location}</td><td>{masterIpLink(m.ip)}</td><td>{free(m,1)}</td><td>{free(m,2)}</td></tr>)}</tbody></table></div>
         {normalizedQuery && <div className="global-search-results">{valveSearchResults.map(({master,position,valve})=><button key={valve.id} className="search-valve-result" disabled={busy} onClick={()=>{openDetail(master);setBus(Number(busName(position)));void openValve(position,master);}}><b>{valve.name}</b><small>{master.name} · L{busName(position)} · {address(position)}</small></button>)}</div>}
       </section>}
-      {detailOpen && current && <div className="overlay master-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)closeDetail()}}><div className="modal master-popup" role="dialog" aria-modal="true" aria-label={current.name}>
+      {addressRoute&&<section className="panel address-page-panel">
+        {current?<>
+          {lockedByOther&&<p className="lock-info">Em edição por {lock?.holder} · consulta disponível</p>}
+          {error&&<p className="sync-error" role="status">{error}</p>}
+          <div className="address-page-controls">
+            <div className="bus-tabs" role="group" aria-label="Linha ASi">{([1,2] as const).map(n=><button type="button" key={n} className={addressBus===n?"chosen":""} aria-pressed={addressBus===n} disabled={busy} onClick={()=>navigate({...addressRoute,bus:n},true)}>Linha {n}</button>)}</div>
+            <span className="address-page-count">{free(current,addressBus)} de 62 endereços livres</span>
+          </div>
+          <div className="address-page-table-wrap">
+            <table className="history-table address-page-table" aria-label={"Endereços da linha "+addressBus}>
+              <colgroup><col/><col/><col/></colgroup><thead><tr><th>Endereço</th><th>Válvula</th><th>Observação</th></tr></thead>
+              <tbody>{allSlots.filter(p=>busName(p)===String(addressBus)).map(p=>{const v=current.positions[p];return <tr key={p} tabIndex={0} onPointerDown={rowActivation.onPointerDown} onPointerCancel={rowActivation.onPointerCancel} onClick={e=>{if(!busy&&rowActivation.allow(e))void openValve(p,current)}} onKeyDown={e=>{if(!busy&&(e.key==="Enter"||e.key===" ")){e.preventDefault();void openValve(p,current)}}}><td><b>{address(p)}</b></td><td>{v?.name??"—"}</td><td>{v?.note||"—"}</td></tr>})}</tbody>
+            </table>
+          </div>
+          {(current.note||auth)&&<div className="address-page-footer">{current.note&&<p>{current.note}</p>}{auth&&<button type="button" className="primary" disabled={busy||lockedByOther} onClick={()=>void editMaster()}>Editar Master</button>}</div>}
+          <MasterHistory key={current.id} masterId={current.id} history={history}/>
+        </>:<p className="address-page-unavailable">Este Master já não está disponível nesta empresa.</p>}
+      </section>}
+      {detailOpen && current && !addressRoute && <div className="overlay master-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)closeDetail()}}><div className="modal master-popup" role="dialog" aria-modal="true" aria-label={current.name}>
       <div className="modal-head"><h2>{current.name}</h2><button className="icon-button" aria-label="Fechar" disabled={busy} onClick={closeDetail}><X size={18}/></button></div>
       {lockedByOther&&<p className="lock-info">Em edição por {lock?.holder} · consulta disponível</p>}{!modal&&formError}<div className="master-popup-body"><div className="master-popup-facts"><div><small>Empresa</small><b>{current.company || "—"}</b></div><div><small>Localização</small><b>{current.location}</b></div><div><small>IP</small><b>{masterIpLink(current.ip)}</b></div></div>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:8}}><div className="bus-tabs" style={{flex:"1 1 auto"}}>{[1,2].map(n=><button key={n} className={bus===n?"chosen":""} onClick={()=>setBus(n)}>Linha {n}</button>)}</div><div role="group" aria-label="Vista dos endereços" style={{display:"flex",gap:4}}>{(["grid","table"] as const).map(v=><button type="button" key={v} className={valveView===v?"primary":"secondary"} aria-pressed={valveView===v} onClick={()=>setValveView(v)}>{v==="grid"?"Grelha":"Tabela"}</button>)}</div></div>
