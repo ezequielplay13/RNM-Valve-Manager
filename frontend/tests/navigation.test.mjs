@@ -126,3 +126,13 @@ test("new master route preserves company and guards returning with a draft",()=>
   b.history.go(1);assert.deepEqual(seen.at(-1),a);
   nav.dispose();
 });
+
+test("individual master history routes encode exact company/master and preserve back navigation",()=>{
+  const a={page:"master-history",company:"Empresa / Açores #1",masterId:"master / # 1"};
+  assert.deepEqual(parseRoute(routeHash(a)),a);
+  for(const hash of ["#/empresa/RNM/historico-master/","#/empresa/Sem%20empresa/historico-master/m1","#/empresa/RNM/historico-master/%E0%A4%A"])assert.deepEqual(parseRoute(hash),mainRoute);
+  const b=browser(),seen=[],nav=createNavigation(b,r=>seen.push(r),()=>true);
+  nav.navigate(master);nav.navigate({...a,company:master.company});nav.returnTo(master);
+  assert.deepEqual(seen.at(-1),master);b.history.go(1);
+  assert.equal(seen.at(-1).masterId,a.masterId);nav.dispose();
+});
