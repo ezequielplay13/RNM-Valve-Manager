@@ -56191,14 +56191,7 @@
       "observation": "Hora original não indicada"
     }
   ],
-  "leases": [
-    {
-      "masterId": "master-bacia0-1-landim",
-      "holder": "ezequielplay13",
-      "editId": "983e5d94-0556-4d45-b5ef-3f4f6bea3f88",
-      "expiresAt": "2026-12-30T16:06:26.673Z"
-    }
-  ],
+  "leases": [],
   "companies": [
     "RNM - Landim",
     "Urteaga",
